@@ -1,47 +1,50 @@
 {
-    "search_mode": "RECRUITMENT",
-    "workflow_mode": "W2_RECRUITMENT",
-    "search_intent": "Senior Python FastAPI Backend Developers W2 USA",
-    "industry": null,
-    "target_roles": [
-        "Senior Python Developer",
-        "Python Backend Developer",
-        "FastAPI Developer"
-    ],
+    "search_mode": "B2B_LEAD_GENERATION",
+    "workflow_mode": null,
+    "search_intent": "Identify potential home decor buyers and retail store owners for business outreach and recruitment purposes",
+    "industry": "Home Decor",
+    "target_roles": [],
     "related_roles": [],
-    "target_audiences": [],
-    "desired_commercial_roles": [],
-    "required_skills": [
-        "Python",
-        "FastAPI",
-        "Backend Development",
-        "API Development"
+    "target_audiences": [
+        "Retail Store Owners",
+        "Home Decor Buyers"
     ],
-    "employment_type": [
-        "W2"
+    "desired_commercial_roles": [
+        "BUYER",
+        "RETAILER"
     ],
+    "required_skills": [],
+    "employment_type": [],
     "contract_type": [],
     "location": {
-        "country": "USA",
+        "country": null,
         "regions": [],
-        "raw_text": "W2 USA"
+        "raw_text": null
     },
     "experience_requirement": null,
     "work_authorization": null,
     "opportunity_type": null,
     "contact_designations": {
         "explicit": [],
-        "suggested": []
+        "suggested": [
+            "Decision-makers",
+            "Procurement Managers",
+            "Purchasing Managers"
+        ]
     },
     "search_queries": [
-        "Senior Python FastAPI Backend Developers W2 USA",
-        "Senior Python Backend Developers W2 USA",
-        "Python FastAPI Developer W2 USA",
-        "Python Backend Developer W2 USA"
+        "Home Decor Buyers Canada",
+        "Home Decor Retailers Canada",
+        "Home Decor Buyers USA",
+        "Home Decor Retailers USA",
+        "Home Decor Buyers in California",
+        "Home Decor Retailers in California",
+        "Home Decor importers",
+        "Home Decor wholesalers"
     ],
     "exclusion_signals": [],
     "search_time_window": null,
     "needs_clarification": false,
     "clarification_reason": null,
-    "original_query": "enior Python FastAPI Backend Developers W2 USA"
+    "original_query": "Home Decor Buyers and Retail Store Owners"
 }

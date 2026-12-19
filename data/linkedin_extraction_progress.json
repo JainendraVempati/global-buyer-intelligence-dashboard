@@ -1,650 +1,667 @@
 {
-    "total_posts": 43,
+    "total_posts": 48,
     "completed_queries": [
-        "Senior Python FastAPI Backend Developers W2 USA",
-        "Senior Python Backend Developers W2 USA",
-        "Python FastAPI Developer W2 USA",
-        "Python Backend Developer W2 USA"
+        "Home Decor Buyers Canada",
+        "Home Decor Retailers Canada",
+        "Home Decor Buyers USA",
+        "Home Decor Retailers USA",
+        "Home Decor Buyers in California",
+        "Home Decor Retailers in California",
+        "Home Decor importers",
+        "Home Decor wholesalers"
     ],
     "posts": [
         {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "3mo •",
-            "content": "We are hiring #USC Only Role: Senior Python Full Stack Developer - AWS Location: 100% Remote (USA Only) Clearance: Must be able to obtain a Public Trust Clearance Required Skills: • 6+ Years of relevant experience in full-stack application development. • Bachelor’s degree required, or a minimum of 10 years of relevant experience in lieu of a degree. • 3+ years of experience developing cloud applications to build and modernize applications and datasets on AWS. • Experience implementing frontend and backend services for cloud-native software products and solutions using technologies such as Python, JavaScript, Django, and Vue.js. • Required technical skills include proficiency in Python and JavaScript. • Django experience is preferred; equivalent experience with Flask, FastAPI, Falcon, or SQLAlchemy may be considered. • Vue.js experience is preferred; equivalent experience with React, Svelte, or Angular version 1.6 or higher may be considered. If you're intersted, you can share with me your updated resume on prateek@metablackllc.com #Hiring #Hire #SeniorFullStackDeveloper #AWS #Python #PythonDeveloper #JavaScript #CloudNative #Microservices #Kubernetes #Django #Flask #FastAPI #VueJS #DevOps #PublicTrust #C2C #CorpToCorp #W2 #AWS #AmazonWebServices #OpenToWork … more",
-            "activity_urn": "urn:li:activity:7500591050475077633",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7500591050475077633/",
-            "emails": [
-                "prateek@metablackllc.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:14"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "9mo •",
-            "content": "🚨 9+ Years Python Developers — Open to Onsite Roles in the USA? 📩 Interested? Send your resume to: dobby@ardoritsystems.com Backend Strong. Cloud-Ready. API & Microservices Expert. If that’s you — this is worth 30 seconds of your time 👇 🔥 Direct Client Python Developer Openings (Immediate Interviews) 📍 Onsite – Open to Relocation Anywhere in the USA 💼 W2 / C2C 🛂 H1B Transfers Supported ⚡ Fast Submission Process We are actively hiring Senior Python Developers (9+ Years) for multiple enterprise clients across the USA. 🛠 Must-Have Expertise ✔ Python (Advanced Programming) ✔ Django | Flask | FastAPI ✔ REST APIs & Microservices ✔ SQL | PostgreSQL | MySQL ✔ AWS / Azure / GCP ✔ Docker | Kubernetes ✔ CI/CD – Jenkins | GitHub Actions ✔ PyTest | Unit Testing ✔ API Security | OAuth | JWT ✔ Performance Optimization & Scalability 🎯 Ideal Candidate • Strong backend & API development experience • Experience building scalable cloud-native applications • Familiar with automation & scripting • Experience working in Agile environments • Comfortable interacting with end clients • Ready for onsite roles 💼 Why Candidates Work With Ardor IT Solutions ✅ Direct client marketing ✅ Dedicated profile marketing team ✅ Resume + mock interview support ✅ Quick feedback cycles ✅ Long-term W2 benefits & immigration support We don’t just submit profiles. We position consultants to win. 📩 Interested? Send your resume to: dobby@ardoritsystems.com #PythonJobs #PythonDeveloper #Django #Flask #FastAPI #BackendDeveloper #TechHiring #HiringUSA #H1BJobs #W2Jobs #C2CJobs #ArdorITSolutions … more",
-            "activity_urn": "urn:li:activity:7434284107263717376",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7434284107263717376/",
-            "emails": [
-                "dobby@ardoritsystems.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:23"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "US IT Jobs & C2C/W2/Full-Time/IT Client/Vendor Empanelment/ Staffing Vendor Opportunities Network",
-            "date": "6mo •",
-            "content": "🚨 Immediate Hiring: Senior Python Developer (10+ Years Experience in USA) 🚨 We are actively looking for an experienced Python Developer Professional with 10+ years of IT experience in the USA to join our growing team. 🔹 Employment Type: W2,c2c 🔹 Visa: H1B candidates preferred 🔹 Location: US, Onsite (as per client requirement) ⚡ Fast-track interviews | Immediate client submission 💼 Required Skills: ✔ Strong experience in Python Application Development and Backend Engineering ✔ Expertise in Python, Django, Flask, and FastAPI frameworks ✔ Strong knowledge of REST APIs, Microservices Architecture, and API Integration ✔ Experience with SQL and NoSQL databases such as PostgreSQL, MySQL, MongoDB, and Redis ✔ Hands-on experience with cloud platforms like AWS, Azure, or Google Cloud Platform ✔ Experience with Docker, Kubernetes, and containerized application deployment ✔ Strong understanding of Object-Oriented Programming (OOP) and Design Patterns ✔ Experience with CI/CD pipelines, Git, Jenkins, and DevOps practices ✔ Knowledge of data processing, automation scripting, and performance optimization ✔ Experience with unit testing, automation testing, and debugging tools ✔ Familiarity with Agile/Scrum methodologies and SDLC processes ✔ Strong analytical, problem-solving, and communication skills 🎓 Certifications (Preferred): ✔ Python Institute Certifications (PCAP / PCPP) ✔ AWS / Azure Cloud Certifications ✔ Certified Kubernetes Application Developer (CKAD) ✔ Relevant Python and Backend Development certifications If you are interested or know someone who might be a good fit, feel free to reach out immediately. 📩 Share your resume at: frank@ardoritsolutions.com #hiring #jobs #jobsearch #opentowork #recruitment #careers #linkedinjobs #nowhiring #python #pythondeveloper #django #flask #fastapi #backenddeveloper #api #microservices #aws #azure #docker #kubernetes #devops #postgresql #mongodb #softwareengineer #techjobs #itjobs #usajobs",
-            "activity_urn": "urn:li:activity:7463228167986679808",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7463228167986679808/",
-            "emails": [
-                "frank@ardoritsolutions.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:23"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "6mo •",
-            "content": "#Hiring Hello Professionals, We have an #urgent position with our client. Request to Review JD and Submit Relevant Profiles Email your resume prasanna@eversoftit.com Senior Python Developer – AWS Cloud Location: Atlanta, GA (Local Candidates Only) Exp: 10+ Years Visa: H1B/ H4 EAD (Passport number mandate for I-94 details) Rate: $58/hr We are seeking a Senior Python Developer with strong AWS cloud experience to develop scalable, secure, and cloud-native backend applications. The ideal candidate should have: Strong hands-on experience in Python Experience with Django, Flask, or FastAPI Expertise in AWS services including: Lambda ECS Fargate API Gateway S3 RDS CloudWatch VPC Route 53 Experience building and integrating REST APIs Strong knowledge of relational databases such as MySQL/PostgreSQL Experience with serverless and containerized architectures Understanding of Agile/Scrum methodologies #PythonDeveloper #PythonEngineer #AWS #Django #Flask #BenchSalesRecruiters #Sales #Bench #Candidates #Hiring #USA‍‍‍‍‍‍‍‍‍‍‍ #C2C #C2H #W2 #CONTRACT #Benchsales #bensalesrecruiter #sales #hiring #USA",
-            "activity_urn": "urn:li:activity:7462925458393808896",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7462925458393808896/",
-            "emails": [
-                "prasanna@eversoftit.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:23"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "4mo •",
-            "content": "🚨 **Hiring: Senior Python Developer** 🚨 📍 **Location:** Remote (IL, USA) 💼 **Employment Type:**w2 📅 **Experience:** 8+ Years We are looking for an experienced **Python Developer** with strong backend development expertise to build scalable, high-performance applications. **Required Skills:** ✅ 8+ years of hands-on Python development experience ✅ Strong experience with FastAPI, Flask, or Django ✅ RESTful APIs & Microservices Architecture ✅ SQL & NoSQL Databases (PostgreSQL, MySQL, MongoDB) ✅ Object-Oriented Programming (OOP) and Design Patterns ✅ AWS, Azure, or GCP Cloud Platforms ✅ Docker, Kubernetes & CI/CD (Jenkins, GitHub Actions, GitLab CI, Azure DevOps) ✅ Git, Maven/Gradle (if applicable), and Linux/Unix environments ✅ Strong experience with API integration, multithreading, and asynchronous programming ✅ Excellent debugging, problem-solving, and communication skills **Nice to Have:** ✔️ AI/ML or Generative AI experience ✔️ Pandas, NumPy, PyTorch, TensorFlow ✔️ Kafka or RabbitMQ ✔️ Terraform, Ansible, Kubernetes ✔️ Redis, Celery, GraphQL **Work Authorization:** ✅ H-1B ✅ H4 EAD 📩 Interested candidates, please share your updated resume along with your contact details, visa status, and availability. #Hiring #PythonDeveloper #BackendDeveloper #FastAPI #Django #Flask #PythonJobs #Microservices #AWS #Azure #Docker #Kubernetes #RemoteJobs #TexasJobs #H1B #H4EAD #HiringNow",
-            "activity_urn": "urn:li:activity:7489008055477661696",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7489008055477661696/",
-            "emails": [],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:24"
-        },
-        {
-            "author": "Venkatesh Babu M •",
-            "profile_url": "https://www.linkedin.com/in/venkatesh-babu-m-03b220385/",
-            "group_name": "",
-            "date": "4mo •",
-            "content": "🔥 LinkedIn Hiring Post — Senior Python Fullstack Developer | Enterprise AI Platform 🚀 Hiring: Senior Python Fullstack Developer – Enterprise AI Platform 🤖 📍 Location: USA Remote 🆔 CREQ: CREQ259897 🎯 Experience: 10+ Years 💡 Role Overview We are looking for a hands-on Senior Python Fullstack Developer to design, build, and scale an AI-powered enterprise platform. The ideal candidate will have strong experience across modern React frontends, asynchronous Python backends, AI integrations, graph databases, and high-throughput data pipelines. 🎓 Bachelor's or Master's degree in Computer Science, Engineering, or related field preferred. 📩 Interested candidates: Please share your updated resume along with your current location and visa/work authorization to venkatesh.m@dprsolutionsinc.com #Python #FastAPI #Django #React #TypeScript #OpenAI #GenerativeAI #SemanticSearch #Neo4j #Cypher #PostgreSQL #AWSGlue #ApacheSpark #Docker #Kubernetes #AWSEKS #Microservices #FullStackDeveloper #AIEngineering #EnterpriseAI #SoftwareEngineering #ITJobs #TechJobs #Hiring #NowHiring #OpenToWork #ContractJobs #USJobs #RemoteJobs #Recruitment #Staffing #W2 #C2C JD Extraction",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "venkatesh.m@dprsolutionsinc.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:24"
-        },
-        {
-            "author": "Bhumika Parmar (Sandy Scott) •",
-            "profile_url": "https://www.linkedin.com/in/bhumikaparmar-/",
-            "group_name": "",
-            "date": "2w •",
-            "content": "Please note: This role is open only to candidates currently residing in the USA. 🚀 Hiring: Full Stack Application Developer 🚀 We’re looking for a mid-to-senior Application Developer to build and support modern enterprise applications across the full stack—from frontend UI to backend APIs, messaging, and data layers. 📍 Location: Charlotte, NC (Hybrid) ⏳ Contract: 12 Months (Full-Time) 📄 𝗘𝗺𝗽𝗹𝗼𝘆𝗺𝗲𝗻𝘁 𝗧𝘆𝗽𝗲: W2 Contract / Full-Time (𝗡𝗼 𝗖𝟮𝗖, 𝘀𝘁𝘂𝗱𝗲𝗻𝘁 𝘃𝗶𝘀𝗮𝘀, 𝗼𝗿 𝘃𝗶𝘀𝗮 𝘀𝗽𝗼𝗻𝘀𝗼𝗿𝘀𝗵𝗶𝗽 𝗮𝘃𝗮𝗶𝗹𝗮𝗯𝗹𝗲) Key Tech & Focus: • Backend: Java/Spring Boot, Python/FastAPI, or Node.js/TypeScript • Frontend: React, Angular, or comparable modern frameworks • Data & Integration: Kafka, REST APIs, SQL databases, CI/CD, Git, and automated testing • Bonus Points: Docker, AWS, workflow engines, and Capital Markets / Financial Services experience 📩 Apply now via the link below or send your updated resume directly to [sscott@veteranssourcinggroup.com] #ApplicationDeveloper #FullStackDeveloper #Java #Python #React #NodeJS #CharlotteJobs #CapitalMarkets #Hiring #TechJobs",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "sscott@veteranssourcinggroup.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:24"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "4d •",
-            "content": "Hiring !!!! Job Title: Senior Python Developer Experience: 8+ Years Employment Type: Contract – W2 / C2C Location: Multiple Locations Across the USA – Hybrid Job Description: We are looking for an experienced Python Developer with strong expertise in Python programming, backend development, application development, and API integration. The ideal candidate should have experience designing, developing, and maintaining scalable applications. Required Skills & Responsibilities: 8+ years of experience in Python development and software engineering. Strong proficiency in Python programming, OOP concepts, data structures, and algorithms. Hands-on experience with Django, Flask, or FastAPI frameworks. Strong experience in REST API development and microservices architecture. Experience with SQL databases such as PostgreSQL, MySQL, or SQL Server. Knowledge of NoSQL databases such as MongoDB or DynamoDB. Experience with AWS, Azure, or GCP cloud platforms. Hands-on experience with Docker and Kubernetes. Strong knowledge of Git, Jenkins, and CI/CD pipelines. Experience with unit testing frameworks such as PyTest and Unittest. Knowledge of asynchronous programming, multithreading, and multiprocessing. Experience with data processing, application integration, and backend optimization. Understanding of software design patterns, application security, and coding best practices. Experience working in Agile/Scrum development environments. Please share your updated resume at: 📩 sameran@datalabinfotech.com Best Regards, Recruitment Team",
-            "activity_urn": "urn:li:activity:7538233589755244544",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538233589755244544/",
-            "emails": [
-                "sameran@datalabinfotech.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:25"
-        },
-        {
-            "author": "Mahesh Kyadari •",
-            "profile_url": "https://www.linkedin.com/in/mahesh-kyadari-30a307207/",
-            "group_name": "",
-            "date": "1mo •",
-            "content": "We’re Hiring | Precision Technologies Corp (PTC) Precision Technologies Corp is hiring talented IT professionals for multiple W2, Full-Time opportunities across the USA: 🔹 Salesforce Engineer / Consultant – Flow, Agentforce, Apex, LWC, AI 🔹 IT Infrastructure / Technical Operations Manager – Networking, Hardware, ITSM, Team Leadership 🔹 Frontend Engineer / Developer – React, TypeScript, Next.js, Node.js, HTML, CSS 🔹 Software Engineer – JavaScript, React/Vue, Node.js, TDD, Graph Databases 🔹 Senior Python Backend Engineer – Python, FastAPI, Django, REST APIs, AWS, Docker, Kubernetes 🔹 Senior AI Automation Engineer – Python, LLMs, AI Agents, Async Systems, PostgreSQL, Microservices 🔹 Cybersecurity / Third-Party Risk Engineer – SaaS, Python, CI/CD, Cloud, Risk Management ✅ W2 & Full-Time Employment ✅ Open to all work-authorized candidates except H1B ✅ Remote, Hybrid & Onsite opportunities (role-dependent) ✅ Career-break candidates welcome where skills align 📩 Interested? Share your updated resume via DM or write to me at maheshk@precisiontechcorp.com. #Hiring #PrecisionTechnologies #PTC #USITJobs #W2Jobs #FullTimeJobs #SoftwareEngineer #PythonDeveloper #ReactDeveloper #Salesforce #AIJobs #DevOps #ITJobs",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "maheshk@precisiontechcorp.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:25"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "US IT Jobs & C2C/W2/Full-Time/IT Client/Vendor Empanelment/ Staffing Vendor Opportunities Network",
-            "date": "2mo •",
-            "content": "Immediate Hiring – Senior Engineering & Delivery Professionals Roles: Release Manager | Python Developer | MuleSoft Developer | Guidewire Developer Clients: Enterprise Clients Employment: C2C / W2 Contract (12+ Months) Visas: H1B Location: Multiple Locations / Hybrid (USA) Experience: Strictly 12+ Years DOB Requirement: 1980 to 1993 We are actively hiring senior technical experts to drive enterprise release management, backend software engineering, complex middleware integrations, and core systems modernization for mission-critical applications. Open Positions & Key Skills:- Senior Release Manager: Lead end-to-end software release lifecycles and govern CI/CD pipeline deployments (Jenkins, Azure DevOps). Coordinate cross-functional teams, manage enterprise release schedules, and mitigate deployment risks. Enforce strict ITIL best practices for change, incident, and configuration management across global environments. Senior Python Developer: Architect, design, and deploy highly scalable, distributed backend systems using Python (Django, Flask, FastAPI). Build and optimize complex RESTful and GraphQL APIs for high-traffic enterprise applications. Design robust microservices architectures and manage seamless deployments on cloud platforms (AWS, Azure, or GCP). Senior MuleSoft Developer: Architect and deploy robust Enterprise Application Integrations (EAI) using MuleSoft Anypoint Platform (CloudHub, RTF). Design and build highly scalable REST/SOAP APIs and complex microservices architectures. Implement secure API gateways, complex DataWeave transformations, and strict enterprise security protocols (OAuth 2.0). Senior Guidewire Developer: Lead the architecture, configuration, and integration of Guidewire InsuranceSuite (PolicyCenter, ClaimCenter, or BillingCenter). Develop complex business logic and edge integrations using GOSU, Java, and Guidewire Studio. Drive core system upgrades, cloud migrations (Guidewire Cloud), and optimize enterprise database interactions. Please attach your updated resume, specifying the role and your visa status. 📧 umar.pathan@vsitllc.com Consulting | Development | Staffing",
-            "activity_urn": "urn:li:activity:7516201339274690560",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7516201339274690560/",
-            "emails": [
-                "umar.pathan@vsitllc.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:26"
-        },
-        {
-            "author": "maddy Kumar •",
-            "profile_url": "https://www.linkedin.com/in/maddy-kumar-6a889a450/",
-            "group_name": "",
-            "date": "3w • Edited •",
-            "content": "🚀 WE ARE HIRING | SENIOR PYTHON FULL STACK DEVELOPER – DATA PLATFORMS & AI/ML Vishaan Innovations is hiring for one of our Investment Banking clients. We are looking for a senior engineer with strong expertise in building enterprise-grade data platforms, combining Python full-stack development, data engineering, and AI/ML capabilities. 📌 POSITION DETAILS Position: Senior Python Full Stack Developer – Data Platforms Experience: 10+ Years Location: Boston, MA, USA Work Mode: Hybrid / Onsite Employment Type: Contract (W2 / C2C) 🔹 KEY SKILLS & REQUIREMENTS Strong hands-on experience in Python and FastAPI backend development. Strong frontend development experience with Angular, TypeScript, and JavaScript. Extensive experience building enterprise data platforms for large-scale financial data processing. Hands-on expertise in PySpark, Apache Spark, and distributed data processing. Strong experience with Snowflake, SQL, data warehousing, and cloud-based data platforms. Experience designing scalable ETL/ELT pipelines, data ingestion, transformation, and integration frameworks. Understanding of data architecture, data modeling, data quality, governance, and data lineage. Strong AI/ML skills, including developing and integrating machine learning models into data-driven applications. 🔹 KEY RESPONSIBILITIES Design and build scalable, enterprise-grade data platforms supporting investment banking business operations. Develop high-performance data ingestion and processing pipelines using Python, PySpark, and Snowflake. Build modern data architectures to integrate, transform, and manage large volumes of financial and investment data. Develop full-stack applications using Python, FastAPI, and Angular to provide data access, analytics, and business insights. Integrate AI/ML capabilities to enable intelligent data processing, predictive analytics, and automation. Collaborate with data architects, engineers, and business stakeholders to deliver robust financial data solutions. 📩 INTERESTED CANDIDATES Please share your updated resume along with your current location, work authorization, LinkedIn URL and preferred engagement type. 📧 Resume Submission: maddy@vishaaninnovations.com #Hiring #PythonDeveloper #FullStackDeveloper #DataEngineering #DataPlatforms #PySpark #Snowflake #FastAPI #Angular #AIML #MachineLearning #InvestmentBanking #FinancialServices #BostonJobs #W2 #C2C #VishaanInnovations #NowHiring",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "maddy@vishaaninnovations.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:26"
-        },
-        {
-            "author": "Santosh Kumar •",
-            "profile_url": "https://www.linkedin.com/in/santosh-kumar-66971423b/",
-            "group_name": "",
-            "date": "3mo •",
-            "content": "🚀 HIRING: Senior Python Full Stack Developer | Remote | W2 ONLY We are looking for a Senior Python Full Stack Developer with 10+ years of experience to join our client project. 💼 Client: Virtusa / Cigna 📍 Location: Remote – USA 💳 Employment: W2 Only 🎯 Experience: 10+ Years 🔹 Full Stack Engineering • Architect and develop clean, scalable applications • Python – FastAPI / Django • React, TypeScript, Hooks • State management using Redux / Context API 🔹 Backend & API Systems • Design high-performance RESTful APIs • Strong experience with async/await patterns • SQLAlchemy ORM • Distributed Microservices Architecture 🔹 AI & Graph Integration • Semantic Search implementation • OpenAI API integrations • Neo4j & Cypher • PostgreSQL 🔹 Data & Cloud Infrastructure • ETL/ELT pipeline collaboration • AWS Glue / Apache Spark • Containerized microservices using Docker • Kubernetes / AWS EKS 📩 Interested candidates: DM me your updated resume or share to santosh@fugetec.com #Hiring #PythonDeveloper #PythonJobs #FullStackDeveloper #FastAPI #Django #ReactJS #TypeScript #AWS #Kubernetes #Docker #EKS #Neo4j #PostgreSQL #OpenAI #AIJobs #Microservices #RemoteJobs #W2 #TechJobs #Cigna #Virtusa",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "santosh@fugetec.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:27"
-        },
-        {
-            "author": "Trisheela Kadaram •",
-            "profile_url": "https://www.linkedin.com/in/trisheela-kadaram/",
-            "group_name": "",
-            "date": "1w • Edited •",
-            "content": "🚀 Open to New Contract Opportunities | Sr. Full Stack Developer | Python | Generative AI & Agentic AI Hello LinkedIn Network! 👋 I'm Trisheela, a Senior Full Stack & AI Software Engineer with a Master’s degree in Computer Science and 6+ years of production experience designing, building, and scaling cloud-native web applications, high-throughput backend APIs, and production-ready Generative AI & Agentic AI systems. 🎯 Target Roles (W-2 / C2C Contracts): • Senior Full Stack Developer / Senior Software Engineer (Python + React/TypeScript) • Senior Python Backend Engineer • Generative AI Engineer / Agentic AI Engineer • Applied AI Engineer / AI Full-Stack Engineer 💻 Core Technical Expertise: • 🧠 Generative AI & Agentic AI: LLMs, RAG Pipelines, LangChain, LangGraph, MCP (Model Context Protocol), Multi-Agent Workflows, Prompt Engineering, Guardrails, Evaluation & Observability (LangSmith) • ⚙️ Backend & APIs: Python (FastAPI, Django REST Framework, Flask, AsyncIO), RESTful APIs, Microservices, Event-Driven Architecture (Kafka, Celery, Redis) • 🎨 Frontend & Full-Stack: React.js, TypeScript, JavaScript (ES6+), Angular, Vue.js, HTML5, CSS3 • 🗄️ Databases & Vector Search: PostgreSQL, pgvector, Oracle DB, MySQL, MongoDB, Pinecone • ☁️ Cloud, Containers & DevOps: AWS (Bedrock, EKS, EC2, S3, Lambda), Azure, Docker, Kubernetes, Terraform, CI/CD (GitHub Actions, Jenkins), PyTest 📍 Preferred Opportunities: • USA Remote or Hybrid / Onsite across United States (Currently based in Arlington, TX | Authorized to work in the US on F-1 STEM OPT) 📩 DM me for my updated resume, availability, and project details—or reach out directly: • 📧 Email: trisheelakadaram2@gmail.com • 🔗 LinkedIn: https://lnkd.in/gbYpBMvm Your referrals, connections, and reposts are greatly appreciated! #OpenToWork #W2 #C2C #ContractJobs #Hiring #FullStackDeveloper #PythonDeveloper #GenerativeAI #GenAI #AgenticAI #AIAgents #LLMEngineer #RAG #LangChain #LangGraph #MCP #AppliedAI #AIFullStack #Python #FastAPI #Django #ReactJS #TypeScript #AWS #AWSBedrock #PostgreSQL #pgvector #Docker #Kubernetes #SoftwareEngineer #TechRecruiters #ITStaffing #W2Jobs #C2CJobs #ContractOpportunities #RemoteJobs #TechJobs #DallasJobs #TexasJobs",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "trisheelakadaram2@gmail.com"
-            ],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:27"
-        },
-        {
-            "author": "Sharvesh S •",
-            "profile_url": "https://www.linkedin.com/in/sharvesh-s-363baa36b/",
-            "group_name": "",
-            "date": "4d •",
-            "content": "Instead of building a static portfolio template, I engineered and deployed my public portfolio on a live Python 3.14 REST API—built to demonstrate real backend, data, and AI-system architecture in production. Live Site: https://lnkd.in/dUgmJGBH Source Code: https://lnkd.in/dKd-8fq2 Key Engineering Concepts Integrated: 1. Zero-Dependency Python REST API: Built on ThreadingHTTPServer with structured JSON endpoints (/api/profile, /api/experience, /api/analytics, /api/resume.json, /api/contact), path-traversal guards, and admin-key protection. 2. Live GitHub Sync & Caching: Fetches and normalizes public repositories via the GitHub REST API using a 300-second TTL in-memory cache with offline fallback. 3. Academic Analytics & GPA Simulator: Computes real-time domain averages and credit-weighted projections from verified transcript data (8.714 CGPA across 49 credits). 4. Shrapple2.0 Assistant (/api/chat): A grounded solution-directing chatbot that answers visitor questions and routes them straight to the exact section, transcript semester, or resume download. 5. Persistent Contact Pipeline & Cloud CI/CD: Validates and stores visitor inquiries in SQLite with optional Google Form syncing, containerized with Docker and auto-deployed via Render Blueprints on every Git push. I’d love your feedback on the architecture—and feel free to test Shrapple2.0 or inspect the live JSON endpoints directly on the site! #Python #AIEngineering #MachineLearning #RESTAPI #SoftwareEngineering #CloudDeployment #BuildInPublic",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:28"
-        },
-        {
-            "author": "Prashant Bhatt •",
-            "profile_url": "https://www.linkedin.com/in/askforprashant/",
-            "group_name": "",
-            "date": "1mo •",
-            "content": "🚀 Hiring: Senior Python Full Stack Developer – Hybrid | USA | Technology Hub Inc 📍 Project Location: Columbus, OH 🏢 Work Mode: Hybrid (2–3 Days Onsite) 💼 Experience: 10+ Years 🎥 Interview: Virtual 📅 Project Duration: Long-Term Required Skills: 🔹 Strong experience with Python 3.x 🔹 Django, Flask & FastAPI 🔹 RESTful APIs & Microservices Architecture 🔹 Frontend: React or Angular 🔹 Database: PostgreSQL, MySQL & MongoDB 🔹 ORM: SQLAlchemy / Django ORM 🔹 Cloud Platforms: AWS / Azure 🔹 Docker, Kubernetes & CI/CD Pipelines 🔹 Redis, Celery & Message Queues 🔹 Git, Pytest & Agile Methodologies What We're Looking For: ✔️ Strong hands-on experience in enterprise Python application development ✔️ Experience designing and developing scalable backend services and APIs ✔️ Good understanding of microservices and distributed systems ✔️ Experience with cloud-based application deployment ✔️ Ability to write clean, reusable, optimized and maintainable code Role: W2 📩 Interested Python professionals can connect with me on LinkedIn to discuss this opportunity. #Hiring #PythonDeveloper #PythonJobs #Django #FastAPI #Flask #Microservices #AWS #Azure #SoftwareEngineering #HybridJobs #USITJobs #TechnologyHubInc #C2C #w2",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [],
-            "search_query": "Senior Python FastAPI Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:28"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "DAILY C2C REQUIREMENTS",
-            "date": "1d •",
-            "content": "🚀 WE ARE HIRING | MULTIPLE PYTHON & AI ENGINEERING POSITIONS Realtech Services is actively looking for experienced IT professionals for the following opportunities across the USA. 🔹 OPEN POSITIONS ( only w2 ) Python AI Engineer Skills: Python, LLM, RAG, API Location: Chandler, AZ (Local Candidates Only) Java/Python Software Engineer – Agentic AI Skills: Java/Python, AI, LLM, API Location: Chandler, AZ (Local Candidates Only) Python Full Stack Developer Skills: Python, React, REST APIs Location: Jersey City, NJ Python Backend Developer Skills: Python (7+ years), Flask/Django, API, API Gateway Location: Pennington, NJ / Jersey City, NJ / Charlotte, NC AI experience is NOT required. Python AI Developer Skills: Python (7+ years), GenAI (1–2 years), LLM, RAG, Vector Databases Location: New York, NY / Jersey City, NJ Senior Python Engineer Skills: Python, API Development, Network Automation, F5, VMware NSX, AVI, AWS/Azure/GCP Strong automation and networking experience preferred. Location: Please confirm. 📩 Interested candidates: Please share your updated resume at vamsi.kanta@realtechservices.co Feel free to share this post or tag someone who may be interested! #Hiring #PythonDeveloper #PythonJobs #GenerativeAI #AgenticAI #LLM #RAG #JavaDeveloper #FullStackDeveloper #BackendDeveloper #CloudEngineering #NetworkAutomation #USJobs #ITJobs #RealtechServices",
-            "activity_urn": "urn:li:activity:7539337454059880448",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7539337454059880448/",
-            "emails": [
-                "vamsi.kanta@realtechservices.co"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:52"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "1mo •",
-            "content": "🚨 IMMEDIATE HIRING: SENIOR PYTHON DEVELOPERS — 15+ YEARS EXPERIENCE | USA OPPORTUNITIES 🚨 👉Note: Not for Bench Sales 👈 📌 Note: Only USA-Based Consultants We're actively hiring experienced Senior Python Developers, Python Technical Leads, Senior Python Full Stack Developers, Backend Python Engineers, and Python Software Engineers for enterprise-level opportunities across the USA. 🔹 Employment Type: W2 🔹 Visa: H4-EAD, H1B 🔹 Location: Onsite / Hybrid 🔹 Experience: 15+ Years of Overall IT Experience with strong Python Development expertise ⚡ Immediate Interviews | Fast-Track Client Submission | Quick Client Feedback 💼 REQUIRED SKILLS & TECHNOLOGIES ✔ Python Development: Strong experience designing, developing, testing, and maintaining scalable enterprise applications using Python. ✔ Python Frameworks: Django, Flask, FastAPI, and other Python web development frameworks. ✔ Core Python: Object-Oriented Programming (OOP), data structures, algorithms, decorators, generators, exception handling, multithreading, and asynchronous programming. ✔ Backend Development: RESTful APIs, microservices architecture, API integration, backend services, and distributed applications. ✔ Full Stack Development: Experience with JavaScript, TypeScript, HTML5, CSS3, React.js, or Angular is an advantage. ✔ Database Technologies: SQL, PostgreSQL, MySQL, Oracle, SQL Server, and NoSQL databases such as MongoDB and DynamoDB. ✔ Cloud Platforms: AWS, Microsoft Azure, and/or Google Cloud Platform for application deployment, integration, and scalability. ✔ Data Processing & Integration: Pandas, NumPy, data transformation, third-party API integration, and automated processing workflows. ✔ Testing & Code Quality: Pytest, unittest, unit testing, integration testing, debugging, code reviews, and automated testing frameworks. 🏆 SENIOR-LEVEL EXPERIENCE PREFERRED ⭐ Enterprise Python Application Development ⭐ Advanced Python Programming & Backend Engineering ⭐ Django, Flask & FastAPI Development ⭐ REST API & Microservices Architecture ⭐ Python-Based Full Stack Application Development 🔎 KEYWORDS FOR RECRUITER SEARCHES Senior Python Developer | Python Developer | Python Technical Lead | Python Full Stack Developer | Python Software Engineer | Core Python | Django 💼 WHY CANDIDATES WORK WITH BRIDGETOWN CONSULTING GROUP ✅ Direct client marketing ✅ Dedicated profile marketing team ✅ Resume optimization & mock interview support ✅ Faster interview scheduling and feedback ✅ Long-term W2 opportunities ✅ Support for eligible H4-EAD / H1B candidates, based on client requirements We don't just submit resumes — we help consultants get hired. 📩 INTERESTED? SHARE YOUR UPDATED RESUME 📧 Email: balaji@bcgnj.com 🚀 Let's build success together! Connect, refer qualified candidates, or DM for more details. #ImmediateHiring #PythonDeveloper #SeniorPythonDeveloper #PythonProgramming #Django #Flask #FastAPI #BackendDeveloper #FullStackDeveloper #Microservices #RESTAPI #AWS #Azure #USAJobs #ITJobs #W2",
-            "activity_urn": "urn:li:activity:7523043906834571264",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7523043906834571264/",
-            "emails": [
-                "balaji@bcgnj.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:53"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "FullStack Titans - JavaScript, Python, HTML, CSS, Nodejs, React, Django, Angular, DataBase, Ai etc",
-            "date": "4mo •",
-            "content": "🚨 **Hiring: Senior Python Full-Stack AI Engineer** 🚨 📍 **Location:** Remote (USA) 💼 **Job Type:** Long-Term Contract (**W2 Only**) ** We** are looking for an experienced **Senior Python Full-Stack AI Engineer** to join a cutting-edge AI platform project. **Required Skills:** ✅ Strong Python Development ✅ Full-Stack Development (Backend APIs & Modern UI Frameworks) ✅ API Design & Integration ✅ Data Modeling & Analytics ✅ Observability (Logs, Metrics & Diagnostics) ✅ Testing, Refactoring & Production-Quality Code ✅ Internal Tools & Developer Platforms **Preferred Skills:** ✔ AI/ML Evaluation Platforms ✔ LLM & Reinforcement Learning Workflows ✔ Data Visualization & Analytics Dashboards ✔ Containerization & Cloud Environments **Work Authorization:** ✅ USC ✅ OPT / STEM OPT ✅ Other valid U.S. work authorizations (except H-1B) ❌ No H-1B ❌ No C2C ✅ W2 Only 📧 **Interested?** Please send your updated resume to **[aashik.z@vdartinc.com](mailto:aashik.z@vdartinc.com)**. You can also connect with me directly, and we’ll schedule a call as soon as possible to discuss the opportunity. **Aashik Zainuddeen** **Technical Recruiter | VDart Inc.** #Hiring #Python #FullStack #AI #LLM #MachineLearning #ArtificialIntelligence #PythonDeveloper #SoftwareEngineer #RemoteJobs #W2Jobs #HiringNow #OpenToWork #VDart #TechJobs",
-            "activity_urn": "urn:li:activity:7485332398746943488",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7485332398746943488/",
-            "emails": [
-                "aashik.z@vdartinc.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:54"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "Software & Tech: Generative AI, AI Agents & Autonomous Systems",
-            "date": "11mo •",
-            "content": "🚨 #Hiring | #Senior #API #Developer 💻 #PHP/ #Laravel | #Node.js Or #Python 📍 Remote (USA) ❌ No C2C | No C2H | No OPT | No CPT 💼 Full-Time | W2 🧠 Experience: 9+ Years We are urgently looking for a Senior API Developer with strong experience in API development, backend engineering, and enterprise integrations. 🔹 Key Skills: ✔ RESTful API Development & Integration ✔ PHP/Laravel (Node.js or Python experience) ✔ OAuth2, JWT, Microservices ✔ JSON, XML, Webhooks, Event-Driven Systems ✔ Databases: MySQL / PostgreSQL / MongoDB ✔ Cloud: AWS / GCP / Azure ✨ Nice to Have: GraphQL, Serverless, API Gateway, Swagger/Postman 📩 Apply / Refer: moid.m@aviradigital.com 📞 USA: +1-609-934-5337 #UrgentHiring #APIDeveloper #BackendDeveloper #RemoteJobs #W2Jobs #USJobs #TechHiring #HiringNow #UrgentHiring #PHPDeveloper #LaravelDeveloper #PHPLaravel #LaravelJobs #PHPJobs #LaravelCareers #APIDeveloper #BackendDeveloper #APIDevelopment #Microservices #CloudDeveloper #AWSJobs #NodeJSJobs #PythonJobs #RemoteJobs #USRemoteJobs #USAHiring #UnitedStatesJobs #USITJobs #W2Only #TechHiring #ITHiring #HiringNow",
-            "activity_urn": "urn:li:activity:7412124030075322369",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7412124030075322369/",
-            "emails": [
-                "moid.m@aviradigital.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:54"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "US IT Recruiter/Bench Sales / C2C / W2 /1099 positions & Candidates USA II CANADA II INDIA",
-            "date": "1mo •",
-            "content": "🚨 IMMEDIATE HIRING: SENIOR PYTHON DEVELOPERS — 10+ YEARS EXPERIENCE | USA OPPORTUNITIES 🚨 👉 Note: Not for Bench Sales 👈 📌 Note: Only USA-Based Consultants Were actively hiring experienced Senior Python Developers, Python Full Stack Developers, Python Technical Leads, Backend Engineers, Django Developers, FastAPI Developers, and Software Engineers with 10+ years of IT experience for enterprise-level opportunities across the USA. 🔹 Employment Type: W2, C2C 🔹 Visa: H4-EAD, H1B 🔹 Location: Onsite (as per client requirement) 🔹 Experience: 10+ Years ⚡ Immediate Interviews | Fast-Track Client Submission | Quick Client Feedback 💼 REQUIRED SKILLS & TECHNOLOGIES ✔ Python Development: 10+ years of experience in Python programming, application development, backend engineering, and enterprise software solutions ✔ Python Frameworks: Django, Flask, FastAPI, REST Framework, and asynchronous programming ✔ API Development: REST APIs, API integrations, microservices, API security, and third-party integrations ✔ Backend Development: Object-Oriented Programming (OOP), data structures, algorithms, design patterns, reusable components, and scalable application architecture ✔ Frontend Technologies: JavaScript, TypeScript, React.js, Angular, HTML5, and CSS3 (for full-stack roles) ✔ Databases: PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, database design, query optimization, and performance tuning ✔ Cloud Technologies: AWS, Microsoft Azure, and/or GCP; cloud-based application development and deployment ✔ DevOps & Deployment: Docker, Kubernetes, Jenkins, Git, GitHub Actions, CI/CD pipelines, and automated deployments 🏆 SENIOR / LEAD-LEVEL EXPERIENCE PREFERRED ⭐ Enterprise Python Application Architecture ⭐ Advanced Python Programming & Backend Engineering ⭐ REST API Design & Microservices Architecture ⭐ Scalable, High-Performance Application Development ⭐ Cloud-Native Application Development amp; Deployment ⭐ Database Design & Performance Optimization 🔎 KEYWORDS FOR RECRUITER SEARCHES Senior Python Developer | Python Full Stack Developer | Python Technical Lead | Python Software Engineer | Django Developer | Flask Developer | Python Architect | REST API Developer | Microservices | Python 3 | Object-Oriented Programming | PostgreSQL | MySQL | 💼 WHY CANDIDATES WORK WITH BRIDGETOWN CONSULTING GROUP ✅ Direct client marketing ✅ Dedicated profile marketing team ✅ Resume optimization & mock interview support ✅ Faster interview scheduling and feedback ✅ Long-term W2 opportunities ✅ H4-EAD / H1B support We don't just submit resumes — we help consultants get hired. 📩 INTERESTED? SHARE YOUR UPDATED RESUME 📧 Email: balaji@bcgnj.com 🚀 Lets build success together! Connect, refer qualified candidates, or DM for more details. #Hiring #ImmediateHiring #SeniorPythonDeveloper #PythonProgramming #PythonFullStack #Django #Flask #FastAPI #SoftwareEngineer #RESTAPI #Microservices #AWS #Azure #Docker #Kubernetes #DevOps",
-            "activity_urn": "urn:li:activity:7518067716721856512",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7518067716721856512/",
-            "emails": [
-                "balaji@bcgnj.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:55"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "US & Canada Staffing Group",
-            "date": "1mo •",
-            "content": "🚀 HOT REQUIREMENT – SENIOR PYTHON FULL STACK DEVELOPER | USA We are seeking experienced Python Full Stack Developers for exciting IT opportunities in the USA. 🔹 Position: Senior Python Full Stack Developer 🔹 Experience: 10+ Years 🔹 Visa Status: GC, USC, GC EAD only 🔹 Employment Type: W2 Only 💻 Required Skills: Python programming Django / Flask / FastAPI RESTful APIs and backend development React.js / Angular JavaScript, HTML5, CSS3 SQL / PostgreSQL / MySQL Microservices Architecture AWS / Azure Cloud Git, CI/CD, and Agile methodologies 📩 Interested candidates, please share your updated resume along with: Full Name Total Experience Relevant Python Full Stack Experience Current Location Visa Status Expected W2 Rate Contact Number Email Address 📧 Send resumes to: divya@mastercvvtech.com Please mention “Python Full Stack Developer” in the subject line. 🤝 Referrals are welcome! #PythonDeveloper #PythonFullStack #Django #FastAPI #ReactJS #W2Jobs #USITJobs #Hiring #GC #USCitizen #GCEAD",
-            "activity_urn": "urn:li:activity:7521198699373518848",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7521198699373518848/",
-            "emails": [
-                "divya@mastercvvtech.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:56"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "2mo •",
-            "content": "🚨 IMMEDIATE HIRING: SENIOR PYTHON DEVELOPERS — 10+ YEARS EXPERIENCE | USA OPPORTUNITIES 🚨 👉 Note: Not for Bench Sales 👈 📌 Note: Only USA-Based Consultants Were actively hiring experienced Senior Python Developers, Python Full Stack Developers, Python Technical Leads, Backend Engineers, Django Developers, FastAPI Developers, and Software Engineers with 10+ years of IT experience for enterprise-level opportunities across the USA. 🔹 Employment Type: W2, C2C 🔹 Visa: H4-EAD, H1B 🔹 Location: Onsite (as per client requirement) 🔹 Experience: 10+ Years ⚡ Immediate Interviews | Fast-Track Client Submission | Quick Client Feedback 💼 REQUIRED SKILLS & TECHNOLOGIES ✔ Python Development: 10+ years of experience in Python programming, application development, backend engineering, and enterprise software solutions ✔ Python Frameworks: Django, Flask, FastAPI, REST Framework, and asynchronous programming ✔ API Development: REST APIs, API integrations, microservices, API security, and third-party integrations ✔ Backend Development: Object-Oriented Programming (OOP), data structures, algorithms, design patterns, reusable components, and scalable application architecture ✔ Frontend Technologies: JavaScript, TypeScript, React.js, Angular, HTML5, and CSS3 (for full-stack roles) ✔ Databases: PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, database design, query optimization, and performance tuning ✔ Cloud Technologies: AWS, Microsoft Azure, and/or GCP; cloud-based application development and deployment ✔ DevOps & Deployment: Docker, Kubernetes, Jenkins, Git, GitHub Actions, CI/CD pipelines, and automated deployments 🏆 SENIOR / LEAD-LEVEL EXPERIENCE PREFERRED ⭐ Enterprise Python Application Architecture ⭐ Advanced Python Programming & Backend Engineering ⭐ REST API Design & Microservices Architecture ⭐ Scalable, High-Performance Application Development ⭐ Cloud-Native Application Development amp; Deployment ⭐ Database Design & Performance Optimization 🔎 KEYWORDS FOR RECRUITER SEARCHES Senior Python Developer | Python Full Stack Developer | Python Technical Lead | Python Software Engineer | Django Developer | Flask Developer | Python Architect | REST API Developer | Microservices | Python 3 | Object-Oriented Programming | PostgreSQL | MySQL | 💼 WHY CANDIDATES WORK WITH BRIDGETOWN CONSULTING GROUP ✅ Direct client marketing ✅ Dedicated profile marketing team ✅ Resume optimization & mock interview support ✅ Faster interview scheduling and feedback ✅ Long-term W2 opportunities ✅ H4-EAD / H1B support We don't just submit resumes — we help consultants get hired. 📩 INTERESTED? SHARE YOUR UPDATED RESUME 📧 Email: balaji@bcgnj.com 📞 Contact: +1 712-227-7101 EXT 114 🚀 Lets build success together! Connect, refer qualified candidates, or DM for more details. #Hiring #ImmediateHiring #SeniorPythonDeveloper #PythonProgramming #PythonFullStack #Django #Flask #FastAPI #SoftwareEngineer #RESTAPI #Microservices #AWS #Azure #Docker #Kubernetes #DevOps",
-            "activity_urn": "urn:li:activity:7516256593349615616",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7516256593349615616/",
-            "emails": [
-                "balaji@bcgnj.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:56"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "US IT Jobs from Direct Clients, Implementation Partners & Prime Vendors - C2C,W2,C2H.",
-            "date": "1mo •",
-            "content": "🚨 IMMEDIATE HIRING: SENIOR PYTHON DEVELOPERS — 10+ YEARS EXPERIENCE | USA OPPORTUNITIES 🚨 👉 Note: Not for Bench Sales 👈 📌 Note: Only USA-Based Consultants Were actively hiring experienced Senior Python Developers, Python Full Stack Developers, Python Technical Leads, Backend Engineers, Django Developers, FastAPI Developers, and Software Engineers with 10+ years of IT experience for enterprise-level opportunities across the USA. 🔹 Employment Type: W2, C2C 🔹 Visa: H4-EAD, H1B 🔹 Location: Onsite (as per client requirement) 🔹 Experience: 10+ Years ⚡ Immediate Interviews | Fast-Track Client Submission | Quick Client Feedback 💼 REQUIRED SKILLS & TECHNOLOGIES ✔ Python Development: 10+ years of experience in Python programming, application development, backend engineering, and enterprise software solutions ✔ Python Frameworks: Django, Flask, FastAPI, REST Framework, and asynchronous programming ✔ API Development: REST APIs, API integrations, microservices, API security, and third-party integrations ✔ Backend Development: Object-Oriented Programming (OOP), data structures, algorithms, design patterns, reusable components, and scalable application architecture ✔ Frontend Technologies: JavaScript, TypeScript, React.js, Angular, HTML5, and CSS3 (for full-stack roles) ✔ Databases: PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, database design, query optimization, and performance tuning ✔ Cloud Technologies: AWS, Microsoft Azure, and/or GCP; cloud-based application development and deployment ✔ DevOps & Deployment: Docker, Kubernetes, Jenkins, Git, GitHub Actions, CI/CD pipelines, and automated deployments 🏆 SENIOR / LEAD-LEVEL EXPERIENCE PREFERRED ⭐ Enterprise Python Application Architecture ⭐ Advanced Python Programming & Backend Engineering ⭐ REST API Design & Microservices Architecture ⭐ Scalable, High-Performance Application Development ⭐ Cloud-Native Application Development amp; Deployment ⭐ Database Design & Performance Optimization 🔎 KEYWORDS FOR RECRUITER SEARCHES Senior Python Developer | Python Full Stack Developer | Python Technical Lead | Python Software Engineer | Django Developer | Flask Developer | Python Architect | REST API Developer | Microservices | Python 3 | Object-Oriented Programming | PostgreSQL | MySQL | 💼 WHY CANDIDATES WORK WITH BRIDGETOWN CONSULTING GROUP ✅ Direct client marketing ✅ Dedicated profile marketing team ✅ Resume optimization & mock interview support ✅ Faster interview scheduling and feedback ✅ Long-term W2 opportunities ✅ H4-EAD / H1B support We don't just submit resumes — we help consultants get hired. 📩 INTERESTED? SHARE YOUR UPDATED RESUME 📧 Email: balaji@bcgnj.com 🚀 Lets build success together! Connect, refer qualified candidates, or DM for more details. #Hiring #ImmediateHiring #SeniorPythonDeveloper #PythonProgramming #PythonFullStack #Django #Flask #FastAPI #SoftwareEngineer #RESTAPI #Microservices #AWS #Azure #Docker #Kubernetes #DevOps",
-            "activity_urn": "urn:li:activity:7518068431603146752",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7518068431603146752/",
-            "emails": [
-                "balaji@bcgnj.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:14:59"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "Software & Tech: Generative AI, AI Agents & Autonomous Systems",
-            "date": "11mo •",
-            "content": "🚨 #Hiring | #Senior #API #Developer 💻 #PHP/ #Laravel | #Node.js Or #Python 📍 Remote (USA) 💼 Full-Time | W2 ❌ No C2C | No C2H | No 1099 | No OPT | No CPT 🧠 Experience: 9+ Years We are urgently looking for a Senior API Developer with strong experience in API development, backend engineering, and enterprise integrations. 🔹 Key Skills: ✔ RESTful API Development & Integration ✔ PHP/Laravel (Node.js or Python experience) ✔ OAuth2, JWT, Microservices ✔ JSON, XML, Webhooks, Event-Driven Systems ✔ Databases: MySQL / PostgreSQL / MongoDB ✔ Cloud: AWS / GCP / Azure. ✨ Nice to Have: GraphQL, Serverless, API Gateway, Swagger/Postman 📩 Apply / Refer: moid.m@aviradigital.com 📞 USA: +1-609-934-5337 #UrgentHiring #APIDeveloper #BackendDeveloper #RemoteJobs #W2Jobs #USJobs #TechHiring #HiringNow #UrgentHiring #PHPDeveloper #LaravelDeveloper #PHPLaravel #LaravelJobs #PHPJobs #LaravelCareers #APIDeveloper #BackendDeveloper #APIDevelopment #Microservices #CloudDeveloper #AWSJobs #NodeJSJobs #PythonJobs #RemoteJobs #USRemoteJobs #USAHiring #UnitedStatesJobs #USITJobs #W2Only #TechHiring #ITHiring #HiringNow",
-            "activity_urn": "urn:li:activity:7412861800918159360",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7412861800918159360/",
-            "emails": [
-                "moid.m@aviradigital.com"
-            ],
-            "search_query": "Senior Python Backend Developers W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:17"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "IT Recruiter_Bench Sales_OPT EAD_CPT_GC EAD_H1B_GC_USC_L2 EAD_H4 EAD_TN_E3_H1B Transfer",
-            "date": "4d •",
-            "content": "PYTHON DEVELOPERS | U.S. OPPORTUNITIES | FULL-TIME / W2 Experienced Python professionals — are you open to exploring your next career opportunity? Magnus Technology Solutions is connecting with qualified Python developers through our direct-client and implementation-partner network. Key Skills: Python | Django | Flask | FastAPI | REST APIs | SQL | Pandas | NumPy | AWS | Docker | AI/ML Opportunity Details: Location: Candidates currently residing in the USA - Employment: Full-Time / W2 - Work Authorization: USC | GC | GC EAD | H-4 EAD | L-2 EAD - No employer visa sponsorship required Interested? Share your updated resume. Email: balram@magnustechnol.com Phone: +1 213-584-4577 Subject: Python Developer $200 Referral Bonus for eligible referrals after successful placement, subject to terms. Balram Sahu | Sourcing Manager Magnus Technology Solutions Individual candidates only. No C2C, bench sales, vendors, or third-party submissions. #PythonJobs #PythonDeveloper #Django #FastAPI #BackendDevelopment #AIEngineering #USITJobs",
-            "activity_urn": "urn:li:activity:7538256160689319936",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538256160689319936/",
-            "emails": [
-                "balram@magnustechnol.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:35"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "Hiring OPT,CPT, H1B Transfer, EAD, TN & E3 - W2, C2C, 1099, Direct client requirements.",
-            "date": "2w •",
-            "content": "🚨 Immediate Hiring: Senior Python Developer – 12+ Years of Experience 🚨 We are actively looking for an experienced Senior Python Developer for an exciting contract opportunity in the USA. 🔹 Position: Senior Python Developer 🔹 Experience: 12+ Years 🔹 Location: USA 🔹 Visa Requirement: H1B 🔹 Employment Type: Contract 🔹 Work Arrangement: W2 / C2C 🔧 Required Technical Skills: Strong experience in Python programming and development. Expertise in Python frameworks such as Django, Flask, or FastAPI. Hands-on experience with REST APIs and Microservices. Strong knowledge of SQL and NoSQL databases. Experience with AWS, Azure, or Google Cloud. Knowledge of Docker and Kubernetes. Experience with Git, CI/CD pipelines, and DevOps practices. Understanding of data structures, algorithms, and object-oriented programming. Experience with Agile/Scrum methodologies. Excellent problem-solving and communication skills. 📌 Key Responsibilities: Design, develop, and maintain scalable Python applications. Build and integrate RESTful APIs and microservices. Write clean, reusable, and efficient code. Optimize application performance and troubleshoot issues. Collaborate with cross-functional teams. Participate in code reviews and technical discussions. 📩 How to Apply: Interested candidates can share their updated resumes at: ruth@ardoritsystems.com 📢 Feel free to share this opportunity with your professional network!",
-            "activity_urn": "urn:li:activity:7534634319798149120",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7534634319798149120/",
-            "emails": [
-                "ruth@ardoritsystems.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:36"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "1w •",
-            "content": "looking for experienced!!!! Job Title: Python Developer Experience: 8+ Years Employment Type: Contract – W2 / C2C Location: Multiple Locations Across the USA – Hybrid Job Description: We are looking for an experienced Python Developer with strong expertise in Python programming, backend development, API development, and database technologies. The ideal candidate will be responsible for designing, developing, testing, and maintaining scalable applications and backend systems. Required Skills & Responsibilities: 8+ years of experience in Python development and software engineering. Strong proficiency in Python programming, including OOP concepts, data structures, and algorithms. Hands-on experience with Python frameworks such as Django, Flask, or FastAPI. Strong experience in developing RESTful APIs and microservices. Experience with SQL databases such as PostgreSQL, MySQL, or SQL Server. Knowledge of NoSQL databases such as MongoDB or DynamoDB. Experience with AWS, Azure, or GCP cloud platforms. Hands-on experience with Docker and Kubernetes. Strong knowledge of Git, Jenkins, and CI/CD pipelines. Experience with asynchronous programming, multithreading, and multiprocessing. Knowledge of unit testing Please share your updated resume at: 📩 sameran@datalabinfotech.com Best Regards, Recruitment Team",
-            "activity_urn": "urn:li:activity:7536433187447730177",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7536433187447730177/",
-            "emails": [
-                "sameran@datalabinfotech.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:36"
-        },
-        {
-            "author": "Mohammed Muheed •",
-            "profile_url": "https://www.linkedin.com/in/mohammed-muheed-696200435/",
-            "group_name": "",
-            "date": "1w •",
-            "content": "🚀 HIRING: PYTHON DEVELOPER – USA 🇺🇸 CIS Technology is helping IT professionals and recent graduates connect with exciting Python Developer job opportunities across the United States! We welcome candidates with experience in: 🔹 Python Development 🔹 Django / Flask / FastAPI 🔹 REST API Development 🔹 SQL / PostgreSQL / MongoDB 🔹 Data Structures and Algorithms 🔹 AWS / Azure / Cloud Technologies 🔹 Git, Docker, and CI/CD 🔹 Machine Learning / AI (a plus) Candidate Profiles: ✅ Freshers and recent graduates ✅ 0–5+ years of experience ✅ Candidates currently residing in the USA ✅ OPT / STEM OPT / CPT candidates, where the role and employer permit ✅ W2 and C2C opportunities, depending on the position 📍 Location: USA 💻 Opportunities: Remote / Hybrid / Onsite, depending on the role 📩 Interested candidates can connect with me or share their updated resume through LinkedIn DM. Or send me you'r updated reasume through this Email- ahmed.md@cis-tec.com CIS Technology – Connecting IT Talent with Career Opportunities! #Hiring #PythonDeveloper #PythonJobs #USAJobs #CISTechnology #OPT #STEMOPT #CPT #W2Jobs #C2C #Freshers #ITJobs #SoftwareDeveloper #Django #FastAPI #Flask",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "ahmed.md@cis-tec.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:37"
-        },
-        {
-            "author": "Manshi Jha •",
-            "profile_url": "https://www.linkedin.com/in/manshi-jha-2141a3342/",
-            "group_name": "",
-            "date": "4d •",
-            "content": "🚨 URGENT HIRING | Python Developer | New York, NY (Hybrid) 🇺🇸 📍 Location: New York, NY (Hybrid) 💼 Employment Type: Full-Time | W2 | C2C | Contract 📅 Experience: Minimum 1+ Year ⚡ Start Date: ASAP 📢 Open to candidates currently based in the USA 🇺🇸 We're urgently looking for talented Python Developers to join our team! If you're passionate about building scalable applications, backend development, automation, and modern software solutions, this opportunity is for you. ✅ Required Skills ✔ Minimum 1+ Year of Relevant Experience ✔ Core Python & Advanced Python ✔ Object-Oriented Programming (OOP) ✔ Django / Flask / FastAPI ✔ REST APIs & Microservices ✔ SQL & Database Management ✔ Data Structures & Algorithms ✔ Git & GitHub ✔ Unit Testing & Debugging ⭐ Preferred Skills ✔ Python Application Development ✔ Backend Development & Microservices Architecture ✔ Cloud Platforms — AWS / Azure / GCP ✔ Docker & Kubernetes ✔ Pandas, NumPy & Automation ✔ CI/CD Pipelines ✔ Agile / Scrum Methodologies ✔ Academic, Internship, or Personal Python Projects ✔ Strong Analytical & Communication Skills 🎓 Candidates with relevant internship, academic, or hands-on Python development experience are encouraged to apply! 📩 To Apply, Send Your Resume To: jhamanshi24@gmail.com ⚡ Immediate Interviews | Apply Now! #Hiring #PythonDeveloper #PythonJobs #UrgentHiring #Django #Flask #FastAPI #BackendDeveloper #SoftwareDeveloper #FullTimeJobs #USAJobs #NewYorkJobs #TechJobs #ITJobs #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "jhamanshi24@gmail.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:37"
-        },
-        {
-            "author": "Sobhangini Singhdeo •",
-            "profile_url": "https://www.linkedin.com/in/sobhangini-singhdeo-622110302/",
-            "group_name": "",
-            "date": "1w •",
-            "content": "🚨 IMMEDIATE HIRING | Python Developer | Austin, TX 🇺🇸 📍 Location: Austin, TX 📅 Duration: 12+ Months 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP 📢 Open to candidates currently based in the USA. We are looking for enthusiastic Python Developers to join an exciting long-term development project. ✅ Required Skills ✔ Python Programming ✔ Django / Flask / FastAPI ✔ REST API Development ✔ SQL & Database Management ✔ Object-Oriented Programming ✔ Git & GitHub ✔ Debugging & Testing ⭐ Preferred Skills ✔ AWS / Azure / GCP ✔ Docker & Kubernetes ✔ Microservices ✔ CI/CD Pipelines ✔ AI/ML Fundamentals ✔ Academic or Personal Projects 🎓 Fresh Graduates and Early-Career Professionals are encouraged to apply! 📩 Send your resume to: singhdeosuchi@gmail.com #Hiring #ImmediateHiring #PythonDeveloper #PythonJobs #PythonProgramming #Django #Flask #FastAPI #BackendDeveloper #SoftwareDeveloper #SoftwareEngineer #RESTAPI #SQLJobs #GitHub #AWS #Azure #GCP #Docker #Kubernetes #Microservices #ProgrammingJobs #USAJobs #AustinJobs #TexasJobs #W2Jobs #C2CJobs #ContractJobs #EntryLevelJobs #FreshersHiring #OPTJobs #STEMOPT #RecentGraduates #ITJobs #TechJobs #CareerOpportunities #HiringNow #ApplyNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "singhdeosuchi@gmail.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:42"
-        },
-        {
-            "author": "Priyanshu Prasad Sinha •",
-            "profile_url": "https://www.linkedin.com/in/priyanshu-prasad-sinha-229056397/",
-            "group_name": "",
-            "date": "2d •",
-            "content": "🚨 URGENT HIRING | Python Developer | New York, NY (Hybrid) 🇺🇸 📍 Location: New York, NY (Hybrid) 💼 Employment Type: Full-Time | W2 | C2C | Contract 📅 Experience: Minimum 1+ Year ⚡ Start Date: ASAP 📢 Open to candidates currently based in the USA 🇺🇸 We're urgently looking for talented Python Developers to join our team! If you're passionate about building scalable applications, backend development, automation, and modern software solutions, this opportunity is for you. ✅ Required Skills ✔ Minimum 1+ Year of Relevant Experience ✔ Core Python & Advanced Python ✔ Object-Oriented Programming (OOP) ✔ Django / Flask / FastAPI ✔ REST APIs & Microservices ✔ SQL & Database Management ✔ Data Structures & Algorithms ✔ Git & GitHub ✔ Unit Testing & Debugging ⭐ Preferred Skills ✔ Python Application Development ✔ Backend Development & Microservices Architecture ✔ Cloud Platforms — AWS / Azure / GCP ✔ Docker & Kubernetes ✔ Pandas, NumPy & Automation ✔ CI/CD Pipelines ✔ Agile / Scrum Methodologies ✔ Academic, Internship, or Personal Python Projects ✔ Strong Analytical & Communication Skills 🎓 Candidates with relevant internship, academic, or hands-on Python development experience are encouraged to apply! 📩 To Apply, Send Your Resume To: 📧 priyanshusinha1564@gmail.com ⚡ Immediate Interviews | Apply Now! #Hiring #PythonDeveloper #PythonJobs #UrgentHiring #Django #Flask #FastAPI #BackendDeveloper #SoftwareDeveloper #FullTimeJobs #USAJobs #NewYorkJobs #TechJobs #ITJobs #HiringNow … more",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "priyanshusinha1564@gmail.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:53"
-        },
-        {
-            "author": "Priyanshu Prasad Sinha •",
-            "profile_url": "https://www.linkedin.com/in/priyanshu-prasad-sinha-229056397/",
-            "group_name": "",
-            "date": "1d •",
-            "content": "🚨 URGENT HIRING | Python Developer | New York, NY (Hybrid) 🇺🇸 📍 Location: New York, NY (Hybrid) 💼 Employment Type: Full-Time | W2 | C2C | Contract 📅 Experience: Minimum 1+ Year ⚡ Start Date: ASAP 📢 Open to candidates currently based in the USA 🇺🇸 We're urgently looking for talented Python Developers to join our team! If you're passionate about building scalable applications, backend development, automation, and modern software solutions, this opportunity is for you. ✅ Required Skills ✔ Minimum 1+ Year of Relevant Experience ✔ Core Python & Advanced Python ✔ Object-Oriented Programming (OOP) ✔ Django / Flask / FastAPI ✔ REST APIs & Microservices ✔ SQL & Database Management ✔ Data Structures & Algorithms ✔ Git & GitHub ✔ Unit Testing & Debugging ⭐ Preferred Skills ✔ Python Application Development ✔ Backend Development & Microservices Architecture ✔ Cloud Platforms — AWS / Azure / GCP ✔ Docker & Kubernetes ✔ Pandas, NumPy & Automation ✔ CI/CD Pipelines ✔ Agile / Scrum Methodologies ✔ Academic, Internship, or Personal Python Projects ✔ Strong Analytical & Communication Skills 🎓 Candidates with relevant internship, academic, or hands-on Python development experience are encouraged to apply! 📩 To Apply, Send Your Resume To: 📧 priyanshusinha1564@gmail.com ⚡ Immediate Interviews | Apply Now! #Hiring #PythonDeveloper #PythonJobs #UrgentHiring #Django #Flask #FastAPI #BackendDeveloper #SoftwareDeveloper #FullTimeJobs #USAJobs #NewYorkJobs #TechJobs #ITJobs #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "priyanshusinha1564@gmail.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:53"
-        },
-        {
-            "author": "simi samal •",
-            "profile_url": "https://www.linkedin.com/in/simi-samal-5809b22b8/",
-            "group_name": "",
-            "date": "1w •",
-            "content": "🚨 IMMEDIATE HIRING | Python Developer | Austin, TX 🇺🇸 📍 Location: Austin, TX 📅 Duration: 12+ Months 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP 📢 Open to candidates currently based in the USA 🇺🇸 We're looking for talented Python Developers to join an exciting long-term project! If you're passionate about coding, backend development, and building scalable software solutions, this opportunity is for you. ✅ Required Skills ✔ Python Programming ✔ Object-Oriented Programming (OOP) ✔ Data Structures & Algorithms ✔ Django / Flask / FastAPI ✔ REST APIs & Microservices ✔ SQL & Database Management ✔ Git & GitHub ✔ Debugging & Unit Testing ✔ Problem-Solving Skills ⭐ Preferred Skills ✔ Backend Development ✔ Cloud Platforms — AWS / Azure / GCP ✔ Docker & Kubernetes ✔ CI/CD Pipelines ✔ Pandas & NumPy ✔ Automation & Scripting ✔ Academic, Internship, or Personal Python Projects ✔ Strong Analytical & Communication Skills 🎓 Recent Graduates and Early-Career Professionals are encouraged to apply! 📩 To Apply, Send Your Resume To: 📧 simisamal35@gmail.com #Hiring #PythonDeveloper #PythonJobs #PythonProgramming #SoftwareDeveloper #BackendDeveloper #Django #Flask #FastAPI #RESTAPI #CloudComputing #AWS #Azure #GCP #TechJobs #USAJobs #AustinJobs #HiringNow #ITJobs #CareerOpportunities",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "simisamal35@gmail.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:54"
-        },
-        {
-            "author": "Sobhangini Singhdeo •",
-            "profile_url": "https://www.linkedin.com/in/sobhangini-singhdeo-622110302/",
-            "group_name": "",
-            "date": "2w •",
-            "content": "🚨 IMMEDIATE HIRING | Python Developer | Dallas, TX 🇺🇸 📍 Location: Dallas, TX 📅 Duration: 12+ Months 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP 📢 Available for candidates based in the USA. We are looking for motivated Python Developers to join an exciting long-term project. ✅ Required Skills ✔ Python Programming ✔ Django / Flask / FastAPI ✔ REST API Development ✔ SQL / PostgreSQL ✔ Git & GitHub ✔ Object-Oriented Programming ✔ Debugging & Testing ⭐ Preferred Skills ✔ AWS / Azure / GCP ✔ Docker & Kubernetes ✔ Microservices Architecture ✔ CI/CD Pipelines ✔ AI/ML Knowledge ✔ Personal or Academic Projects 🎓 Fresh Graduates and Early-Career Professionals are encouraged to apply! 📩 Apply: singhdeosuchi@gmail.com #Hiring #ImmediateHiring #PythonDeveloper #PythonJobs #PythonProgramming #Django #Flask #FastAPI #BackendDeveloper #SoftwareDeveloper #SoftwareEngineer #ITJobs #TechJobs #USAJobs #USHiring #DallasJobs #TexasJobs #W2Jobs #C2CJobs #ContractJobs #EntryLevelJobs #FreshersHiring #RecentGraduates #GraduateJobs #CareerOpportunities #JobSearch #JobOpening #TechCareers #AWS #Azure #GCP #Docker #Kubernetes #SQL #ProgrammingJobs #ApplyNow #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "singhdeosuchi@gmail.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:55"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "TECH JOBS USA ( C2C , W2, 1099 and fulltime )",
-            "date": "2d •",
-            "content": "🚀 Immediate Hiring: Python Full Stack Developer Consultant – 12+ Years | USA We are actively looking for an experienced Python Full Stack Developer Consultant with 12+ years of IT experience for an exciting contract opportunity in the USA. 📌 Job Details Position: Python Full Stack Developer Consultant Experience: 12+ Years Visa: H1B Location: USA Employment Type: Contract Pay Type: W2 / C2C Interview: Immediate Interviews 🔹 Required Technical Skills Strong experience in Python programming and development. Expertise in Python frameworks such as Django, Flask, or FastAPI. Strong front-end development experience with React.js, Angular, or Vue.js. Proficiency in HTML5, CSS3, JavaScript, and TypeScript. Experience in developing and integrating RESTful APIs and microservices. Strong knowledge of databases such as PostgreSQL, MySQL, MongoDB, or Oracle. Experience with cloud platforms such as AWS, Azure, or GCP. Knowledge of Docker, Kubernetes, and CI/CD pipelines. Experience with Git, GitHub, GitLab, and Agile/Scrum methodologies. Strong debugging, troubleshooting, and problem-solving skills. 🔹 Key Responsibilities Design, develop, and maintain scalable full-stack applications. Build robust backend services using Python frameworks. Develop responsive and user-friendly front-end applications. Integrate APIs, databases, and third-party services. Optimize application performance, security, and scalability. Collaborate with cross-functional teams and stakeholders. Participate in code reviews, testing, and deployment activities. 📩 Interested Candidates Please share your updated resume to: Email: ruth@ardoritsystems.com 📢 Immediate Hiring | Contract Opportunity | W2 / C2C #Hiring #PythonDeveloper #PythonFullStackDeveloper #PythonJobs #FullStackDeveloper #USAJobs #H1B #W2 #C2C #ITJobs #ImmediateHiring #ContractJobs",
-            "activity_urn": "urn:li:activity:7538986231125344256",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538986231125344256/",
-            "emails": [
-                "ruth@ardoritsystems.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:55"
-        },
-        {
-            "author": "Sourav D.(SD) •",
-            "profile_url": "https://www.linkedin.com/in/sourav-d-sd-246a21270/",
-            "group_name": "",
-            "date": "1d • Edited •",
-            "content": "We're Hiring: Full Stack Python Developer (AWS Lambda) HealthCare Domain Needed Location: Remote-USA Hire Type: Contract C2C/W2 Overall Experience: 4 to 7 Years Only We are looking for an experienced Full Stack Developer with 4–7 years of experience to build and maintain scalable, cloud-native applications. Key Skills: Strong Python development (Flask, Django, or FastAPI). Hands-on AWS Lambda & Serverless architecture. Frontend experience with React, Angular, or Vue.js. REST APIs, Microservices & API Gateway. AWS S3, DynamoDB/RDS, CloudWatch. SQL/NoSQL databases, Git & CI/CD. Ideal Candidate: Strong hands-on experience in end-to-end application development across frontend, backend, and AWS cloud environments. Interested candidates can share their updated resumes. sourav.dawn@infojiniconsulting.com #Hiring #FullStackDeveloper #PythonDeveloper #AWS #AWSLambda #Serverless #ReactJS #Angular #VueJS #FastAPI #Django #CloudDevelopment #SoftwareEngineer #TechJobs",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "sourav.dawn@infojiniconsulting.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:56"
-        },
-        {
-            "author": "Sharanya Soma •",
-            "profile_url": "https://www.linkedin.com/in/sharanyasoma/",
-            "group_name": "",
-            "date": "1d • Edited •",
-            "content": "🐍 IMMEDIATE HIRING | PYTHON DEVELOPER 🔥 Multiple Opportunities Available – USA 📍 Location: USA | Remote / Hybrid / Onsite 💼 Employment Type: Full-Time | W2 | C2C | Contract ⏳ Immediate Start | Quick Interview Process We're looking for skilled Python Developers to design, develop, and maintain scalable applications and backend solutions. 🔹 Key Responsibilities: • Develop and maintain applications using Python • Write clean, reusable, and efficient code • Build and integrate REST APIs • Work with databases and backend systems • Debug and troubleshoot software issues • Collaborate with cross-functional development teams 🔹 Required Skills: ✅ Python ✅ Django / Flask / FastAPI ✅ SQL ✅ REST APIs ✅ JavaScript ✅ Git & GitHub ✅ Data Structures & Algorithms ✅ Database Management 📩 Interested in this opportunity? Send your updated resume to: 📧 sharanyasoma22@gmail.com Mandatory Details Along With Resume: Full Name | Current Location | Visa Status | Contact Number | Email ID ⚡ Don't miss this opportunity! Apply today. #SoftwareJobs #TechJobsUSA #USJobs #STEMJobs #InternationalStudents #Hiring #H1b #F1OPT #STEMOPT #OPTEAD #CPT #F1",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "sharanyasoma22@gmail.com"
-            ],
-            "search_query": "Python FastAPI Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:15:56"
-        },
-        {
-            "author": "Nandini Prasad •",
-            "profile_url": "https://www.linkedin.com/in/nandini-prasad-6b9317311/",
+            "author": "Uzaif Malik •",
+            "profile_url": "https://www.linkedin.com/in/uzaif-malik-430622448/",
             "group_name": "",
             "date": "3w •",
-            "content": "Software Engineer, 📍 USA – [Remote/Hybrid/City] ✅ Full-Time | W2 | C2C | Contract ⚡ Interview within 48 hours Build software that real users depend on, with a team that moves fast. 🔹 What you’ll do: Design, build, and test scalable applications Develop APIs and backend services Join code reviews and architecture discussions 🔹 What you need: Java/Python/JavaScript • APIs • SQL/NoSQL • Git • CI/CD • Cloud basics 🌟 Why apply: Quick hiring, modern tech stack, and growth opportunities 📩 Apply in 2 minutes: Email your resume + visa status + availability to nandip8011@gmail.com Subject: Software Engineer – Your Name ✅ We reply within 24 hours. #Hiring #SoftwareEngineer #Developer #TechJobs #USJobs #NowHiring #Hiring #JavaDeveloper #SpringBoot #JavaJobs #USJobs #NowHiring #Hiring #Connections #F1 #OPT #CPT #STEM #H1B #USAjobs #ITJobs #USA #Hybrid #Remote",
+            "content": "🌍 UM GLOBAL IS LOOKING FOR INTERNATIONAL BUYERS! We are expanding our global network and looking to connect with: - International Importers & Wholesalers - Home Décor Retailers - Furniture & Handicraft Stores - Gift Shops & Distributors - E-commerce Businesses - Bulk Product Buyers Our Product Range: 🪵 Wooden Handicrafts 🏡 Home Décor Products ✨ Handmade Decorative Items 🎨 Unique Wooden Art Pieces Why Partner With UM GLOBAL? - Competitive Wholesale Pricing - MOQ Starting From 20 Pieces - Mixed Designs & Products Available - Worldwide Shipping 📍 Target Markets: USA | UK | Canada | Australia | Worldwide If you are a buyer, importer, or wholesaler looking for a reliable Indian supplier, let's connect! UM GLOBAL Handcrafted in India. Connecting with the World. 📩 DM us for our wholesale catalogue and business enquiries. #UMGLOBAL #InternationalBuyers #WholesaleSuppliers #WoodenHandicrafts #GlobalTrade",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:45"
+        },
+        {
+            "author": "Samford International •",
+            "profile_url": "https://www.linkedin.com/in/samford-international-605a4a3aa/",
+            "group_name": "",
+            "date": "10mo •",
+            "content": "✨ Samford International ✨ Manufacturing Unit of Soapstone & Marble Handicrafts. We are proud to offer premium handmade marble products including: 🕯️ Agarbatti Stand 🏺 Decorative Handicrafts 🪔 Tea Light Holders 🎁 Luxury Home Décor Gifts 🌍 We are looking for Buyers / Importers / Wholesalers in: 🇦🇪 UAE 🇺🇸 USA 🇨🇦 Canada 🇲🇽 Mexico 📦 Bulk Orders | Private Label | Custom Designs Available 🏭 Direct Manufacturer from India 📩 DM us for Catalogue & Best Export Prices #SamfordInternational #MarbleHandicrafts #SoapstoneProducts #IndianHandicrafts #HomeDecorWholesale #MarbleDecor #LuxuryHandmade #ExportQuality #UAEImporters #USABuyers #CanadaWholesale #MexicoImporters #AgarbattiStand #MarbleCandleHolder #HandmadeInIndia",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:45"
+        },
+        {
+            "author": "Samar Dhiman •",
+            "profile_url": "https://www.linkedin.com/in/samar-dhiman-293315441/",
+            "group_name": "",
+            "date": "2mo •",
+            "content": "🇮🇳 Indian Manufacturer of Handmade Wooden Wall Clocks | Seeking International Wholesale & B2B Partners At Shilpkaar Home Decor, we design and manufacture handcrafted wooden wall clocks that bring together natural materials, artistic design, and Indian craftsmanship. We are currently looking to connect with buyers, importers, wholesalers, distributors, and retailers in: 🇺🇸 United States 🇬🇧 United Kingdom 🇦🇺 Australia 🇩🇪 Germany 🇦🇪 UAE 🇨🇦 Canada 🇫🇷 France 🇳🇱 Netherlands 🇮🇹 Italy 🇳🇿 New Zealand We are interested in working with businesses developing product ranges in: • Handmade wooden wall clocks • Premium wooden home décor • Contemporary and artistic wall décor • Natural wood lifestyle products • Unique gifts and corporate gifting • Boutique and specialty home décor collections • Interior design and furnishing projects What we offer: ✅ Handmade wooden wall clocks ✅ Unique designs and premium finishes ✅ Custom sizes, designs, and finishes ✅ Wholesale and bulk order opportunities ✅ Custom manufacturing for specific requirements ✅ Potential private-label manufacturing partnerships We are particularly interested in connecting with businesses looking for custom-designed wooden clocks and long-term manufacturing partnerships, rather than simply purchasing standard catalogue products. Whether you are a home décor importer, wholesale distributor, retail buyer, interior designer, or gift company, we would love to explore how we can work together. 📩 Interested in sourcing handmade wooden clocks from India? Feel free to connect or send me a direct message to discuss designs, wholesale pricing, samples, and custom requirements. Let’s build a long-term business partnership. Shilpkaar Home Decor Handcrafted Wooden Wall Clocks | Wholesale | Custom Manufacturing | B2B Partnerships | India #HandmadeWoodenClocks #WoodenWallClock #HomeDecor #Wholesale #B2B #WoodenDecor #Handcrafted #HomeFurnishings #PrivateLabel #CustomManufacturing #HomeDecorWholesale #InteriorDesign #Importers #Distributors #USA #UK #Australia #Germany #UAE #Canada #Netherlands #HomeDecorUSA #WoodenWallClock #HomeDecorWholesale #WholesaleBuyers #HomeAccessories #Importers #PrivateLabel #UKWholesale #UKHomeDecor #HomewareUK #WoodenDecor #GiftWholesale #HomeAccessories #WholesaleSuppliers #AustraliaWholesale #AustralianHomewares #HomeDecorAustralia #WoodenWallClock #HomewareBuyers #WholesaleDistribution #GermanyWholesale #GermanHomeDecor #Wohnaccessoires #Holzdeko #HomeAccessories #InteriorDesign #Wholesale #UAEWholesale #DubaiBusiness #DubaiHomeDecor #UAEImporters #LuxuryHomeDecor #CorporateGifting #HospitalitySupplies #CanadaWholesale #CanadianHomeDecor #HomeDecorCanada #WoodenDecor #HomeAccessories #WholesaleBuyers #NetherlandsWholesale #EuropeanHomeDecor #HomeAccessories #WoodenDecor #InteriorDesignEurope #HomewareWholesale",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:46"
+        },
+        {
+            "author": "Ram Kumar •",
+            "profile_url": "https://www.linkedin.com/in/ram-kumar-35a28a25a/",
+            "group_name": "",
+            "date": "2mo •",
+            "content": "🌍 INTERNATIONAL BUYERS WANTED | HANDMADE HOME DÉCOR FROM INDIA 🇮🇳 🤝 Looking for Reliable Wholesale & Export Partners! Are you a Home Décor Importer, Wholesaler, Retailer, Distributor, or Trading Company? Discover unique handmade decorative products from Mahak Unique Creations, India. ✨ OUR PRODUCT COLLECTION 🪞 Handmade Shell & Mirror Décor ❤️ Decorative Mirrors in Unique Shapes 🏡 Handmade Wall Décor & Hangings ✨ Decorative Jhoomar 🔑 Handmade Key Holders 🎁 Unique Home Décor & Gift Items 📦 WHY CONNECT WITH US? ✅ Direct Supply from India ✅ Wholesale & Bulk Order Enquiries ✅ Unique Handmade Designs ✅ Customization Options ✅ Products for Retailers and Resellers 🌎 WE WELCOME BUYERS FROM: 🇦🇪 UAE | 🇺🇸 USA | 🇬🇧 UK | 🇨🇦 Canada | 🇦🇺 Australia | 🇪🇺 Europe 💼 LET'S BUILD A BUSINESS PARTNERSHIP! If you are interested in sourcing handmade home décor products from India, we would love to connect with you. 📩 Send us a LinkedIn message with your product requirements and order quantity. We will share our product catalogue and wholesale quotation according to your requirements. Company: Mahak Unique Creations 🇮🇳 India ✨ Handmade • Unique • Creative Let's bring the beauty of Indian handmade craftsmanship to the global market! #MahakUniqueCreations #InternationalBuyers #WholesaleBuyers #HomeDecor #HandmadeIndia #IndianHandicrafts #Importers #Wholesalers #Distributors #ExportBusiness #BulkOrders #HomeDecorWholesale #GlobalTrade",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:46"
+        },
+        {
+            "author": "Tanzil Alam •",
+            "profile_url": "https://www.linkedin.com/in/tanzil-alam-926312430/",
+            "group_name": "",
+            "date": "3mo •",
+            "content": "🌍 Bringing Indian Craftsmanship to Global Markets At Tanzeluxe, we manufacture and supply handcrafted wooden home décor and hospitality products from India. ✨ Wooden Trays & Platters ✨ Wooden Bowls ✨ Candle Holders ✨ Shelves & Mirrors ✨ Spoons & Decorative Pieces ✨ Custom Wooden Products We focus on quality, reliable production, customization, and bulk supply for international buyers. 📦 We are exporting to markets including USA, UAE, Germany & Canada and are open to connecting with: • Importers • Wholesalers • Distributors • Home Décor Brands • Sourcing Professionals Looking for a reliable Indian manufacturer & supplier for your next collection? 📩 DM Tanzeluxe to discuss products, customization and bulk requirements. #Tanzeluxe #IndianManufacturer #HomeDecor #WoodenDecor #WoodenProducts #HomeDecorExport #IndianCraftsmanship #ExportFromIndia #B2B #Wholesale #Importers #Distributors #USA #UAE #Germany #Canada",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:47"
+        },
+        {
+            "author": "Ravisha Gupta •",
+            "profile_url": "https://www.linkedin.com/in/ravisha-gupta/",
+            "group_name": "",
+            "date": "10mo •",
+            "content": "DESIGNER-INSPIRED HOME DÉCOR MANUFACTURING IS EMERGING AS A MAJOR OPPORTUNITY IN CANADA High-end home décor brands dominate Pinterest, Instagram, and interior design trends — but the reality is simple: Most consumers want the look, not the price. And most retailers want the aesthetic, not the licensing fees. This has created a fast-growing gap in the market: Designer-inspired, Canadian-made home décor that delivers luxury style without luxury pricing. Why This Category Is Growing Fast Interior trends evolve quickly. Consumers now expect new designs every season. Supply chains from overseas are slow, inconsistent, and often expensive. Canadian manufacturers who can produce: • Designer-look mirror sets • Statement lighting • High-quality wall art • Sculptural décor • Custom vases, trays, and accents • Accent furniture pieces • Stone/resin décor • Faux marble, faux stone, and plaster art …are filling a major shortage for retailers, staging companies, designers, and boutique décor stores. The market wants beautiful products — without the wait times, import duties, or luxury brand price tags. Designer-Inspired ≠ Counterfeit This opportunity lies in: • Using inspiration, not copying • Creating modern silhouettes • Adapting current luxury trends • Offering high-quality finishes • Positioning products as “Canadian-made boutique décor” Retailers want legally safe, ethically produced, trend-forward items. This makes designer-inspired manufacturing both compliant and commercially appealing. Why Canadian Production Works • Faster restocking cycles • Customization options • Local manufacturing credibility • Lower shipping risk • Better quality control • Ability to test micro-collections • Content creators and realtors prefer local suppliers The décor market is visual, social-media-driven, and trend-led — which gives agile manufacturers a major advantage. The Demand Is Coming From Everywhere • Home stagers • Interior designers • Realtors • Short-term rental owners • Furniture stores • Boutique décor retailers • E-commerce home brands • Builders and developers These buyers want aesthetically elevated pieces — but not at high-end luxury prices. If Canadian entrepreneurs step in, they can dominate this middle market. The Bottom Line Designer-inspired décor is becoming one of the most promising B2B manufacturing opportunities in Canada: • High margins • Low initial tooling requirements • Strong social media demand • Fast production cycles • Huge domestic retail appetite • Opportunities for private label and white label manufacturing Consumers want the luxury look. Retailers want Canadian suppliers. Entrepreneurs want a high-margin manufacturing niche. This is the intersection where the next wave of Canadian décor brands will emerge.",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:47"
+        },
+        {
+            "author": "Mradul Anand •",
+            "profile_url": "https://www.linkedin.com/in/mradul-anand-738312398/",
+            "group_name": "",
+            "date": "3mo •",
+            "content": "🌍 WHOLESALE BUYERS, IMPORTERS & DISTRIBUTORS — LET’S BUILD BUSINESS TOGETHER Looking for a reliable export manufacturer and supplier of Home Décor & Building Materials? VASTRO is an export-focused manufacturer supplying international buyers with a wide range of products for residential, commercial, hospitality, retail and construction projects. 🏭 Our Product Range ✅ Decorative Wall Panels ✅ ACP / Aluminium Composite Panels ✅ WPC Wall Panels & Profiles ✅ PVC / Decorative Panels ✅ Marble & Marble-Finish Products ✅ Interior & Exterior Home Décor Materials ✅ Architectural & Building Finishing Products ✅ Custom designs and wholesale solutions 📦 We are looking for: 🔹 Importers 🔹 Wholesale Buyers 🔹 Distributors 🔹 Dealers 🔹 Building Material Suppliers 🔹 Home Décor Product Distributors 🔹 Interior & Architectural Product Companies 🔹 Project Procurement Companies 🔹 Retail Chains & Construction Material Traders 🎯 Target Markets 🇺🇸 USA: New York, Los Angeles, Houston, Chicago, Miami, Dallas, Atlanta, New Jersey, California, Texas & Florida 🇨🇦 Canada: Toronto, Vancouver, Montreal, Calgary, Edmonton, Ottawa 🇧🇷 South America: Brazil, Argentina, Chile, Colombia, Peru, Ecuador & other Latin American markets 🇿🇦 South Africa: Johannesburg, Cape Town, Durban, Pretoria & surrounding markets 🇪🇺 European Union: Germany, France, Italy, Spain, Netherlands, Belgium, Poland, Portugal, Sweden, Austria, Romania & other EU markets 🌍 Middle East: UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain, Jordan & other GCC/MENA markets 🤝 Looking for long-term B2B partnerships — not one-time transactions. If you are an importer, distributor, wholesaler, dealer or sourcing company looking for competitive home décor, wall panels, ACP, WPC, marble and building finishing materials, let’s connect. 📩 Send “WHOLESALE” in DM to discuss product catalog, specifications, MOQ, export packaging and business opportunities. VASTRO — Exporting Home Décor & Building Materials to Global Markets. #Vastro #HomeDecor #BuildingMaterials #WallPanels #ACP #WPC #Marble #DecorativeWallPanels #InteriorDesign #ConstructionMaterials #BuildingProducts #HomeImprovement #Wholesale #WholesaleSupplier #Importer #Distributor #B2B #B2BWholesale #Export #ExportManufacturer #GlobalSourcing #InternationalTrade #Sourcing #BuildingMaterialSupplier #HomeDecorSupplier #WallPanelSupplier #ACPSupplier #WPCSupplier #MarbleSupplier #USAImporters #CanadaImporters #EuropeImporters #MiddleEastImporters #SouthAfricaImporters #SouthAmericaImporters #Importers #Distributors #Dealers #ConstructionIndustry",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:47"
+        },
+        {
+            "author": "Ram Kumar •",
+            "profile_url": "https://www.linkedin.com/in/ram-kumar-35a28a25a/",
+            "group_name": "",
+            "date": "1mo •",
+            "content": "🌍 LOOKING FOR INTERNATIONAL BUYERS & IMPORTERS! Mahak Unique Creations – India is looking to connect with international buyers, importers, wholesalers, retailers and distributors interested in unique handmade mirror and home décor products. ✨ Our Handmade Collection: - Handmade Decorative Mirrors - Shell & Mirror Art - Unique Shape Mirrors - Handmade Wall Décor - Decorative Jhoomar - Key Holders & Home Decoration Items - Customized Handmade Products Why Connect With Us? ✔ Unique handmade designs ✔ Wholesale & bulk order supply ✔ Customization options ✔ Direct sourcing from India ✔ Opportunity for long-term business partnerships 📦 We are interested in supplying our handmade products to buyers across the USA, UK, UAE, Canada, Australia, Europe and other international markets. 🤝 Are you an importer, wholesaler, retailer or home décor business owner? Let's connect and explore business opportunities! 📩 DM us to receive our product catalogue, wholesale prices and product details. Mahak Unique Creations Handmade • Unique • Creative Made in India | Connecting with the World #HandmadeMirrors #HomeDecor #ExportFromIndia #IndianHandicrafts #WholesaleBuyers #InternationalBuyers #HomeDecorWholesale #HandmadeProducts #GlobalTrade #MahakUniqueCreations",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:48"
+        },
+        {
+            "author": "",
+            "profile_url": null,
+            "group_name": "",
+            "date": "3mo •",
+            "content": "September 15: the US-Canada furniture corridor starts charging tolls in both directions. Tomorrow, the expanded US 50% tariff list on Canadian goods takes effect — with furniture, lighting, and building materials among the 70+ newly added tariff codes. Canada's counter-tariffs on ~$20 billion of US goods, including furniture and LED lighting at 50%, have been live since September 8. For furniture and home goods supply chains, the implications: → The \"Canada route\" as a tariff-avoidance strategy is effectively closed → North American sourcing models built on Canadian production or transshipment need recalculation — this week, not next quarter → Direct-from-Asia economics are back in the comparison set for US-bound furniture and home décor → HTS-level verification is urgent: some furniture lines are covered, others aren't What we're telling our US/EU clients this week: → Re-run your landed costs with tomorrow's rates, not last month's assumptions → Compare honestly: Chinese small-batch OEM at 301 rates vs. Canadian supply at 50% → Diversify before you need to — the buyers hurt worst by this week's change are the ones with a single corridor KJadeHome builds sourcing programs that survive tariff shocks: flexible small-batch production across ceramics, glass, and plastic, full export documentation, and landed-cost transparency from factory floor to port. Recalculating your North America supply chain? Let's run the numbers together. → https://kjadehome.com #Tariffs #SupplyChain #HomeDecor #FurnitureIndustry #Sourcing #OEM #B2B",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:48:48"
+        },
+        {
+            "author": "",
+            "profile_url": null,
+            "group_name": "",
+            "date": "2mo •",
+            "content": "Christmas Cushion Covers for B2B Buyers 🎄 Sonia Collections™ manufactures custom Christmas cushion covers for international wholesalers, retailers, home décor brands, importers and private-label businesses. ✨ Custom designs, colours & sizes 📦 Bulk manufacturing 🔖 Private Label / OEM available 📊 MOQ starts from 50 pcs ✈️ Air Shipping | 🚢 Sea Shipping 🌎 Worldwide Export Orders We welcome buyers from: 🇺🇸 USA | 🇨🇦 Canada | 🇮🇪 Ireland | 🇫🇷 France | 🇮🇹 Italy | 🇧🇷 Brazil | 🇭🇰 Hong Kong If you are planning your Christmas home décor collection, contact Sonia Collections™ for bulk manufacturing and export orders. Sonia Collections™ Keywords: Christmas cushion covers wholesale, Christmas cushion covers manufacturer, bulk cushion covers, custom cushion covers, private label home textiles, Christmas home décor wholesale, cushion cover exporter, USA home décor buyers, Canada home décor buyers, Ireland home décor buyers, France home décor buyers, Italy home décor buyers, Brazil home décor buyers, Hong Kong buyers.",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers Canada",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:10"
+        },
+        {
+            "author": "",
+            "profile_url": null,
+            "group_name": "",
+            "date": "9mo •",
+            "content": "🎃🍂 Seasonal Decor That Customers Love Every Fall. Add cozy charm to your seasonal inventory with the Decorative Harvest Plush Pumpkin. Designed with soft fabric and beautiful patterns like Navy Plaid, Orange Plaid, and Harvest Leaves, these pumpkins bring warmth and festive style to autumn displays, home décor setups, and retail shelves. Perfect for creating inviting fall centerpieces, mantel décor, store displays, and seasonal home accents. ✨ Product Highlights: ✔ Soft plush fabric with cozy fall textures ✔ Available in multiple sizes for versatile displays ✔ Stylish plaid & harvest patterns ✔ Ideal for shelves, mantels, centerpieces & seasonal décor ✔ Perfect retail item for fall and harvest collections 📦 Available in WHOLESALE / BULK ONLY 🌎 Supplying Across USA, Canada & All Latin America 🏪 Perfect for gift shops, home décor stores, seasonal retailers & distributors 📩 Contact Dynamic Distributors today for bulk pricing and inventory availability. 📞 Phone: +1 (845) 250-2050 📧 Email: info@dynamicdis.com 🌐 https://lnkd.in/eGXa_hGP (Submit an inquiry online) 📍 25 Robert Pitt Dr, Suite 210, Monsey, NY 10952 #DynamicDistributors #WholesaleFallDecor #AutumnDecorWholesale #BulkHomeDecor #HarvestDecor #SeasonalDecorWholesale #FallHomeDecor #RetailSeasonalDecor #WholesaleHomeGoods #B2BWholesaleSupply #USAWholesale #CanadaWholesale #LatinAmericaWholesale #ImportExportDecor #BulkRetailInventory #HomeDecorWholesale #GiftShopWholesale #FallDecor",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "nandip8011@gmail.com"
+                "info@dynamicdis.com"
             ],
-            "search_query": "Python Backend Developer W2 USA",
+            "search_query": "Home Decor Retailers Canada",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:16:20"
+            "extracted_at": "2026-12-19T17:49:13"
         },
         {
-            "author": "Vedaant Jaiswal •",
-            "profile_url": "https://www.linkedin.com/in/vedaant-jaiswal-16a097290/",
+            "author": "Animesh Das •",
+            "profile_url": "https://www.linkedin.com/in/animesh-das-a9450a149/",
+            "group_name": "",
+            "date": "5mo •",
+            "content": "🌍 Looking for Furniture & Home Décor Buyers in USA 🇺🇸 AP Export Hub is actively connecting with importers, wholesalers, retailers, and sourcing companies across the USA for handcrafted furniture and home décor products from India. Our sourcing network covers: ✔ Wooden Furniture ✔ Metal Furniture ✔ Handcrafted Home Décor ✔ Jute & Sustainable Products ✔ Customized Product Development ✔ Bulk Export Supply We are committed to providing quality products, competitive pricing, and reliable sourcing support for international buyers. If you are looking for a trusted sourcing partner from India, let's connect and explore business opportunities. 📩 Open for buyer inquiries and long-term partnerships. Animesh Das Proprietor | AP Export Hub #APExportHub #FurnitureExporter #HomeDecorExporter #IndianHandicrafts #USABuyers #ImportExport #GlobalTrade #B2B #FurnitureSupplier #HomeDecorSupplier #MadeInIndia",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:30"
+        },
+        {
+            "author": "Animesh Das •",
+            "profile_url": "https://www.linkedin.com/in/animesh-das-a9450a149/",
+            "group_name": "",
+            "date": "10mo •",
+            "content": "Handicraft • Home Décor • Furniture Exports I represent AP Export Hub, working with Indian handicraft, home décor, and furniture products crafted by skilled artisans and small manufacturing units across India. What we focus on is straightforward: quality that meets international buyer standards, clear export documentation, and reliable communication from inquiry to shipment. Our product range includes – Handcrafted home décor items – Wooden & metal handicrafts – Furniture & utility décor for retail and hospitality projects – Custom designs as per buyer requirements We actively work with buyers and sourcing partners for the USA and UAE markets, supporting both trial orders and long-term sourcing relationships. If you are: ✔ an importer ✔ a wholesaler/retailer ✔ a sourcing agent ✔ or a brand looking for reliable Indian suppliers Let’s connect. 📦 Export-ready | FOB / CIF support 🌍 Market focus: USA & UAE 📞 WhatsApp: +91 99338 74322 📧 Email: info.apexporthub@yahoo.com Feel free to check my profile or message directly for product details and discussions.",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "info.apexporthub@yahoo.com"
+            ],
+            "search_query": "Home Decor Buyers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:31"
+        },
+        {
+            "author": "",
+            "profile_url": null,
+            "group_name": "Global Trade and Compliance Contacts",
+            "date": "6mo •",
+            "content": "🌍 Connecting Global B2B Buyers with Authentic Indian Craftsmanship | www.apexporthub.com We are thrilled to announce that the official digital gateway for AP Export Hub is fully optimized and ready to serve international importers, wholesale buyers, and interior designers across the USA, UAE, UK, and Germany! At AP Export Hub, under the leadership of our proprietor Animesh Das, we have built a transparent, risk-free sourcing network that connects you directly with India’s premier, government-recognized artisan clusters. 📍 Explore Our Sourcing Backbone & Collections Directly On Our Website: 👉 www.apexporthub.com What we bring to your global supply chain: Direct Sourcing: Authentic Terracotta, Brass, Jute, Solid Wood Furniture, and Sustainable Storage directly from legendary clusters like Moradabad, Saharanpur, and West Bengal. Retail-Ready Quality Control: Strict monitoring of finishing, structural strength, and wood kiln-drying. Drop-Test Approved Packaging: Multi-layer transit protection and complete container palletization. 100% Export Compliances: Hassle-free customs with fumigation, phytosanitary certificates, and accurate certificates of origin (COO). Whether you are looking for eco-friendly home decor or bespoke OEM/private labeling solutions, we invite you to browse our portfolio and connect with our global trade desk. 📩 Inquiries: info@apexporthub.com 📱 WhatsApp / Call: +91 9933874322 🌐 Visit Us: www.apexporthub.com #B2BTrade #HandicraftsExporter #GlobalSourcing #SustainableDecor #IndianArtisans #APExportHub #WholesaleFurniture #USAImporters #UKDesigners",
+            "activity_urn": "urn:li:activity:7465848450480361474",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7465848450480361474/",
+            "emails": [
+                "info@apexporthub.com"
+            ],
+            "search_query": "Home Decor Buyers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:31"
+        },
+        {
+            "author": "Rahul Kumar •",
+            "profile_url": "https://www.linkedin.com/in/rahul-kumar-6049b077/",
+            "group_name": "",
+            "date": "6mo •",
+            "content": "\"Looking for wholesale buyers, importers, and home décor retailers in the USA 🇺🇸\" 🌿 From the hands of Indian artisans to homes around the world. Introducing our handcrafted Moonj Grass Storage Basket with Lid — a beautiful blend of sustainability, functionality, and traditional craftsmanship. Each piece is carefully handwoven using natural moonj grass, creating a versatile product that can be used as: ✔ Bread & Bakery Basket ✔ Kitchen Storage Container ✔ Gift Hamper Basket ✔ Eco-Friendly Home Décor At AADRI, we work directly with artisans to preserve traditional weaving techniques while creating products that fit modern lifestyles. We are currently looking to connect with: • Home décor retailers • Sustainable product distributors • Gift and lifestyle brands • Importers and wholesale buyers in the USA If you're sourcing authentic handmade products with a strong sustainability story, let's connect. 📩 Open for wholesale inquiries and export partnerships. 📧 [creativeaadri@gmail.com](mailto:creativeaadri@gmail.com) 📱 WhatsApp: +91-7500490470 #HandmadeInIndia #SustainableHomeDecor #EcoFriendlyProducts #WholesaleHomeDecor #HomeDecorBusiness #ArtisanMade #IndianHandicrafts #ImportExport #RetailBuyers #USAImporters #SustainableLiving #MadeInIndia #AADRI #MoonjGrass",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "creativeaadri@gmail.com"
+            ],
+            "search_query": "Home Decor Buyers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:32"
+        },
+        {
+            "author": "Shubham Jain •",
+            "profile_url": "https://www.linkedin.com/in/shubham-jain-27a122174/",
+            "group_name": "",
+            "date": "3mo •",
+            "content": "🌍 LOOKING FOR INTERNATIONAL BUYERS & IMPORTERS | INDIAN HANDICRAFTS Are you a buyer, importer, wholesaler, retailer, distributor, sourcing agent, or home décor brand looking for unique Indian handicrafts and décor products? 🇮🇳 We are looking to build long-term business relationships with buyers across: 🇺🇸 USA | 🇬🇧 UK | 🇦🇪 Dubai / UAE | 🇩🇪 Germany | 🇫🇷 France | 🇮🇹 Italy | 🇳🇱 Netherlands | 🇦🇺 Australia | 🌎 Worldwide ✨ Our Product Range Includes: • Metal Home Décor & Handicrafts • Urli & Candle Holders • Decorative Baskets & Gift Hampers • Festive & Seasonal Décor • Corporate & Promotional Gifting • Customized Products • Bulk & Wholesale Orders 💼 Why Work With Us? ✅ Export-oriented manufacturing & sourcing ✅ Competitive B2B pricing ✅ Bulk order capabilities ✅ Custom designs & customization ✅ Quality-focused production ✅ Reliable long-term business partnerships 📦 Looking for buyers who want to source directly from India. If you are interested in adding Indian handicrafts and home décor to your product range, let’s connect! 📩 DM us for our latest catalogue, product range & wholesale pricing. 🤝 Let’s build a successful international partnership — Made in India, Delivered Worldwide. #IndianHandicrafts #HandicraftExport #MadeInIndia #ExportFromIndia #InternationalBuyers #GlobalSourcing #WholesaleBuyers #Importers #HomeDecor #HomeDecorWholesale #USAImporters #UKBuyers #DubaiBusiness #UAEImporters #EuropeanBuyers #B2B #HandicraftBusiness #ExportBusiness #IndianExports",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:32"
+        },
+        {
+            "author": "Steven Builta •",
+            "profile_url": "https://www.linkedin.com/in/builta/",
+            "group_name": "",
+            "date": "4d •",
+            "content": "🏡 DIAMOND IN THE ROUGH… OR JUST AN UGLY KITCHEN? 💎 Sometimes the best homebuying opportunities are the ones other buyers overlook. Outdated kitchen? Tired bathrooms? Carpet that's been around since George Strait topped the charts? Don't cross that house off your list just yet! Here's what many buyers don't realize: 💰 You may be able to finance BOTH the purchase and the renovations with ONE mortgage. At Planet Home Lending, we have access to several renovation financing programs, including Fannie Mae HomeStyle, Freddie Mac CHOICERenovation, and FHA 203(k). Imagine purchasing a home in the neighborhood you've always wanted, negotiating a great price, and making the improvements YOUR way. That's where an experienced Realtor, lender, and contractor working together can uncover some terrific opportunities. In this week's House Money, we're looking beyond the ugly wallpaper to find the possibilities underneath. REALTORS: Have a buyer who loves the location but hates the kitchen? Let's talk before they cross that house off the list! Because sometimes the best homes aren't found. They're created. 🏡 👇 Read this week's House Money! #HouseMoney #RenovationLoans #TexasRealEstate #OklahomaRealEstate #Realtors #Homebuying",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:32"
+        },
+        {
+            "author": "Animesh Das •",
+            "profile_url": "https://www.linkedin.com/in/animesh-das-a9450a149/",
+            "group_name": "",
+            "date": "8mo • Edited •",
+            "content": "Sourcing handcrafted furniture & home décor from India isn’t difficult… if you know the right people. Most buyers struggle with: • Inconsistent quality • High MOQs • Poor communication • Delayed shipments Here’s the thing—these problems don’t come from India. They come from working with the wrong suppliers. At AP Export Hub, we work directly with skilled artisans and small manufacturers to deliver products that are: ✔️ Unique & handcrafted (not mass-produced) ✔️ Flexible in MOQ (perfect for testing new designs) ✔️ Consistent in quality ✔️ Ready for smooth export We don’t just supply products—we make sourcing simple and reliable. If you're a retailer or wholesaler in the USA or UAE looking to add distinctive handcrafted products to your collection— 📩 Message me for catalog & pricing 🌐 www.apexporthub.com #handcrafted #homedecor #furniture #export #globalsourcing #indiaexport #retailbusiness #wholesale #importexport",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:33"
+        },
+        {
+            "author": "Kapilesh Pandey •",
+            "profile_url": "https://www.linkedin.com/in/kapileshpandey/",
+            "group_name": "",
+            "date": "4mo •",
+            "content": "Turn Marble Trays Into a Higher-Margin Home Décor Line For USA home décor wholesalers, gift wholesalers and retailers, the challenge isn’t simply finding beautiful products. It’s finding products that give you healthy margins, strong shelf appeal and a reason for customers to buy. That’s where handcrafted marble décor can create an opportunity. From Marble Vanity Trays & Ash Trays to Serving Trays and Decorative Marble Trays, India Craftz offers export-ready products designed for buyers looking to add distinctive pieces to their home décor collection. The buyer pain points we address: ❌ Products that look similar to what competitors already offer ❌ Pressure on selling prices and margins ❌ Generic décor with little storytelling value ❌ Difficulty finding reliable suppliers for consistent quality ❌ Products that don’t create enough perceived value at retail Our solution: ✅ Handcrafted marble décor with premium visual appeal ✅ Multiple designs and sizes for different retail price points ✅ Custom designs & private-label opportunities ✅ Export-friendly packaging ✅ Wholesale quantities for B2B buyers ✅ A product story that helps retailers sell beyond just “another tray” The goal is simple: help you create a product range where the perceived value is higher than the sourcing cost—giving you more room for margin. If you are a USA home décor wholesaler, importer, gift wholesaler, retailer or boutique buyer looking to add marble décor to your collection, let’s discuss your requirements. 📩 DM me “MARBLE” and I’ll share our wholesale collection and discuss suitable products for your market. India Craftz | Exporting Indian Craftsmanship to Global Buyers 🌐 www.indiacraftz.com 📧 export@indiacraftz.com #MarbleDecor #HomeDecorWholesale #HomeDecorWholesaler #WholesaleHomeDecor #MarbleTray #MarbleVanityTray #MarbleServingTray #MarbleAshTray #USAWholesale #USABuyers #HomeDecorImporters #B2BHomeDecor",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "export@indiacraftz.com"
+            ],
+            "search_query": "Home Decor Retailers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:51"
+        },
+        {
+            "author": "Animesh Das •",
+            "profile_url": "https://www.linkedin.com/in/animesh-das-a9450a149/",
+            "group_name": "",
+            "date": "8mo • Edited •",
+            "content": "Craft meets global demand. We present a premium range of Handcrafted Wooden & Metal Candle Holders, designed to elevate modern living spaces and retail collections. ✔️ Wooden Collection – Natural texture, handcrafted detailing, warm aesthetic ✔️ Metal / Steel Collection – Sleek finish, modern appeal, high durability Each product is built with attention to detail and export-quality standards—perfect for: • Home décor brands • Gift & lifestyle retailers • Interior designers & hospitality projects 📦 Bulk supply available 🌍 Exporting to USA, UK & UAE markets 🛠 Customization supported (design, size, finish) If you're looking to source unique, high-margin décor products, let’s connect. 🌐 Website: apexporthub.com 📧 Email: info@apexporthub.com 📲 WhatsApp: +91 9933874322 #HomeDecor #CandleHolders #LuxuryDecor #Handcrafted #WoodenDecor #MetalDecor #ModernInteriors #InteriorDesign #HomeStyling #DecorInspiration #ExportBusiness #GlobalTrade #B2B #WholesaleSuppliers #RetailBuyers #ImportExport #MadeInIndia #IndianExporters #Sourcing #ProductDesign #USAmarket #UKbusiness #UAEmarket #HospitalityDesign #GiftIndustry",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "info@apexporthub.com"
+            ],
+            "search_query": "Home Decor Retailers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:52"
+        },
+        {
+            "author": "Animesh Das •",
+            "profile_url": "https://www.linkedin.com/in/animesh-das-a9450a149/",
+            "group_name": "",
+            "date": "10mo •",
+            "content": "Handcrafted décor, made for refined global spaces. At AP Export Hub, we work closely with skilled Indian artisans to create handcrafted metal and wooden home décor & gift items designed for international markets. Our focus is simple: Clean, premium finishes Small-batch & limited designs Flexible MOQ for trial orders Customization aligned with brand aesthetics We currently supply and develop collections suitable for boutique retailers, luxury gift stores, and interior-focused buyers across the Middle East, the UK, Europe, and the USA. If you value craftsmanship, consistency, and clear communication, we’d be glad to explore a conversation—no pressure, no mass catalogues. 📩 Open to meaningful B2B discussions and long-term collaborations. Animesh Das Exporter | Handcrafted Home Décor & Gifts 📍 India #Handcrafted #HomeDecor #LuxuryInteriors #ExportFromIndia #B2BSourcing #MiddleEastMarket #InteriorDecor #APExportHub",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:52"
+        },
+        {
+            "author": "Yasir K. •",
+            "profile_url": "https://www.linkedin.com/in/yasir-k-611889112/",
+            "group_name": "",
+            "date": "10mo •",
+            "content": "Excited to introduce our new range of small metal handmade birdhouses — thoughtfully designed and finished with vibrant, weather-resistant powder coating. We call this collection “Little Houses in the Neighbourhood” — a curated range of 10 unique designs, perfect for Spring/Summer assortments across garden centers, coastal stores, gift shops, and home décor retailers. Why retailers love this collection: • Strong seasonal visual appeal • Compact sizing — ideal for impulse sections & display tables • Durable metal construction with colourful powder coating • Easy to merchandise as a full 10-design story Now available through Wilco Home Inc and open for wholesale discussions with USA retailers and distributors. If you’re attending markets or sourcing for upcoming seasonal programs, I’d be happy to connect and share pricing, MOQs, and display concepts. Yasir Khan Wilco Home Inc 2066 Dallas Trade Mart Dallas, Texas 75207 #Wholesale #USARetail #GardenDecor #HomeDecor #SpringCollection #Sourcing #DallasTradeMart",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:53"
+        },
+        {
+            "author": "Rakesh Singh •",
+            "profile_url": "https://www.linkedin.com/in/rakeshsinghomsarva/",
+            "group_name": "",
+            "date": "11mo • Edited •",
+            "content": "We are OM SARVA INTERNATIONAL PVT. LTD., an Indian manufacturer & exporter of handcrafted bags, home décor, and accessories, supplying retailers across Europe, the UK, and the USA. We are currently looking to collaborate with: • Retailers & Boutiques • Wholesalers & Importers • Concept stores & Home décor buyers What we offer: ✔ Handmade & sustainable products ✔ Fast sample development (1 week) ✔ Production lead time (4–6 weeks) ✔ Flexible MOQs, any qtys will be respected (50-100 +) ✔ EU & UK export experience If you are looking for a reliable sourcing partner for upcoming collections (Winter reorders / Spring–Summer 2026), we’d be delighted to connect. 📩 Please feel free to comment or message us directly. — Rakesh Singh Managing Director OM SARVA INTERNATIONAL PVT. LTD. +91 9891545452, 9891535354,9891545458 https://lnkd.in/gh2DuFMB 👍",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:49:54"
+        },
+        {
+            "author": "Rodel Lapitan •",
+            "profile_url": "https://www.linkedin.com/in/rodel-lapitan-1401b2166/",
+            "group_name": "",
+            "date": "3mo •",
+            "content": "SELLERS: Before the photographer shows up... REMOVE THESE 10 THINGS! You don’t need to completely remodel your home to make it show better. Sometimes, taking things OUT makes the biggest difference. Here are 10 things I almost always recommend removing before we hit the market: 1. Personal & family photos - Give buyers room to picture their life there. 2. Extra furniture — Less furniture = rooms that feel bigger. 3. Countertop clutter - Especially in kitchens & bathrooms. Clean counters photograph beautifully. 4. Everything on the refrigerator - Magnets, photos, calendars, school papers... ALL of it. 5. About 30-40% of what’s in your closets Buyers WILL open them. A packed closet screams “not enough storage.” 6. Pet beds, bowls, crates & litter boxes. We love our pets. Buyers don’t need to see or smell the evidence. 7. Too many throw pillows & blankets - Cozy is good. Pillow explosion is not. 8. Excessive personal décor &collections - You want buyers looking at the HOUSE, not your stuff. 9. Bathroom products - Toothbrushes, razors, shampoo bottles, medications... tuck them away! 10. Anything you wouldn’t want photographed and living on the internet FOREVER BONUS: Walk outside and look at your front porch with fresh eyes. Shoes, hoses, toys, dead plants, random Amazon boxes... BYE. The goal isn’t to make your home feel empty. It’s to make it feel clean, spacious and easy for a buyer to imagine as THEIR home. Which one are you guilty of? I’m pretty sure we ALL have at least one. SAVE this if you’re thinking about selling. SEND it to someone who needs to start decluttering And if you’re thinking of buying or selling in California or Nevada, send me “HOME” and I’ll tell you exactly what I’d do and what I wouldn’t waste money on before putting vour home on the market. #californiarealestate #nevadarealestate #realtor #rodellapitan #pinoypotayo",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:08"
+        },
+        {
+            "author": "Tracy “Sparacino” Romero •",
+            "profile_url": "https://www.linkedin.com/in/tracy-sparacino-romero-isellhomes/",
+            "group_name": "",
+            "date": "2mo •",
+            "content": "I am sure your home decor is beautiful, but potential buyers like to picture their belongings in the space. So, decluttering and moving furniture out is a great place to start when preparing your home for sale. Let's talk about what other steps you should take, like hiring me as your agent. Tracy “Sparacino” Romero 🗝️🏡 Realtor | DRE 02138754 925.864.8000 tromero@kw.com Keller Williams Realty Serving Northern California",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "tromero@kw.com"
+            ],
+            "search_query": "Home Decor Buyers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:09"
+        },
+        {
+            "author": "Sandy McAlpine •",
+            "profile_url": "https://www.linkedin.com/in/sandyisyouragent/",
+            "group_name": "",
+            "date": "1d •",
+            "content": "January will bring a new wave of buyers who told themselves they would \"start after the first of the year.\" The buyers I like working with are usually already in motion by then. Not rushed. Positioned. They have walked the houses. They have a price point. They know what they will and will not live with in Myrtle Beach, Horry County, Pawleys Island, Georgetown, or Brunswick County. And if the right property shows up in December — or in the quiet days around the turn of the year — they are ready to write. Waiting until January to begin looking is not a strategy. It is a delay that often puts you in line with everyone else who had the same idea. If you want to be ahead of that crowd, the work starts now: a clear brief, a selective search, and a partner who will tell you when a house is worth your time. If that is how you want to enter the new year, send me a message and we can start before the calendar does. #GrandStrandRealEstate #MyrtleBeach #InvestmentProperty #SecondHome #CashBuyer",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:09"
+        },
+        {
+            "author": "Sanna Syngal •",
+            "profile_url": "https://www.linkedin.com/in/sanna-gupta-realtor/",
+            "group_name": "",
+            "date": "7mo •",
+            "content": "Things I'd never put in my bathroom as a realtor... because yes, I've seen them kill deals! And I've seen the same bathroom mistakes kill deals over and over. Here are the things I'd never put in my own bathroom because I know what buyers actually think when they see them: 1. Dark paint colors Navy, charcoal, black accent walls: They make bathrooms feel like caves. Bay Area buyers want bright, spa-like bathrooms that feel clean and open. Dark paint = Instant turnoff during showings. 2. Patterned or busy tile Geometric floor tile, bold backsplash, colorful grout. What feels trendy now looks dated in 3 years when you sell. Buyers see patterned tile and mentally add \"$15K to rip this out and replace it.\" 3. Carpet (Yes, people still do this) Carpeted bathrooms are moisture traps, mold magnets, and instant red flags for Bay Area buyers who expect tile or luxury vinyl throughout. If your bathroom has carpet, rip it out before listing. 4. Wallpaper (Especially bold patterns) Floral wallpaper, textured wallpaper, peel-and-stick trends: they all scream \"personal taste\" instead of \"universal appeal.\" Buyers don't want to spend their first weekend scraping wallpaper. They'll just lowball you instead. 5. Overly personal decor or clutter Family photos, toiletries everywhere, decorative collections. Buyers need to imagine THEIR life in the space, not be reminded they're in someone else's bathroom. Clear counters. Neutral towels. Minimal staging. 6. Outdated fixtures (brass, gold, mismatched finishes) Mixing chrome faucets with brass towel bars, or keeping builder-grade fixtures from 1995, makes the whole bathroom feel neglected. Updated fixtures = modern home. Mismatched = deferred maintenance. Bottom line: Your bathroom should feel like a clean, neutral, spa-like space, not a design experiment. What feels personal to you feels like a project to buyers. And projects = lower offers. Selling your Bay Area home? Let's talk pre-listing strategy. Realtor DRE #02191250 📧 sannarealtor@gmail.com 📱 (415) 548-3068 #BayArea #Realtor #RealEstate #California",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "sannarealtor@gmail.com"
+            ],
+            "search_query": "Home Decor Buyers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:09"
+        },
+        {
+            "author": "Anthony Robles •",
+            "profile_url": "https://www.linkedin.com/in/anthony-robles-910708113/",
+            "group_name": "",
+            "date": "6mo •",
+            "content": "SOLD | Laurel Canyon Blvd, Hollywood Hills Represented Buyer I'm proud to have represented my clients in the purchase of this extraordinary Laurel Canyon residence, famously featured by Elle Decor as the “Swankiest House in Hollywood.” Originally reimagined by acclaimed designers Ron Woodson and Jaime Rummerfield, this unique Hollywood Hills retreat offers approximately 2,000 square feet of thoughtfully designed living space, featuring three bedrooms, two bathrooms, abundant natural light, and a private canyon setting. Helping clients acquire homes that align with both their lifestyle and long-term goals is one of the most rewarding parts of this business. This property is a perfect example of a home that combines architectural character, design pedigree, and an exceptional location. Congratulations to my buyers on securing a truly special piece of Los Angeles real estate. A sincere thank you to The Ben Belack Group and Ryan Serhant. for their professionalism and collaboration throughout the transaction. Successful outcomes are built on strong relationships and teamwork. Buyer Representation by Anthony Robles Christie’s International Real Estate Southern California #LuxuryRealEstate #HollywoodHills",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Buyers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:10"
+        },
+        {
+            "author": "Sandy McAlpine •",
+            "profile_url": "https://www.linkedin.com/in/sandyisyouragent/",
             "group_name": "",
             "date": "3d •",
-            "content": "🚨 URGENT HIRING | Python Developer | New York, NY (Hybrid) 🇺🇸 📍 Location: New York, NY (Hybrid) 💼 Employment Type: Full-Time | W2 | C2C | Contract 📅 Experience: Minimum 1+ Year ⚡ Start Date: ASAP 📢 Open to candidates currently based in the USA 🇺🇸 We're urgently looking for talented Python Developers to join our team! If you're passionate about building scalable applications, backend development, automation, and modern software solutions, this opportunity is for you. ✅ Required Skills ✔ Minimum 1+ Year of Relevant Experience ✔ Core Python & Advanced Python ✔ Object-Oriented Programming (OOP) ✔ Django / Flask / FastAPI ✔ REST APIs & Microservices ✔ SQL & Database Management ✔ Data Structures & Algorithms ✔ Git & GitHub ✔ Unit Testing & Debugging ⭐ Preferred Skills ✔ Python Application Development ✔ Backend Development & Microservices Architecture ✔ Cloud Platforms — AWS / Azure / GCP ✔ Docker & Kubernetes ✔ Pandas, NumPy & Automation ✔ CI/CD Pipelines ✔ Agile / Scrum Methodologies ✔ Academic, Internship, or Personal Python Projects ✔ Strong Analytical & Communication Skills 🎓 Candidates with relevant internship, academic, or hands-on Python development experience are encouraged to apply! 📩 To Apply, Send Your Resume To: 📧 vedaantjaiswal2005@gmail.com ⚡ Immediate Interviews | Apply Now! #Hiring #PythonDeveloper #PythonJobs #UrgentHiring #Django #Flask #FastAPI #BackendDeveloper #SoftwareDeveloper #FullTimeJobs #USAJobs #NewYorkJobs #TechJobs #ITJobs #HiringNow",
+            "content": "The holidays are not a dead stretch for a serious offer. They are often when a seller finally wants an answer. Families gather. People talk about the house they have been trying to sell. Someone is tired of carrying two properties into a new year. Someone would rather have certainty than another month of showings around travel and guests. That does not mean you lowball a listing because it is December. It means a clean, well-structured offer — especially a cash or flexible one — can be more welcome now than it was in a busier season. I help buyers on the Grand Strand read the moment: who is truly ready to decide, what terms would actually help them, and where pushing too hard would stall a conversation that was otherwise going somewhere. If you have been watching a property in Myrtle Beach, Horry County, Pawleys Island, Georgetown, or Brunswick County, and you can move while the year is still winding down, this may be the window to have that talk. #HolidayRealEstate #GrandStrand #Negotiation #CashBuyer #MyrtleBeach",
             "activity_urn": null,
             "post_url": null,
-            "emails": [
-                "vedaantjaiswal2005@gmail.com"
-            ],
-            "search_query": "Python Backend Developer W2 USA",
+            "emails": [],
+            "search_query": "Home Decor Buyers in California",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:16:21"
+            "extracted_at": "2026-12-19T17:50:10"
         },
         {
-            "author": "Nandini Prasad •",
-            "profile_url": "https://www.linkedin.com/in/nandini-prasad-6b9317311/",
+            "author": "Tiziana (Anna) Del Monte •",
+            "profile_url": "https://www.linkedin.com/in/anna-delmonte/",
             "group_name": "",
-            "date": "3w • Edited •",
-            "content": "Software Engineer, 📍 USA – [Remote/Hybrid/City] ✅ Full-Time | W2 | C2C | Contract ⚡ Interview within 48 hours Build software that real users depend on, with a team that moves fast. 🔹 What you’ll do: Design, build, and test scalable applications Develop APIs and backend services Join code reviews and architecture discussions 🔹 What you need: Java/Python/JavaScript • APIs • SQL/NoSQL • Git • CI/CD • Cloud basics 🌟 Why apply: Quick hiring, modern tech stack, and growth opportunities 📩 Apply in 2 minutes: Email your resume + visa status + availability to nandip8011@gmail.com Subject: Software Engineer – Your Name ✅ We reply within 24 hours. #Hiring #SoftwareEngineer #Developer #Hiring #SpringBoot #USJobs #NowHiring",
+            "date": "6mo •",
+            "content": "Hiring Multiple Independent Sales Agencies or Agents Across the U.S. Represent a Luxury Canadian Heritage Brand. For more than 50 years, St Genève has been crafting some of the world's finest luxury bedding, linens, and down products. Designed and manufactured in British Columbia, Canada, our collections are featured in premier retailers and luxury homes throughout North America. As we continue to expand our U.S. presence, we are seeking established independent sales agencies or agents with 5+ years of experience representing premium and luxury brands in the home furnishings industry. We are currently looking for representation in: #California #Florida #Texas #NewYork #Illinois #Georgia #NorthCarolina #Tennessee #Colorado #Arizona #Oregon Ideal agencies or agents currently call on: • Luxury home furnishings retailers • Interior design firms and trade showrooms • Fine linen and bedding boutiques • Furniture and lifestyle retailers • Premium home décor accounts The ideal partner has an established network within the luxury home market and is looking to add a respected heritage brand known for exceptional craftsmanship, innovation, and service. If you are interested in learning more about this opportunity, please send me a direct message before July 15. #IndependentSalesRep #ManufacturersRep #LuxuryHome #InteriorDesign #HomeFurnishings #LuxuryRetail #SalesAgency #BeddingIndustry #TradeSales #LuxuryBrand",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:25"
+        },
+        {
+            "author": "Sam M. •",
+            "profile_url": "https://www.linkedin.com/in/sam-m-86b179214/",
+            "group_name": "",
+            "date": "9mo •",
+            "content": "🚨 HUGE BRAND NEW LIQUIDATION – KITCHENWARE, HOME DÉCOR & GENERAL MERCHANDISE 🚨 We’re offering a large case-packed closeout opportunity featuring retail-ready goods from well-known licensed brands. 📦 FOB: California, USA ✔ Brand New – Master Carton ✔ Retail Ready Goods ✔ MOQ: 500 PCS (Mix & Match Allowed) 🔹 Kitchenware 🔹 Small Appliances 🔹 Cookware & Bakeware 🔹 Glassware & Dinnerware 🔹 Outdoor & Seasonal 🔹 Home Essentials 🔥 Licensed Brands Include: BLACK+DECKER Corner Stone Prime Cuisine Emeril Lagasse Delta Oceanside Martha Stewart Perfect for: • Big box retailers • Discount chains • Online sellers • Amazon & marketplace sellers • Dollar stores • Export buyers • Liquidators & wholesalers This is strong branded inventory in master cartons — ideal for resale with solid margin potential. 📩 Contact us for the complete SKU list, pallet breakdown, and pricing details. 📞 519-566-1553 x224 Whatsapp +1-226-757-4483 📧 info@buysellcloseouts.com 🌐 buysellcloseouts.com Serious bulk buyers only — inventory moves fast. #Wholesale #Liquidation #CloseoutDeals #Kitchenware #HomeDecor #GeneralMerchandise #Retailers #AmazonSellers #Distributors #BulkInventory",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "nandip8011@gmail.com"
+                "info@buysellcloseouts.com"
             ],
-            "search_query": "Python Backend Developer W2 USA",
+            "search_query": "Home Decor Retailers in California",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:16:22"
+            "extracted_at": "2026-12-19T17:50:26"
         },
         {
-            "author": "Rishabh Uniyal •",
-            "profile_url": "https://www.linkedin.com/in/rishabh-uniyal-320546420/",
+            "author": "",
+            "profile_url": null,
+            "group_name": "Wholesale, Closeouts & Liquidation Exchange: Buyers helping Buyers",
+            "date": "9mo •",
+            "content": "🚨 HUGE BRAND NEW LIQUIDATION – KITCHENWARE, HOME DÉCOR & GENERAL MERCHANDISE 🚨 We’re offering a large case-packed closeout opportunity featuring retail-ready goods from well-known licensed brands. 📦 FOB: California, USA ✔ Brand New – Master Carton ✔ Retail Ready Goods ✔ MOQ: 500 PCS (Mix & Match Allowed) 🔹 Kitchenware 🔹 Small Appliances 🔹 Cookware & Bakeware 🔹 Glassware & Dinnerware 🔹 Outdoor & Seasonal 🔹 Home Essentials 🔥 Licensed Brands Include: BLACK+DECKER Corner Stone Prime Cuisine Emeril Lagasse Delta Oceanside Martha Stewart Perfect for: • Big box retailers • Discount chains • Online sellers • Amazon & marketplace sellers • Dollar stores • Export buyers • Liquidators & wholesalers This is strong branded inventory in master cartons — ideal for resale with solid margin potential. 📩 Contact us for the complete SKU list, pallet breakdown, and pricing details. 📞 519-566-1553 x224 Whatsapp +1-226-757-4483 📧 info@buysellcloseouts.com 🌐 buysellcloseouts.com Serious bulk buyers only — inventory moves fast. #Wholesale #Liquidation #CloseoutDeals #Kitchenware #HomeDecor #GeneralMerchandise #Retailers #AmazonSellers #Distributors #BulkInventory",
+            "activity_urn": "urn:li:activity:7432831976874811393",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7432831976874811393/",
+            "emails": [
+                "info@buysellcloseouts.com"
+            ],
+            "search_query": "Home Decor Retailers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:26"
+        },
+        {
+            "author": "Tiziana (Anna) Del Monte •",
+            "profile_url": "https://www.linkedin.com/in/anna-delmonte/",
+            "group_name": "",
+            "date": "5mo •",
+            "content": "Hiring Multiple Independent Sales Agencies or Agents Across the U.S. Represent a Luxury Canadian Heritage Brand. For more than 35 years, St Genève has been crafting some of the world's finest luxury bedding, linens, and down products. Designed and manufactured in British Columbia, Canada, our collections are featured in premier retailers and luxury homes throughout North America. As we continue to expand our U.S. presence, we are seeking established independent sales agencies or agents with 5+ years of experience representing premium and luxury brands in the home furnishings industry. We are currently looking for representation in: #California #Florida #Texas #NewYork #Illinois #Georgia #NorthCarolina #Tennessee #Colorado #Arizona #Oregon Ideal agencies or agents currently call on: • Luxury home furnishings retailers • Interior design firms and trade showrooms • Fine linen and bedding boutiques • Furniture and lifestyle retailers • Premium home décor accounts The ideal partner has an established network within the luxury home market and is looking to add a respected heritage brand known for exceptional craftsmanship, innovation, and service. If you are interested in learning more about this opportunity, please come by the Mobital Showroom in Las Vegas at B780-B775 from July 24-30 or email me at tiziana@ stgeneve.com #IndependentSalesRep #ManufacturersRep #LuxuryHome #InteriorDesign #HomeFurnishings #LuxuryRetail #SalesAgency #BeddingIndustry #TradeSales #LuxuryBrand",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:26"
+        },
+        {
+            "author": "Karthikeyan Krishnakumar •",
+            "profile_url": "https://www.linkedin.com/in/karthikeyan-krishnakumar-mlo-realtor/",
+            "group_name": "",
+            "date": "1w •",
+            "content": "6th Annual Holiday Market & Photos with Santa Let’s connect and talk about the latest insights in the industry! #northcarolinarealestate #charlotterealestate #cltrealestate #charlotterealtor #ncrealtor #ncrealtors #raleighrealestate #raleighrealtor #durhamrealtor #clthomes https://lnkd.in/dsXdaixr",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:27"
+        },
+        {
+            "author": "Vlada Pikalova •",
+            "profile_url": "https://www.linkedin.com/in/vlada-pikalova-163815245/",
+            "group_name": "",
+            "date": "4d •",
+            "content": "Even in 2026, developers still build physical sales galleries. And I think that's telling. In Coral Gables, Florida, a new sales gallery opened this autumn for a 117-residence condominium that's already under construction. It was designed as an extension of the project itself, so buyers can see finishes, architecture and amenities up close while the building rises. Digital tools reach buyers anywhere. But at the moment of a big decision, people still want to touch a material and sit in a space. My question: is the future of sales galleries physical, digital, or a hybrid where renders, tours and real materials live in the same room? 👇 #CGIKITE #CGI #ArchViz #SalesGallery #RealEstateMarketing #FloridaRealEstate #NewDevelopment #PropTech",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor Retailers in California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:27"
+        },
+        {
+            "author": "",
+            "profile_url": null,
+            "group_name": "",
+            "date": "8mo •",
+            "content": "Lost your GSP benefits in 2023? Paying 6–12% MFN duties on Indian home decor? That chapter just ended. The India–EU FTA concluded on January 27, 2026 — and it zeroes out duty on handicrafts, textiles, gems, and furniture. If you import home decor and lifestyle products from India into Europe, your landed cost just got a lot more competitive. We broke down what changed, how Rules of Origin work, and why this is the moment to build (or scale) your India sourcing programme. Read the full article → #IndiaEUFTA #sourcing2026 #homedecorimports #importfromindia",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:42"
+        },
+        {
+            "author": "Sonam Goyal •",
+            "profile_url": "https://www.linkedin.com/in/sonam-goyal-b2368140b/",
+            "group_name": "",
+            "date": "7mo •",
+            "content": "Excited to introduce Export With Care — focused on sourcing and exporting decorative & scented candles for global home décor, gifting, and lifestyle markets. Looking forward to connecting with professionals, importers, wholesalers, and businesses in the home décor and fragrance industry.",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:42"
+        },
+        {
+            "author": "Yasir K. •",
+            "profile_url": "https://www.linkedin.com/in/yasir-k-611889112/",
+            "group_name": "",
+            "date": "1mo •",
+            "content": "To all the Home décor importers, wholesalers, retailers, and private-label brands. Are you currently looking for new suppliers in India? At JS Sourcing Inc. I help international buyers explore sourcing opportunities across categories such as: 🪵 Wooden and mango wood décor ⚙️ Metal decorative accessories 🕯️ Candleholders and tabletop décor 🖼️ Wall décor and photo frames 🏺 Marble, ceramics, and selected handicrafts 🌿 Outdoor and garden décor We can support manufacturer identification, product development, supplier coordination, quality inspections, and shipment coordination. Whether you’re refreshing an existing assortment or exploring a new product category, we’d be happy to understand your requirements. Send me a message with: 1. Your product category. 2. Your destination market. 3. Your approximate order requirements. Let’s explore whether JS Sourcing Inc. is the right fit for your business. #HomeDecor #Wholesale #IndiaSourcing #ImportExport",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:43"
+        },
+        {
+            "author": "Avneet Mann •",
+            "profile_url": "https://www.linkedin.com/in/avneet-mann-462741a2/",
+            "group_name": "",
+            "date": "9mo •",
+            "content": "In light of the EU FTA, we’re mapping the cost/margin structure for selling home décor & accessories into independent stores in Europe. If you/someone you know wholesale to boutiques/concept stores (distributor/importer/agent/showroom), could you connect us? Would be greatful for a quick 15-minute chat on margins, MOQs, payment terms, and ex-stock fulfillment. Muchas gracias!",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:43"
+        },
+        {
+            "author": "Akanksha Garg •",
+            "profile_url": "https://www.linkedin.com/in/akankshagargik/",
+            "group_name": "",
+            "date": "9mo •",
+            "content": "Hello Connections, We are actively looking to connect with serious importers, wholesale buyers, retailers, and distributors in the UAE & Saudi Arabia for our premium range of Indian Handicrafts, Metal Home Décor & Wooden Products. 🌟 Our Specialization: ✨ Metal Home Décor & Tableware ✨ Planters, Vases & Decorative Bowls ✨ Candle Holders & Hurricanes ✨ Decorative Trays & Baskets ✨ Metal Furniture & Accent Pieces ✨ Retail & Private Label Décor Products We offer: ✔ Authentic Indian craftsmanship ✔ Competitive export pricing ✔ Reliable quality control ✔ On-time production & shipment ✔ Customization & bulk supply If you are sourcing unique handcrafted décor products for your retail store, brand, hotel projects, or distribution network — let’s connect and explore a long-term partnership. We believe in building business relationships based on trust, quality & commitment. 📩 Feel free to message me directly or email us for our latest catalog. I K HANDICRAFT Since 2012 | Moradabad, India 📧 INFO@IKHANDICRAFT.com #IndianHandicrafts #HomeDecor #MetalDecor #WoodenDecor #TabletopDecor #ImportExport #UAEbusiness #SaudiBusiness #Wholesale #RetailBuyers #InteriorDesign #HospitalitySuppliers #Moradabad #GlobalTrade #ExportBusiness",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "info@ikhandicraft.com"
+            ],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:43"
+        },
+        {
+            "author": "",
+            "profile_url": null,
+            "group_name": "Home Hard Goods - Design | Sourcing | Logistics",
+            "date": "4mo •",
+            "content": "🚀 We're Hiring | Sourcing Agents & Business Development PartnersJayvar Inc. is expanding its global presence and is looking for Sourcing Agents and Business Development Partners to join our growing network.Locations: United States | United Kingdom | Netherlands | Germany | France | Italy | Spain I South AfricaIf you have a strong network of importers, wholesalers, retailers, furniture brands, home décor companies, hospitality buyers, or interior designers, we'd love to work with you.Why Partner with Jayvar Inc.?✅ Attractive Commission Structure✅ Long-Term Growth Opportunities✅ Consistent Business Pipeline✅ Complete Sourcing & Supply Chain Support from India✅ Expertise in Furniture, Home Décor, Handicrafts, Lighting & Lifestyle ProductsWe help businesses source from trusted Indian manufacturers with a focus on quality, competitive pricing, transparent communication, and reliable deliveries.Whether you're an independent sourcing professional, a business consultant, or a sales expert looking to expand your portfolio, this is an opportunity to grow with a trusted sourcing partner.📩 Interested? Send us a direct message or email us at office@jayvarinc.com.Let's build successful global partnerships together. #Hiring #SourcingAgent #BusinessDevelopment #GlobalSourcing #ImportExport #Furniture #HomeDecor #Handicrafts #MadeInIndia #Procurement",
+            "activity_urn": "urn:li:activity:7495733336145805312",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7495733336145805312/",
+            "emails": [
+                "office@jayvarinc.com.let"
+            ],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:44"
+        },
+        {
+            "author": "Ankit Agnihotri •",
+            "profile_url": "https://www.linkedin.com/in/ankit-agni/",
+            "group_name": "",
+            "date": "9mo •",
+            "content": "Expanding our global export network. We work with retail brands, importers, and wholesalers looking for premium handcrafted wooden home décor from India. Our focus: • Retail-ready designs • Consistent export quality • MOQ-friendly production • Reliable supply from artisan clusters If you source wooden home décor, serveware, or gift collections for retail — I’d be glad to connect. #HomeDecor #RetailBuyers #Wholesale #ImportExport #GlobalSourcing #MadeInIndia",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:44"
+        },
+        {
+            "author": "Zaryat Siddiqui •",
+            "profile_url": "https://www.linkedin.com/in/zaryat-siddiqui-a51878371/",
+            "group_name": "",
+            "date": "8mo • Edited •",
+            "content": "🌍 Looking for Reliable Home Decor Export Partners? AmericasMart Atlanta | ANDMORE® #AtlantaMarket Nestasia Home Centre India Market99 Casa Decor Rabyana Design india Buyingsourcing IndiaMART InterMESH Limited Mason Homes Mason Home by Amarsons International Interior Design Association Gurdeep Malhi Azoonis International Irene Ananikyan Justin Kachan Elise Kotelnikova Anuj Kumar Yadav Indsource International Era Sourcing Zahir Abdul Latheef Geniemode Indsource International Indsource International SD Global Logistics India Private Limited SD Industries, LLC #CitiTrends #CITITRENDS #LivintheCITILIFE #LiveBold Transform your product sourcing with premium handcrafted home decoration items directly from India 🇮🇳 We specialize in: ✨ Decorative Lamps & Lighting ✨ Rattan & Handwoven Products ✨ Metal & Brass Decor ✨ Modern & Luxury Interior Pieces 💼 Why Buyers Choose Us: ✔ Consistent Quality & Finishing ✔ Competitive Export Pricing ✔ Custom Design & OEM Support ✔ Timely Production & Global Shipping From boutique stores to large retail chains — we help you deliver **unique, high-demand home decor collections** that stand out in the market. 📦 Currently exporting to multiple countries & actively looking to collaborate with: • Importers • Buying Agencies • Retail Chains • Interior Designers 👉 Let’s build a long-term business partnership. 📩 DM me or comment “INTERESTED” to connect. #HomeDecor #HomeDecorExport #ImportExport #GlobalTrade #InteriorDesign #HomeDecorIndia #ExportBusiness #Importers #BuyingAgents #B2B #WholesaleHomeDecor #HandmadeProducts #IndianExports #HomeStyling #LuxuryDecor #RetailBuyers #InteriorDecor #MadeInIndia #DecorSuppliers #BusinessGrowth",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:45"
+        },
+        {
+            "author": "Rahul Chaudhary •",
+            "profile_url": "https://www.linkedin.com/in/rahul-chaudhary-6a2a74399/",
+            "group_name": "",
+            "date": "5mo •",
+            "content": "🌍 Looking for Reliable Wooden Handicrafts Supplier from India? At Skybridge Global Exports, we manufacture and export premium-quality wooden handicrafts and home décor products. ✔ Export Quality ✔ Custom Designs ✔ Private Label / OEM ✔ Competitive Prices ✔ Worldwide Shipping We are looking to connect with importers, wholesalers, distributors, and retailers across Europe, the USA, the Middle East, and other international markets. If you're looking for a trusted sourcing partner from India, let's connect. 📩 Feel free to send me a message. #WoodenHandicrafts #HomeDecor #Export #ImportExport #MadeInIndia #B2B #GlobalTrade #SkybridgeGlobalExports",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor importers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:50:45"
+        },
+        {
+            "author": "SANGEETA VASISHTA •",
+            "profile_url": "https://www.linkedin.com/in/sangeeta-vasishta-b5a88714/",
+            "group_name": "",
+            "date": "1mo •",
+            "content": "Calling All Manufacturers, Exporters, Wholesalers & Stocklot Suppliers in India! I am actively looking to connect with suppliers offering ready stocks, surplus inventory, stocklots, cancelled orders and unique products across multiple categories. We are open to exploring opportunities across: * Home Décor & Home Furnishings * Home Textiles, Bedding & Bath * Garments, Apparel & Accessories * Seasonal, Christmas & Festive Décor * Kitchenware, Tableware & Lifestyle Products * Bags, Gifts, Handicrafts & Accessories * Fabrics, Made-ups & Other Product Categories * Surplus Stocks, Export Surplus & Clearance Lots If you have stock available for immediate sale, discontinued collections, excess production, cancelled export orders or interesting products that need the right buyer, I would love to hear from you. We are open to exploring opportunities across categories and price points, depending on product quality, quantity and commercial viability. Suppliers, manufacturers and stocklot dealers — please connect with me or send your product catalogue, stocklist, photographs, quantities and best FOB/Ex-Works prices via DM! Mail at sales@springsdecor.com Let’s connect and explore business opportunities! #Sourcing #StockLots #ExportSurplus #ExcessInventory #Manufacturers #Wholesale #IndiaSourcing #HomeDecor #Apparel #BuyingAndSourcing",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "sales@springsdecor.com"
+            ],
+            "search_query": "Home Decor wholesalers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:51:00"
+        },
+        {
+            "author": "Rakesh Singh •",
+            "profile_url": "https://www.linkedin.com/in/rakeshsinghomsarva/",
+            "group_name": "",
+            "date": "11mo •",
+            "content": "Now Open for New Retail & Wholesale Partnerships – EU & UK We are OM SARVA INTERNATIONAL PVT. LTD., an Indian manufacturer & exporter of handcrafted bags, home décor, and accessories, supplying retailers across Europe, the UK, and the USA. We are currently looking to collaborate with: • Retailers & Boutiques • Wholesalers & Importers • Concept stores & Home décor buyers What we offer: ✔ Handmade & sustainable products ✔ Fast sample development (1 week) ✔ Production lead time (4–6 weeks) ✔ Flexible MOQs ✔ EU & UK export experience If you are looking for a reliable sourcing partner for upcoming collections (Winter reorders / Spring–Summer 2026), we’d be delighted to connect. 📩 Please feel free to comment or message us directly. — Rakesh Singh Managing Director OM SARVA INTERNATIONAL PVT. LTD. Email: info@omsarvainternational.com Website: https://lnkd.in/gh2DuFMB Phone / WhatsApp: +91 9891545452 | +91 9891535354 | +91 9891545458",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "info@omsarvainternational.com"
+            ],
+            "search_query": "Home Decor wholesalers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:51:00"
+        },
+        {
+            "author": "Zaryat Siddiqui •",
+            "profile_url": "https://www.linkedin.com/in/zaryat-siddiqui-a51878371/",
+            "group_name": "",
+            "date": "9mo • Edited •",
+            "content": "🌍 Looking for Reliable #Handcrafted #Home #Décor #Export Partner? #MacrameMirror #MacrameDecor #BohoMirror #BohoHomeDecor We specialize in premium handmade macrame mirrors & boho home décor products, crafted with high-quality cotton rope and detailed finishing. ✨ Elegant ✨ Sustainable ✨ Export-quality ✨ Custom designs available Our products are perfect for: ✔ Home décor brands ✔ #Interior designers ✔ Online marketplaces ✔ Retail chains ✔ #Bulk importers We are actively looking to collaborate with global buyers, wholesalers, and importers who value craftsmanship and premium finishing. 📦 Bulk orders accepted 🚢 Worldwide shipping available 🎨 Customization & private labeling possible If you’re sourcing unique handmade décor products for your market, let’s connect and grow together. 📩 DM for catalog & wholesale pricing. #HandmadeHomeDecor #MacrameDecor #BohoStyle #HomeDecorExport #GlobalTrade #ExportBusiness #B2B #WholesaleSupplier #InteriorDesign #SustainableProducts #MadeInIndia #InternationalBuyers #ImportExport #LuxuryHomeDecor #SmallBusinessOwner",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor wholesalers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T17:51:01"
+        },
+        {
+            "author": "Yasir K. •",
+            "profile_url": "https://www.linkedin.com/in/yasir-k-611889112/",
             "group_name": "",
             "date": "3w •",
-            "content": "🚨 IMMEDIATE HIRING | Full Stack Developer | USA CANDIDATES BASED IN USA ONLY 📍 Location: USA (Remote / Hybrid / Onsite, project-dependent) 📅 Duration: Contract / Long-Term Project 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP Looking to build complete web applications from frontend to backend? We are seeking Full Stack Developers to develop and maintain end-to-end applications. ✅ Required Skills ✔️ HTML, CSS and JavaScript ✔️ React.js / Angular ✔️ Node.js / Python / Java ✔️ REST API development ✔️ SQL / MongoDB ✔️ Git and version control ⭐ Preferred Skills ✔️ Next.js ✔️ AWS / Azure ✔️ Docker and Kubernetes ✔️ CI/CD pipelines ✔️ Agile development 📩 Apply by sending your resume to: rishabhhh68@gmail.com Visa status + Updated Resume #Connections #Hiring #FullStackDeveloper #ReactJS #NodeJS #WebDevelopment #USAJobs #HiringNow",
+            "content": "Planning to source home décor or handicrafts or even any other stuff from India? Let’s start with a conversation about your requirements. At JS Sourcing Inc., we can discuss: ✓ Which product categories you’re exploring. ✓ What type of manufacturer may suit your requirements. ✓ What information is needed to request quotations. ✓ What quality and packaging requirements should be established. ✓ What sourcing and coordination support your project may require. The first step is understanding your needs before proposing a sourcing approach. If you’re an importer, wholesaler, retailer, or private-label brand, message me with the word INDIA SOURCING and a brief description of your product category. I’ll review the requirements and discuss the appropriate next steps. #IndiaSourcing #SourcingConsultant #HomeDecor #Procurement",
             "activity_urn": null,
             "post_url": null,
-            "emails": [
-                "rishabhhh68@gmail.com"
-            ],
-            "search_query": "Python Backend Developer W2 USA",
+            "emails": [],
+            "search_query": "Home Decor wholesalers",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:16:22"
-        },
-        {
-            "author": "Misbah Batool •",
-            "profile_url": "https://www.linkedin.com/in/misbah-batool-27ab9b368/",
-            "group_name": "",
-            "date": "2w •",
-            "content": "🚨 HIRING NOW | Full Stack Developer | USA 📍 Location: USA (Remote / Hybrid / Onsite, project- dependent) 📅 Duration: Contract / Long-Term Project 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP Want to own the product from database to UI? We are seeking Full Stack Developers to build complete, scalable web applications. ✅ Required Skills ✔️ JavaScript / TypeScript ✔️ React / Angular / Vue ✔️ Node.js / Python / Java backend ✔️ REST and GraphQL APIs ✔️ SQL and NoSQL databases (PostgreSQL / MongoDB) ✔️ Git and CI/CD ⭐ Preferred Skills ✔️ Next.js / SSR ✔️ AWS / Azure / GCP ✔️ Docker and Kubernetes ✔️ Testing (Jest / Cypress) 📩 Apply by sending your resume to: rifawara@gmail.com #Hiring #FullStackDeveloper #FullStack #ReactJS #NodeJS #WebDevelopment #USAJobs #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "rifawara@gmail.com"
-            ],
-            "search_query": "Python Backend Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:16:23"
-        },
-        {
-            "author": "Suhana Maurya •",
-            "profile_url": "https://www.linkedin.com/in/suhana-maurya-031349375/",
-            "group_name": "",
-            "date": "3w •",
-            "content": "🚨 IMMEDIATE HIRING | Full Stack Developer | USA CANDIDATES BASED IN USA ONLY 📍 Location: USA (Remote / Hybrid / Onsite, project-dependent) 📅 Duration: Contract / Long-Term Project 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP Looking to build complete web applications from frontend to backend? We are seeking Full Stack Developers to develop and maintain end-to-end applications. ✅ Required Skills ✔️ HTML, CSS and JavaScript ✔️ React.js / Angular ✔️ Node.js / Python / Java ✔️ REST API development ✔️ SQL / MongoDB ✔️ Git and version control ⭐ Preferred Skills ✔️ Next.js ✔️ AWS / Azure ✔️ Docker and Kubernetes ✔️ CI/CD pipelines ✔️ Agile development 📩 Apply by sending your resume to: suhanamaurya.2110@gmail.com Visa status + Updated Resume #Connections #Hiring #FullStackDeveloper #ReactJS #NodeJS #WebDevelopment #USAJobs #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "suhanamaurya.2110@gmail.com"
-            ],
-            "search_query": "Python Backend Developer W2 USA",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-19T17:16:23"
+            "extracted_at": "2026-12-19T17:51:02"
         }
     ]
 }

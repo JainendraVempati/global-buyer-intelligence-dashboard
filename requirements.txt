@@ -8,6 +8,7 @@ fastapi
 uvicorn[standard]
 pydantic
 argon2-cffi
+cryptography
 httpx
 sqlalchemy
 pypdf

@@ -1,0 +1,24 @@
+[
+  {
+    "source_key": "sha256:c5d7f04697fa33f36624c8e8940ffbc7bcd74c2b7d886306b66b1b4435581b9d",
+    "original_query": "Find home decor buyers in USA",
+    "search_mode": "B2B_LEAD_GENERATION",
+    "post_url": null,
+    "activity_urn": null,
+    "linkedin_author": null,
+    "original_content": "Looking for home decor suppliers",
+    "match_status": "VALID",
+    "match_score": 75,
+    "industry_match": true,
+    "location_match": true,
+    "intent_match": true,
+    "role_match": false,
+    "reason": "The post matches the requested B2B search 'Find home decor buyers in USA'.",
+    "matched_evidence": [
+      "decor",
+      "home",
+      "suppliers"
+    ],
+    "validator_engine": "DETERMINISTIC"
+  }
+]

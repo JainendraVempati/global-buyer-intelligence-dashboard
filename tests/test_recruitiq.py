@@ -416,8 +416,27 @@ def test_import_and_api_end_to_end(tmp_path, monkeypatch):
     assert summary_again["business_leads_inserted"] == 0
 
     monkeypatch.setattr(app_module, "DB", db_path)
+    monkeypatch.setenv("RECRUITIQ_DB_PATH", str(db_path))
     app_module._migrated_dbs.clear()
     client = TestClient(app_module.app)
+
+    # Unauthenticated dashboard access is rejected
+    assert client.get("/api/dashboard").status_code == 401
+
+    client.post(
+        "/api/auth/register",
+        json={
+            "full_name": "E2E Tester",
+            "email": "e2e@example.com",
+            "password": "E2ePassphrase2026!",
+            "confirm_password": "E2ePassphrase2026!",
+            "accepted_terms": True,
+        },
+    )
+    assert client.post(
+        "/api/auth/login",
+        json={"email": "e2e@example.com", "password": "E2ePassphrase2026!"},
+    ).status_code == 200
 
     dash = client.get("/api/dashboard").json()
     assert dash["counts"]["job_requirements"] == 1
@@ -487,7 +506,7 @@ def test_import_and_api_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(
         ai_manager,
         "analyze_all_posts",
-        lambda search_mode=None, search_context=None: seen_modes.append(("ai", search_mode, bool(search_context))) or [],
+        lambda search_mode=None, search_context=None, posts_override=None: seen_modes.append(("ai", search_mode, bool(search_context))) or [],
     )
     monkeypatch.setattr(
         filtering,

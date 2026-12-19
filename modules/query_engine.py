@@ -1,9 +1,10 @@
 
 import json
+import os
 import ollama
 
 
-MODEL_NAME = "qwen2.5:7b"
+MODEL_NAME = os.environ.get("RECRUITIQ_QWEN_MODEL", "qwen2.5:7b")
 
 
 def call_qwen(prompt):

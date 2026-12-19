@@ -27,6 +27,10 @@ EXPECTED_PHASE3_TABLES = {
     "user_sessions",
     "auth_tokens",
     "auth_audit_logs",
+    "email_send_attempts",
+    "email_suppression",
+    "gmail_sync_state",
+    "match_validation_results",
 }
 
 EXPECTED_PHASE3_INDEXES = {
@@ -67,9 +71,11 @@ def test_fresh_database_creates_all_tables_and_indexes(tmp_path):
             (1, "shared_core_schema"),
             (2, "multi_user_preparation"),
             (3, "auth_sessions_and_security"),
+            (4, "outreach_and_profile_config"),
+            (5, "match_validation_results"),
         ]
         assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 3
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 5
         assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
     finally:
         conn.close()
@@ -83,7 +89,7 @@ def test_migrations_are_idempotent(tmp_path):
         conn.commit()
         assert second_run == []
         count = conn.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]
-        assert count == 3
+        assert count == 5
     finally:
         conn.close()
 

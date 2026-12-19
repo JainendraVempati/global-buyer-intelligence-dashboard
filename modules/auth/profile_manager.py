@@ -23,7 +23,11 @@ def get_user_with_profile(conn: sqlite3.Connection, user_id: int) -> dict[str, A
             p.phone,
             p.company_name,
             p.designation,
-            p.location
+            p.location,
+            p.products_services,
+            p.website,
+            p.email_signature,
+            p.preferred_tone
         FROM users u
         LEFT JOIN user_profiles p ON p.user_id = u.user_id
         WHERE u.user_id = ?""",
@@ -46,8 +50,12 @@ def update_user_profile(
     company_name: str | None = None,
     designation: str | None = None,
     location: str | None = None,
+    products_services: str | None = None,
+    website: str | None = None,
+    email_signature: str | None = None,
+    preferred_tone: str | None = None,
 ) -> dict[str, Any]:
-    """Update the authenticated user's name and profile fields."""
+    """Update the authenticated user's name and profile/outreach fields."""
     if full_name is not None:
         cleaned_name = clean_text(full_name)
         if not cleaned_name:
@@ -64,6 +72,22 @@ def update_user_profile(
         company_name=company_name,
         designation=designation,
         location=location,
+    )
+    conn.execute(
+        """UPDATE user_profiles SET
+            products_services = COALESCE(?, products_services),
+            website = COALESCE(?, website),
+            email_signature = COALESCE(?, email_signature),
+            preferred_tone = COALESCE(?, preferred_tone),
+            updated_at = CURRENT_TIMESTAMP
+        WHERE user_id = ?""",
+        (
+            clean_text(products_services),
+            clean_text(website),
+            clean_text(email_signature),
+            clean_text(preferred_tone),
+            user_id,
+        ),
     )
     profile = get_user_with_profile(conn, user_id)
     if not profile:

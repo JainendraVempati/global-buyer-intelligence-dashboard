@@ -60,6 +60,10 @@ class ProfileUpdateRequest(BaseModel):
     company_name: str | None = None
     designation: str | None = None
     location: str | None = None
+    products_services: str | None = None
+    website: str | None = None
+    email_signature: str | None = None
+    preferred_tone: str | None = None
 
 
 class ChangePasswordRequest(BaseModel):
@@ -253,6 +257,17 @@ def api_me(
     return profile
 
 
+@router.get("/profile")
+def api_get_profile(
+    current_user: dict[str, Any] = Depends(get_current_user),
+    conn: sqlite3.Connection = Depends(get_auth_db),
+):
+    profile = get_user_with_profile(conn, current_user["user_id"])
+    if not profile:
+        raise HTTPException(status_code=401, detail="Authentication required.")
+    return profile
+
+
 @router.put("/profile")
 def api_update_profile(
     payload: ProfileUpdateRequest,
@@ -269,6 +284,10 @@ def api_update_profile(
                 company_name=payload.company_name,
                 designation=payload.designation,
                 location=payload.location,
+                products_services=payload.products_services,
+                website=payload.website,
+                email_signature=payload.email_signature,
+                preferred_tone=payload.preferred_tone,
             )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

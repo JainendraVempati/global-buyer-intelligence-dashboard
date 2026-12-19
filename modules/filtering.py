@@ -426,6 +426,35 @@ def qualify_b2b_lead(post: dict, search_context: dict | None = None) -> dict:
         post["post_category"] = "IRRELEVANT"
         return post
 
+    # Phase 12: Distinguish B2B matching platforms/intermediaries from actual buyers
+    platform_terms = (
+        "b2b matching platform",
+        "matching platform",
+        "trade portal",
+        "sourcing platform",
+        "matchmaking platform",
+        "gsf match",
+    )
+    if lead_class in {"INTERMEDIARY_PLATFORM", "PLATFORM", "MARKETPLACE"} or any(
+        term in blob for term in platform_terms
+    ):
+        post["lead_classification"] = "INTERMEDIARY_PLATFORM"
+        post["buyer_status"] = "NOT_BUYER"
+        post["qualification_status"] = "REJECTED_ROLE"
+        post["qualification_reason"] = "B2B matching platform or intermediary rather than a direct buyer."
+        post["is_business_lead"] = False
+        post["post_category"] = "IRRELEVANT"
+        return post
+
+    # Phase 12: Prevent closeout/liquidation sellers from being misclassified as CONFIRMED_BUYER
+    closeout_terms = ("buy sell closeouts", "closeout", "liquidator", "liquidation")
+    if any(term in blob for term in closeout_terms) and "looking to buy" not in blob:
+        post["business_role"] = "SELLER"
+        post["buyer_status"] = "NOT_BUYER"
+        if lead_class in {"BUYER", "IMPORTER", "BUYING_AGENT", ""}:
+            post["lead_classification"] = "SELLER"
+            lead_class = "SELLER"
+
     category = str(post.get("post_category") or "IRRELEVANT").upper()
     if category == "IRRELEVANT":
         post["qualification_status"] = "IRRELEVANT"

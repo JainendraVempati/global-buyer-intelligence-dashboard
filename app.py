@@ -9,7 +9,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+from dotenv import load_dotenv
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -20,17 +21,30 @@ from modules.ai_manager import (
     normalize_employment_fields,
     normalize_search_mode,
 )
-from modules.database_manager import migrate_schema
+from modules.auth.auth_dependencies import get_current_user, require_csrf
+from modules.database_manager import migrate_schema, record_user_search
 from modules.filtering import parse_linkedin_age
+from modules.services.activity_service import (
+    filter_jobs_for_user,
+    filter_leads_for_user,
+    get_user_dashboard_metrics,
+)
 from routers.auth_routes import router as auth_router
+from routers.email_routes import router as email_router
+from routers.validation_routes import router as validation_router
+from routers.workspace_routes import router as workspace_router
 
 ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
 DATA = ROOT / "data"
 DB = DATA / "recruitment.db"
 FRONTEND = ROOT / "frontend"
 
 app = FastAPI(title="Recruitment & B2B Intelligence API", version="2.0.0")
 app.include_router(auth_router)
+app.include_router(workspace_router)
+app.include_router(email_router)
+app.include_router(validation_router)
 state_lock = threading.Lock()
 _migrated_dbs: set[str] = set()
 
@@ -62,14 +76,16 @@ def log(message: str, stage: str | None = None, search_mode: str | None = None):
 def db_conn() -> sqlite3.Connection:
     if not DB.exists():
         raise HTTPException(503, "Database not found. Run modules.database_manager first.")
-    conn = sqlite3.connect(DB)
+    conn = sqlite3.connect(DB, check_same_thread=False, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA journal_mode=WAL")
     db_key = str(DB.resolve())
-    if db_key not in _migrated_dbs:
-        migrate_schema(conn)
-        conn.commit()
-        _migrated_dbs.add(db_key)
+    with state_lock:
+        if db_key not in _migrated_dbs:
+            migrate_schema(conn)
+            conn.commit()
+            _migrated_dbs.add(db_key)
     return conn
 
 
@@ -199,8 +215,10 @@ def health():
 
 
 @app.get("/api/dashboard")
-def dashboard():
+def dashboard(current_user: dict[str, Any] = Depends(get_current_user)):
+    user_id = current_user["user_id"]
     with db_conn() as conn:
+        user_metrics = get_user_dashboard_metrics(conn, user_id)
         tables = [
             "job_requirements",
             "recruiters",
@@ -211,8 +229,12 @@ def dashboard():
             "post_sources",
             "candidate_marketing",
             "general_recruitment_posts",
+            "match_validation_results",
         ]
         counts = {t: count_table(conn, t) for t in tables}
+
+        from modules.validation.validation_manager import get_validation_summary
+        match_validation_summary = get_validation_summary(conn)
 
         counts["business_leads"] = int(
             conn.execute(
@@ -261,7 +283,9 @@ def dashboard():
                 """
             ).fetchall()
         ]
-        recent_jobs = [decode_job(r) for r in recent_jobs_raw]
+        recent_jobs = filter_jobs_for_user(
+            conn, user_id, [decode_job(r) for r in recent_jobs_raw], include_processed=False
+        )
 
         recent_leads_raw = [
             dict(r)
@@ -294,7 +318,9 @@ def dashboard():
                 """
             ).fetchall()
         ]
-        recent_leads = [decode_lead(r) for r in recent_leads_raw]
+        recent_leads = filter_leads_for_user(
+            conn, user_id, [decode_lead(r) for r in recent_leads_raw], include_processed=False
+        )
 
         activity = [
             dict(r)
@@ -310,6 +336,8 @@ def dashboard():
 
     return {
         "counts": counts,
+        "user_metrics": user_metrics,
+        "match_validation": match_validation_summary,
         "recent_jobs": recent_jobs,
         "recent_leads": recent_leads,
         "activity": activity,
@@ -325,6 +353,8 @@ def jobs(
     location: str = "",
     sort: str = "newest",
     limit: int = 200,
+    include_processed: bool = False,
+    current_user: dict[str, Any] = Depends(get_current_user),
 ):
     sql = """
       SELECT j.*,
@@ -385,12 +415,20 @@ def jobs(
     elif sort_key == "date":
         items.sort(key=lambda x: (x["age_days"] is None, x["age_days"] if x["age_days"] is not None else 10**9, -x["id"]))
 
+    with db_conn() as conn:
+        items = filter_jobs_for_user(
+            conn,
+            current_user["user_id"],
+            items,
+            include_processed=include_processed,
+        )
+
     cap = max(1, min(limit, 500))
     return items[:cap]
 
 
 @app.get("/api/jobs/{job_id}")
-def job_detail(job_id: int):
+def job_detail(job_id: int, current_user: dict[str, Any] = Depends(get_current_user)):
     with db_conn() as conn:
         job_row = conn.execute("SELECT * FROM job_requirements WHERE id=?", (job_id,)).fetchone()
         if not job_row:
@@ -434,6 +472,8 @@ def leads(
     category: str = "",
     sort: str = "newest",
     limit: int = 200,
+    include_processed: bool = False,
+    current_user: dict[str, Any] = Depends(get_current_user),
 ):
     sql = f"""
       SELECT b.*,
@@ -513,6 +553,13 @@ def leads(
 
     sql += " ORDER BY b.id DESC"
     items = [decode_lead(r) for r in rows(sql, params)]
+    with db_conn() as conn:
+        items = filter_leads_for_user(
+            conn,
+            current_user["user_id"],
+            items,
+            include_processed=include_processed,
+        )
 
     sort_key = sort.strip().lower()
     if sort_key == "oldest":
@@ -564,7 +611,7 @@ def leads(
 
 
 @app.get("/api/leads/{lead_id}")
-def lead_detail(lead_id: int):
+def lead_detail(lead_id: int, current_user: dict[str, Any] = Depends(get_current_user)):
     with db_conn() as conn:
         lead_row = conn.execute("SELECT * FROM business_leads WHERE id=?", (lead_id,)).fetchone()
         if not lead_row:
@@ -597,7 +644,7 @@ def lead_detail(lead_id: int):
 
 
 @app.get("/api/contacts")
-def business_contacts(q: str = "", limit: int = 300):
+def business_contacts(q: str = "", limit: int = 300, current_user: dict[str, Any] = Depends(get_current_user)):
     sql = """
       SELECT c.*,
              (SELECT b.id FROM business_leads b
@@ -620,7 +667,7 @@ def business_contacts(q: str = "", limit: int = 300):
 
 
 @app.get("/api/recruiters")
-def recruiters(q: str = "", limit: int = 300):
+def recruiters(q: str = "", limit: int = 300, current_user: dict[str, Any] = Depends(get_current_user)):
     sql = "SELECT * FROM recruiters WHERE 1=1"
     params: list[Any] = []
     if q:
@@ -633,7 +680,7 @@ def recruiters(q: str = "", limit: int = 300):
 
 
 @app.get("/api/candidates")
-def candidates(q: str = ""):
+def candidates(q: str = "", current_user: dict[str, Any] = Depends(get_current_user)):
     sql = "SELECT * FROM candidate_marketing WHERE 1=1"
     params: list[Any] = []
     if q:
@@ -645,7 +692,7 @@ def candidates(q: str = ""):
 
 
 @app.get("/api/posts")
-def posts(category: str = "all", search_mode: str = "all", q: str = ""):
+def posts(category: str = "all", search_mode: str = "all", q: str = "", current_user: dict[str, Any] = Depends(get_current_user)):
     sql = "SELECT * FROM post_sources WHERE 1=1"
     params: list[Any] = []
     if category != "all":
@@ -668,7 +715,7 @@ def posts(category: str = "all", search_mode: str = "all", q: str = ""):
 
 
 @app.get("/api/pipeline/status")
-def pipeline_status():
+def pipeline_status(current_user: dict[str, Any] = Depends(get_current_user)):
     return _pipeline_snapshot()
 
 
@@ -678,7 +725,12 @@ class SearchRequest(BaseModel):
     mode_hint: str | None = None
 
 
-def run_pipeline(query: str, run_linkedin: bool, mode_hint: str | None = None):
+def run_pipeline(
+    query: str,
+    run_linkedin: bool,
+    mode_hint: str | None = None,
+    user_search_id: int | None = None,
+):
     try:
         with state_lock:
             pipeline_state.update({
@@ -693,6 +745,7 @@ def run_pipeline(query: str, run_linkedin: bool, mode_hint: str | None = None):
         log("Qwen is interpreting the request and generating dynamic search queries.", "Understanding request")
         from modules.query_engine import analyze_query
         from modules.linkedin_extractor import extract_posts
+        from modules.validation.validation_manager import validate_extracted_posts
         from modules.ai_manager import analyze_all_posts
         from modules.filtering import run_filtering
         from modules.database_manager import import_records, DEFAULT_INPUT, DEFAULT_FILTERED, DEFAULT_DB
@@ -716,6 +769,7 @@ def run_pipeline(query: str, run_linkedin: bool, mode_hint: str | None = None):
         )
 
         filter_summary = None
+        validation_summary = None
         posts_collected = 0
 
         if run_linkedin:
@@ -726,15 +780,62 @@ def run_pipeline(query: str, run_linkedin: bool, mode_hint: str | None = None):
             posts_collected = len(extracted or [])
             log(f"LinkedIn extraction finished. Extracted {posts_collected} posts.", "LinkedIn collection")
 
-            log(f"Gemini is classifying and structuring extracted posts in {search_mode} mode.", "AI analysis")
-            analyze_all_posts(search_mode=search_mode, search_context=analysis)
+            log("Running LinkedIn Match Validator against original user query.", "Match validation")
+            with db_conn() as val_conn:
+                with val_conn:
+                    val_result = validate_extracted_posts(
+                        posts=extracted or [],
+                        original_query=query,
+                        search_mode=search_mode,
+                        search_context=analysis,
+                        use_llm=True,
+                        conn=val_conn,
+                        user_search_id=user_search_id,
+                        save_files=True,
+                    )
+            validation_summary = {
+                "total_posts": val_result["total_posts"],
+                "valid_count": val_result["valid_count"],
+                "invalid_count": val_result["invalid_count"],
+                "review_count": val_result["review_count"],
+                "persisted_count": val_result["persisted_count"],
+            }
+            log(
+                f"Match Validator: {val_result['valid_count']} VALID · "
+                f"{val_result['review_count']} NEEDS_REVIEW · {val_result['invalid_count']} INVALID.",
+                "Match validation",
+            )
 
-            log(f"Applying shared date filtering and {search_mode} qualification.", "Filtering")
-            filter_summary = run_filtering(search_mode=search_mode, search_context=analysis)
+            valid_posts = val_result["valid_posts"]
+            if valid_posts:
+                log(
+                    f"Gemini is classifying and structuring {len(valid_posts)} validated posts in {search_mode} mode.",
+                    "AI analysis",
+                )
+                analyze_all_posts(
+                    search_mode=search_mode,
+                    search_context=analysis,
+                    posts_override=valid_posts,
+                )
 
-            log("Importing filtered intelligence records into SQLite.", "Database import")
-            import_source = DEFAULT_FILTERED if DEFAULT_FILTERED.exists() else DEFAULT_INPUT
-            summary = import_records(import_source, DEFAULT_DB, search_mode=search_mode)
+                log(f"Applying shared date filtering and {search_mode} qualification.", "Filtering")
+                filter_summary = run_filtering(search_mode=search_mode, search_context=analysis)
+
+                log("Importing filtered intelligence records into SQLite.", "Database import")
+                import_source = DEFAULT_FILTERED if DEFAULT_FILTERED.exists() else DEFAULT_INPUT
+                summary = import_records(import_source, DEFAULT_DB, search_mode=search_mode)
+            else:
+                log("No posts passed match validation; skipping Gemini analysis to save API calls.", "AI analysis")
+                summary = {"message": "No posts passed match validation.", "jobs_inserted": 0, "business_leads_inserted": 0}
+
+            if user_search_id is not None:
+                imported_total = int(summary.get("jobs_inserted", 0)) + int(summary.get("business_leads_inserted", 0))
+                with db_conn() as upd_conn:
+                    with upd_conn:
+                        upd_conn.execute(
+                            "UPDATE user_searches SET result_count = ? WHERE search_id = ?",
+                            (imported_total, user_search_id),
+                        )
         else:
             summary = {"message": "Search analysis only; LinkedIn collection was not started."}
 
@@ -742,6 +843,7 @@ def run_pipeline(query: str, run_linkedin: bool, mode_hint: str | None = None):
             "search_mode": search_mode,
             "posts_collected": posts_collected,
             "analysis": analysis,
+            "match_validation": validation_summary,
             "filter_summary": filter_summary,
             "database_import": summary,
         }
@@ -761,14 +863,30 @@ def run_pipeline(query: str, run_linkedin: bool, mode_hint: str | None = None):
 
 
 @app.post("/api/search")
-def start_search(req: SearchRequest, background: BackgroundTasks):
-    if not req.query.strip():
+def start_search(
+    req: SearchRequest,
+    background: BackgroundTasks,
+    current_user: dict[str, Any] = Depends(require_csrf),
+):
+    query_text = req.query.strip()
+    if not query_text:
         raise HTTPException(400, "Enter a search request.")
     with state_lock:
         if pipeline_state["running"]:
             raise HTTPException(409, "A search is already running.")
-    background.add_task(run_pipeline, req.query.strip(), req.run_linkedin, req.mode_hint)
-    return {"accepted": True, "message": "Search workflow started."}
+    search_mode = normalize_search_mode(req.mode_hint) or MODE_RECRUITMENT
+    with db_conn() as conn:
+        with conn:
+            search_id = record_user_search(
+                conn,
+                user_id=current_user["user_id"],
+                search_query=query_text,
+                search_mode=search_mode,
+                search_filters={"run_linkedin": req.run_linkedin, "mode_hint": req.mode_hint},
+                result_count=0,
+            )
+    background.add_task(run_pipeline, query_text, req.run_linkedin, req.mode_hint, search_id)
+    return {"accepted": True, "search_id": search_id, "message": "Search workflow started."}
 
 
 app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")

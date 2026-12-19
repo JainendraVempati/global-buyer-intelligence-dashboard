@@ -1,0 +1,23 @@
+[
+  {
+    "content": "Looking for home decor suppliers",
+    "date": "2d",
+    "match_validation": {
+      "match_status": "VALID",
+      "match_score": 75,
+      "industry_match": true,
+      "location_match": true,
+      "intent_match": true,
+      "role_match": false,
+      "reason": "The post matches the requested B2B search 'Find home decor buyers in USA'.",
+      "matched_evidence": [
+        "decor",
+        "home",
+        "suppliers"
+      ],
+      "validator_engine": "DETERMINISTIC"
+    },
+    "match_status": "VALID",
+    "match_score": 75
+  }
+]

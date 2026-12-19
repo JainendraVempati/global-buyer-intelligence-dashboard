@@ -37,7 +37,13 @@
       <button class="nav-item" data-page="leads" data-lead-view="DISTRIBUTORS_RETAILERS"><i>▦</i><span>Distributors &amp; Retailers</span></button>
       <button class="nav-item" data-page="contacts"><i>◎</i><span>Business contacts</span></button>
 
+      <div class="nav-caption">MY WORKSPACE</div>
+      <button class="nav-item" data-page="search-history"><i>◴</i><span>Search history</span></button>
+      <button class="nav-item" data-page="my-activity"><i>★</i><span>My activity</span></button>
+      <button class="nav-item" data-page="email-center"><i>✉</i><span>Email center</span></button>
+
       <div class="nav-caption">SYSTEM</div>
+      <button class="nav-item" data-page="validation"><i>✓</i><span>Match validator</span></button>
       <button class="nav-item" data-page="posts"><i>▧</i><span>Source library</span></button>
       <button class="nav-item" data-page="activity"><i>◷</i><span>Activity &amp; pipeline</span></button>
     </nav>
@@ -267,7 +273,10 @@
             <h1>Job <span class="accent">requirements.</span></h1>
             <p>Structured role cards with separated arrangement, contract type, and work mode.</p>
           </div>
-          <button class="btn btn-secondary" id="exportJobs">↓ Export CSV</button>
+          <div class="head-actions">
+            <button class="btn btn-primary" id="selectJobsForOutreach">✉ Select for Outreach</button>
+            <button class="btn btn-secondary" id="exportJobs">↓ Export CSV</button>
+          </div>
         </div>
 
         <div class="mini-kpi-grid">
@@ -318,7 +327,10 @@
             <h1 id="leadsHeading">Business <span class="accent">leads.</span></h1>
             <p id="leadsSubheading">Qualified buyers, sellers, distributors, and retailers extracted from B2B searches.</p>
           </div>
-          <button class="btn btn-secondary" id="exportLeads">↓ Export CSV</button>
+          <div class="head-actions">
+            <button class="btn btn-primary" id="selectLeadsForOutreach">✉ Select for Outreach</button>
+            <button class="btn btn-secondary" id="exportLeads">↓ Export CSV</button>
+          </div>
         </div>
 
         <div class="lead-segment-tabs" id="leadSegmentTabs">
@@ -512,10 +524,145 @@
           <div class="panel">
             <div class="panel-head"><div><h3>System components</h3><p>Local integration status</p></div></div>
             <div class="component-row"><span class="component-icon">Q</span><div><b>Qwen · Ollama</b><small>Dynamic mode &amp; query intelligence</small></div><span class="component-state">Configured</span></div>
+            <div class="component-row"><span class="component-icon">✓</span><div><b>Match Validator</b><small>Independent relevance check vs original query</small></div><span class="component-state">Active</span></div>
             <div class="component-row"><span class="component-icon gemini">✦</span><div><b>Gemini (google-genai)</b><small>Mode-aware extraction &amp; deduplication</small></div><span class="component-state">Configured</span></div>
             <div class="component-row"><span class="component-icon linkedin">in</span><div><b>Playwright · LinkedIn</b><small>Visible browser collection</small></div><span class="component-state">Configured</span></div>
             <div class="component-row"><span class="component-icon db">▤</span><div><b>SQLite</b><small>Recruitment &amp; B2B lead database</small></div><span class="component-state" id="dbState">Checking</span></div>
             <div class="component-note">API keys and authentication are loaded from your local environment. This dashboard never displays secret values.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-validation">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">SEARCH RELEVANCE STAGE</div>
+            <h1>Match <span class="accent">validator.</span></h1>
+            <p class="sub">Checks extracted LinkedIn posts against the original user request before Gemini opportunity analysis.</p>
+          </div>
+          <div class="head-actions">
+            <select id="validationStatusFilter">
+              <option value="ALL">All statuses</option>
+              <option value="VALID">VALID</option>
+              <option value="NEEDS_REVIEW">NEEDS_REVIEW</option>
+              <option value="INVALID">INVALID</option>
+            </select>
+            <select id="validationModeFilter">
+              <option value="ALL">All modes</option>
+              <option value="RECRUITMENT">Recruitment</option>
+              <option value="B2B_LEAD_GENERATION">B2B Lead Gen</option>
+            </select>
+            <button class="secondary-btn" id="refreshValidationBtn">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+          <article class="stat-card"><strong id="valTotalCount">0</strong><h4>Validated posts</h4></article>
+          <article class="stat-card"><strong id="valValidCount">0</strong><h4>Valid matches</h4></article>
+          <article class="stat-card"><strong id="valReviewCount">0</strong><h4>Needs review</h4></article>
+          <article class="stat-card"><strong id="valInvalidCount">0</strong><h4>Invalid matches</h4></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Validation records</h3><p>Separate from opportunity qualification</p></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Original Query</th><th>Status</th><th>Score</th><th>Checks</th><th>Reason &amp; Evidence</th><th>Action</th></tr></thead>
+              <tbody id="validationTableBody"><tr><td colspan="6" class="empty">No validation records yet. Run a search or validate extracted posts.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-search-history">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">PERSONAL WORKSPACE</div>
+            <h1>Search <span class="accent">history.</span></h1>
+            <p class="sub">Your private recruitment and B2B searches.</p>
+          </div>
+          <button class="secondary-btn" id="refreshSearchHistory">↻ Refresh</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Query</th><th>Mode</th><th>Results</th><th>Date</th></tr></thead>
+              <tbody id="searchHistoryBody"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-my-activity">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">PERSONAL WORKSPACE</div>
+            <h1>My <span class="accent">activity.</span></h1>
+            <p class="sub">Opportunities you selected, drafted, approved, sent, or dismissed.</p>
+          </div>
+          <div class="head-actions">
+            <select id="myActivityStatus">
+              <option value="ALL">All statuses</option>
+              <option value="SELECTED">Selected</option>
+              <option value="DRAFTED">Drafted</option>
+              <option value="APPROVED">Approved</option>
+              <option value="SENT">Sent</option>
+              <option value="REPLIED">Replied</option>
+              <option value="DISMISSED">Dismissed</option>
+            </select>
+            <button class="primary-btn" id="generateSelectedDraftsBtn">Generate Email Drafts</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Selected &amp; Processed Jobs</h3></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Job Title</th><th>Company</th><th>Location</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead>
+              <tbody id="myJobActivityBody"><tr><td colspan="6" class="empty">No job activity yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-head"><div><h3>Selected &amp; Processed B2B Leads</h3></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Business</th><th>Role</th><th>Location</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead>
+              <tbody id="myLeadActivityBody"><tr><td colspan="6" class="empty">No B2B lead activity yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-email-center">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">OUTREACH AUTOMATION</div>
+            <h1>Email <span class="accent">center.</span></h1>
+            <p class="sub">Review Qwen drafts, approve emails, connect Gmail, and track replies &amp; follow-ups.</p>
+          </div>
+          <div class="head-actions">
+            <button class="secondary-btn" id="connectGmailBtn">Connect Gmail</button>
+            <button class="secondary-btn" id="refreshEmailCenter">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Connected Gmail Accounts</h3></div></div>
+          <div id="gmailAccountsList" class="session-list"><div class="empty">No Gmail accounts connected yet.</div></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-head"><div><h3>Email Drafts</h3><p>Explicit approval required before sending</p></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Recipient</th><th>Subject</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="emailDraftsBody"><tr><td colspan="5" class="empty">No drafts yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-head"><div><h3>Sent Emails &amp; Follow-ups</h3></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Recipient</th><th>Subject</th><th>Delivery</th><th>Reply</th><th>Sent At</th></tr></thead>
+              <tbody id="sentEmailsBody"><tr><td colspan="5" class="empty">No sent emails yet.</td></tr></tbody>
+            </table>
           </div>
         </div>
       </section>

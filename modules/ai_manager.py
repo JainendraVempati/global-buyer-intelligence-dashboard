@@ -1245,14 +1245,18 @@ def build_final_record(
 # MAIN PROCESS
 # ============================================================
 
-def analyze_all_posts(search_mode: str | None = None, search_context: dict | None = None):
+def analyze_all_posts(
+    search_mode: str | None = None,
+    search_context: dict | None = None,
+    posts_override: list[dict] | None = None,
+):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    posts = load_posts()
+    posts = posts_override if posts_override is not None else load_posts()
 
     if not posts:
         print("No LinkedIn posts available.")
-        return
+        return []
 
     active_mode = (
         normalize_search_mode(search_mode)

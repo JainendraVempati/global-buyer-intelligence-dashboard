@@ -65,7 +65,11 @@ const PAGE_LABELS = {
   contacts: "Business contacts",
   candidates: "Candidate marketing",
   posts: "Source library",
+  validation: "Match validator",
   activity: "Activity & pipeline",
+  "search-history": "Search history",
+  "my-activity": "My activity",
+  "email-center": "Email center",
 };
 
 const LEAD_VIEW_TITLES = {
@@ -122,7 +126,11 @@ function nav(page, leadView = null) {
   if (page === "contacts") loadContacts();
   if (page === "candidates") loadCandidates();
   if (page === "posts") loadPosts();
+  if (page === "validation") loadValidation();
   if (page === "activity") loadStatus();
+  if (page === "search-history") loadSearchHistory();
+  if (page === "my-activity") loadMyActivity();
+  if (page === "email-center") loadEmailCenter();
 }
 
 $$(".nav-item").forEach((b) =>
@@ -142,8 +150,18 @@ $("#refreshBtn").onclick = () => {
   toast("Workspace data refreshed");
 };
 
-async function api(url, opts) {
-  const r = await fetch(url, opts);
+async function api(url, opts = {}) {
+  const method = (opts.method || "GET").toUpperCase();
+  const headers = new Headers(opts.headers || {});
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const csrf = getCookie("recruitiq_csrf");
+    if (csrf) headers.set("X-CSRF-Token", csrf);
+  }
+  const r = await fetch(url, { ...opts, credentials: "same-origin", headers });
+  if (r.status === 401) {
+    window.location.replace("/login");
+    throw new Error("Authentication required");
+  }
   let d;
   try {
     d = await r.json();
@@ -1081,6 +1099,10 @@ async function openProfileModal() {
         <label>Company<input type="text" id="profCompany" value="${esc(user.company_name || "")}"></label>
         <label>Designation<input type="text" id="profDesignation" value="${esc(user.designation || "")}"></label>
         <label>Location<input type="text" id="profLocation" value="${esc(user.location || "")}"></label>
+        <label>Company Website<input type="text" id="profWebsite" value="${esc(user.website || "")}" placeholder="https://company.com"></label>
+        <label>Preferred Tone<input type="text" id="profTone" value="${esc(user.preferred_tone || "professional")}"></label>
+        <label style="grid-column:1/-1">Products / Services<input type="text" id="profProducts" value="${esc(user.products_services || "")}" placeholder="e.g. Handcrafted home decor, Java staffing"></label>
+        <label style="grid-column:1/-1">Email Signature<input type="text" id="profSignature" value="${esc(user.email_signature || "")}" placeholder="Best regards, Name | Company"></label>
       </div>
       <div class="profile-actions">
         <button type="submit" class="primary-btn">Save Profile</button>
@@ -1116,7 +1138,7 @@ async function openProfileModal() {
       </div>
     </div>
   `;
-  $("#detailModal").classList.add("open");
+  $("#detailModal").classList.add("show");
 
   $("#profileForm").onsubmit = async (e) => {
     e.preventDefault();
@@ -1129,6 +1151,10 @@ async function openProfileModal() {
         company_name: $("#profCompany").value.trim() || null,
         designation: $("#profDesignation").value.trim() || null,
         location: $("#profLocation").value.trim() || null,
+        website: $("#profWebsite").value.trim() || null,
+        preferred_tone: $("#profTone").value.trim() || "professional",
+        products_services: $("#profProducts").value.trim() || null,
+        email_signature: $("#profSignature").value.trim() || null,
       }),
     });
     const d = await r.json().catch(() => ({}));
@@ -1177,6 +1203,357 @@ async function openProfileModal() {
 
 $("#sidebarProfileBtn")?.addEventListener("click", openProfileModal);
 $("#topAvatarBtn")?.addEventListener("click", openProfileModal);
+
+async function loadSearchHistory() {
+  const body = $("#searchHistoryBody");
+  if (!body) return;
+  try {
+    const data = await api("/api/search-history");
+    const items = data.items || [];
+    body.innerHTML = items.length
+      ? items
+          .map(
+            (s) => `<tr>
+              <td><b>${esc(s.search_query)}</b></td>
+              <td><span class="badge">${esc(s.search_mode)}</span></td>
+              <td>${esc(s.result_count)}</td>
+              <td>${esc(s.created_at)}</td>
+            </tr>`
+          )
+          .join("")
+      : '<tr><td colspan="4" class="empty">No search history recorded yet.</td></tr>';
+  } catch (e) {
+    body.innerHTML = `<tr><td colspan="4" class="empty">${esc(e.message)}</td></tr>`;
+  }
+}
+
+async function loadMyActivity() {
+  const jobBody = $("#myJobActivityBody");
+  const leadBody = $("#myLeadActivityBody");
+  if (!jobBody || !leadBody) return;
+  const status = $("#myActivityStatus")?.value || "ALL";
+  const data = await api(`/api/activity?status=${encodeURIComponent(status)}`);
+  const jobs = data.jobs || [];
+  const leads = data.leads || [];
+
+  jobBody.innerHTML = jobs.length
+    ? jobs
+        .map(
+          (j) => `<tr>
+            <td><b>${esc(j.job_title)}</b></td>
+            <td>${esc(j.company_name)}</td>
+            <td>${esc(listText(j.location))}</td>
+            <td><span class="badge">${esc(j.status)}</span></td>
+            <td>${esc(j.updated_at)}</td>
+            <td><button class="secondary-btn gen-one-draft" data-type="JOB" data-id="${j.activity_id}">Draft Email</button></td>
+          </tr>`
+        )
+        .join("")
+    : '<tr><td colspan="6" class="empty">No job activity yet.</td></tr>';
+
+  leadBody.innerHTML = leads.length
+    ? leads
+        .map(
+          (l) => `<tr>
+            <td><b>${esc(l.business_name)}</b></td>
+            <td>${esc(l.business_role || l.lead_classification)}</td>
+            <td>${esc(listText(l.location))}</td>
+            <td><span class="badge">${esc(l.status)}</span></td>
+            <td>${esc(l.updated_at)}</td>
+            <td><button class="secondary-btn gen-one-draft" data-type="LEAD" data-id="${l.activity_id}">Draft Email</button></td>
+          </tr>`
+        )
+        .join("")
+    : '<tr><td colspan="6" class="empty">No B2B lead activity yet.</td></tr>';
+
+  $$(".gen-one-draft").forEach((btn) => {
+    btn.onclick = async () => {
+      const type = btn.dataset.type;
+      const id = Number(btn.dataset.id);
+      const emailType = type === "JOB" ? "RECRUITER_OUTREACH" : "B2B_BUYER_OUTREACH";
+      const res = await api("/api/email/drafts/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ activity_type: type, activity_ids: [id], email_type: emailType }),
+      });
+      if ((res.missing_email || []).length) {
+        toast("Contact email is missing for this record (MISSING_EMAIL).");
+      } else {
+        toast(`Generated ${(res.drafts || []).length} draft(s).`);
+        nav("email-center");
+      }
+    };
+  });
+}
+
+async function loadEmailCenter() {
+  const accList = $("#gmailAccountsList");
+  const draftsBody = $("#emailDraftsBody");
+  const sentBody = $("#sentEmailsBody");
+  if (!accList || !draftsBody || !sentBody) return;
+
+  const [accData, draftData, sentData] = await Promise.all([
+    api("/api/email/accounts"),
+    api("/api/email/drafts"),
+    api("/api/email/sent"),
+  ]);
+
+  const accounts = (accData.items || []).filter((a) => a.connection_status === "CONNECTED");
+  accList.innerHTML = accounts.length
+    ? accounts
+        .map(
+          (a) => `<div class="session-item">
+            <div><b>${esc(a.email_address)}</b> · <span class="badge">${esc(a.connection_status)}</span></div>
+            <button class="secondary-btn disconnect-acc-btn" data-id="${a.account_id}">Disconnect</button>
+          </div>`
+        )
+        .join("")
+    : '<div class="empty">No Gmail accounts connected yet.</div>';
+
+  const drafts = draftData.items || [];
+  draftsBody.innerHTML = drafts.length
+    ? drafts
+        .map(
+          (d) => `<tr>
+            <td>${esc(d.recipient_email || "MISSING_EMAIL")}</td>
+            <td><b>${esc(d.subject)}</b></td>
+            <td>${esc(d.email_type || d.activity_type)}</td>
+            <td><span class="badge">${esc(d.status)}</span></td>
+            <td>
+              <button class="secondary-btn edit-draft-btn" data-id="${d.draft_id}">Review / Edit</button>
+            </td>
+          </tr>`
+        )
+        .join("")
+    : '<tr><td colspan="5" class="empty">No drafts yet.</td></tr>';
+
+  const sent = sentData.items || [];
+  sentBody.innerHTML = sent.length
+    ? sent
+        .map(
+          (o) => `<tr>
+            <td>${esc(o.recipient_email)}</td>
+            <td><b>${esc(o.subject)}</b></td>
+            <td><span class="badge">${esc(o.delivery_status)}</span></td>
+            <td>${esc(o.reply_status)}</td>
+            <td>${esc(o.sent_at)}</td>
+          </tr>`
+        )
+        .join("")
+    : '<tr><td colspan="5" class="empty">No sent emails yet.</td></tr>';
+
+  $$(".disconnect-acc-btn").forEach((btn) => {
+    btn.onclick = async () => {
+      await api(`/api/email/accounts/${btn.dataset.id}`, { method: "DELETE" });
+      toast("Gmail account disconnected.");
+      loadEmailCenter();
+    };
+  });
+
+  $$(".edit-draft-btn").forEach((btn) => {
+    btn.onclick = () => openDraftModal(Number(btn.dataset.id), accounts);
+  });
+}
+
+async function openDraftModal(draftId, accounts) {
+  const d = await api(`/api/email/drafts/${draftId}`);
+  $("#modalEyebrow").textContent = "EMAIL DRAFT REVIEW";
+  $("#modalTitle").textContent = d.subject || "Draft";
+  const accountOptions = (accounts || [])
+    .map((a) => `<option value="${a.account_id}">${esc(a.email_address)}</option>`)
+    .join("");
+
+  $("#modalBody").innerHTML = `
+    <form id="draftEditForm">
+      <div class="profile-form-grid">
+        <label style="grid-column:1/-1">Recipient Email<input type="email" id="draftRecipient" value="${esc(d.recipient_email || "")}" required></label>
+        <label style="grid-column:1/-1">Subject<input type="text" id="draftSubject" value="${esc(d.subject || "")}" required></label>
+        <label style="grid-column:1/-1">Body<textarea id="draftBody" rows="8" style="border:1px solid var(--line);border-radius:8px;padding:8px">${esc(d.body || "")}</textarea></label>
+      </div>
+      <div class="profile-actions">
+        <button type="submit" class="secondary-btn">Save Changes</button>
+        <button type="button" class="primary-btn" id="approveDraftBtn">Approve Draft</button>
+        ${accountOptions && d.status === "APPROVED" ? `<select id="sendAccountSelect">${accountOptions}</select><button type="button" class="primary-btn" id="sendDraftBtn">Send via Gmail</button>` : ""}
+      </div>
+    </form>
+  `;
+  $("#detailModal").classList.add("show");
+
+  $("#draftEditForm").onsubmit = async (e) => {
+    e.preventDefault();
+    await api(`/api/email/drafts/${draftId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        recipient_email: $("#draftRecipient").value.trim(),
+        subject: $("#draftSubject").value.trim(),
+        body: $("#draftBody").value,
+      }),
+    });
+    toast("Draft saved.");
+    loadEmailCenter();
+  };
+
+  $("#approveDraftBtn").onclick = async () => {
+    await api(`/api/email/drafts/${draftId}/approve`, { method: "POST" });
+    toast("Draft approved.");
+    openDraftModal(draftId, accounts);
+    loadEmailCenter();
+  };
+
+  $("#sendDraftBtn")?.addEventListener("click", async () => {
+    const accountId = Number($("#sendAccountSelect").value);
+    await api(`/api/email/drafts/${draftId}/send`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ account_id: accountId }),
+    });
+    toast("Email sent.");
+    $("#detailModal").classList.remove("show");
+    loadEmailCenter();
+  });
+}
+
+$("#selectJobsForOutreach")?.addEventListener("click", async () => {
+  const ids = [...selectedJobIds];
+  if (!ids.length) return toast("Check at least one job card first.");
+  for (const id of ids) {
+    await api(`/api/jobs/${id}/activity`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "SELECTED" }),
+    });
+  }
+  selectedJobIds.clear();
+  toast(`${ids.length} job(s) saved to My Activity.`);
+  nav("my-activity");
+});
+
+$("#selectLeadsForOutreach")?.addEventListener("click", async () => {
+  const ids = [...selectedLeadIds];
+  if (!ids.length) return toast("Check at least one business lead card first.");
+  for (const id of ids) {
+    await api(`/api/leads/${id}/activity`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "SELECTED" }),
+    });
+  }
+  selectedLeadIds.clear();
+  toast(`${ids.length} lead(s) saved to My Activity.`);
+  nav("my-activity");
+});
+
+$("#generateSelectedDraftsBtn")?.addEventListener("click", async () => {
+  const data = await api("/api/activity?status=SELECTED");
+  const jobActIds = (data.jobs || []).map((j) => j.activity_id);
+  const leadActIds = (data.leads || []).map((l) => l.activity_id);
+  if (!jobActIds.length && !leadActIds.length) {
+    return toast("No SELECTED opportunities found in My Activity.");
+  }
+  let created = 0;
+  let missing = 0;
+  if (jobActIds.length) {
+    const r = await api("/api/email/drafts/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ activity_type: "JOB", activity_ids: jobActIds, email_type: "RECRUITER_OUTREACH" }),
+    });
+    created += (r.drafts || []).length;
+    missing += (r.missing_email || []).length;
+  }
+  if (leadActIds.length) {
+    const r = await api("/api/email/drafts/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ activity_type: "LEAD", activity_ids: leadActIds, email_type: "B2B_BUYER_OUTREACH" }),
+    });
+    created += (r.drafts || []).length;
+    missing += (r.missing_email || []).length;
+  }
+  toast(`Generated ${created} draft(s)` + (missing ? ` · ${missing} missing email` : ""));
+  nav("email-center");
+});
+
+async function loadValidation() {
+  const status = $("#validationStatusFilter")?.value || "ALL";
+  const mode = $("#validationModeFilter")?.value || "ALL";
+  const body = $("#validationTableBody");
+  if (!body) return;
+  try {
+    const data = await api(
+      `/api/validation?status=${encodeURIComponent(status)}&search_mode=${encodeURIComponent(mode)}`
+    );
+    const s = data.summary || {};
+    $("#valTotalCount").textContent = s.total ?? 0;
+    $("#valValidCount").textContent = s.valid ?? 0;
+    $("#valReviewCount").textContent = s.needs_review ?? 0;
+    $("#valInvalidCount").textContent = s.invalid ?? 0;
+    const items = data.items || [];
+    if (!items.length) {
+      body.innerHTML = `<tr><td colspan="6" class="empty">No match validation records found.</td></tr>`;
+      return;
+    }
+    body.innerHTML = items
+      .map((r) => {
+        const checks = [
+          r.industry_match ? "Industry ✓" : "Industry ✗",
+          r.location_match ? "Location ✓" : "Location ✗",
+          r.intent_match ? "Intent ✓" : "Intent ✗",
+          r.role_match ? "Role ✓" : "Role ✗",
+        ].join(" · ");
+        const evidence = toList(r.matched_evidence).join(", ");
+        const actions =
+          r.match_status === "NEEDS_REVIEW"
+            ? `<button class="secondary-btn val-review-btn" data-id="${r.validation_id}" data-decision="APPROVED">Approve</button>
+               <button class="secondary-btn val-review-btn" data-id="${r.validation_id}" data-decision="REJECTED">Reject</button>`
+            : esc(r.review_decision || r.validator_engine || "—");
+        return `
+          <tr>
+            <td><b>${esc(r.original_query)}</b><br><small>${esc(r.linkedin_author || "—")} · ${esc(r.search_mode)}</small></td>
+            <td><span class="badge">${esc(r.match_status)}</span></td>
+            <td><b>${esc(r.match_score)}</b>/100</td>
+            <td><small>${esc(checks)}</small></td>
+            <td>${esc(r.reason || "—")}${evidence ? `<br><small>Evidence: ${esc(evidence)}</small>` : ""}</td>
+            <td>${actions}</td>
+          </tr>`;
+      })
+      .join("");
+    $$(".val-review-btn").forEach((btn) => {
+      btn.onclick = async () => {
+        try {
+          await api(`/api/validation/${btn.dataset.id}/review`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ decision: btn.dataset.decision }),
+          });
+          toast(`Validation marked ${btn.dataset.decision}.`);
+          loadValidation();
+        } catch (e) {
+          toast(e.message || "Could not update validation status.");
+        }
+      };
+    });
+  } catch (e) {
+    body.innerHTML = `<tr><td colspan="6" class="empty">${esc(e.message || "Failed to load validation records.")}</td></tr>`;
+  }
+}
+
+$("#refreshValidationBtn")?.addEventListener("click", loadValidation);
+$("#validationStatusFilter")?.addEventListener("change", loadValidation);
+$("#validationModeFilter")?.addEventListener("change", loadValidation);
+
+$("#refreshSearchHistory")?.addEventListener("click", loadSearchHistory);
+$("#myActivityStatus")?.addEventListener("change", loadMyActivity);
+$("#refreshEmailCenter")?.addEventListener("click", loadEmailCenter);
+$("#connectGmailBtn")?.addEventListener("click", async () => {
+  try {
+    const data = await api("/api/email/accounts/connect");
+    if (data.auth_url) window.location.href = data.auth_url;
+  } catch (e) {
+    toast(e.message || "Google OAuth is not configured yet.");
+  }
+});
 
 (async function initWorkspace() {
   try {

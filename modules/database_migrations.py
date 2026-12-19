@@ -489,10 +489,126 @@ def _migration_003_auth_sessions(conn: sqlite3.Connection) -> None:
     )
 
 
+def _migration_004_outreach_and_profile_config(conn: sqlite3.Connection) -> None:
+    """Extend user_profiles and email_drafts and add idempotency/suppression/sync tables."""
+    profile_cols = _table_columns(conn, "user_profiles")
+    for col_name, col_type in (
+        ("products_services", "TEXT"),
+        ("website", "TEXT"),
+        ("email_signature", "TEXT"),
+        ("preferred_tone", "TEXT DEFAULT 'professional'"),
+    ):
+        if col_name not in profile_cols:
+            conn.execute(f"ALTER TABLE user_profiles ADD COLUMN {col_name} {col_type}")
+
+    draft_cols = _table_columns(conn, "email_drafts")
+    for col_name, col_type in (
+        ("email_type", "TEXT"),
+        ("recipient_name", "TEXT"),
+        ("draft_stage", "TEXT DEFAULT 'GENERATED'"),
+        ("approved_at", "DATETIME"),
+        ("sent_at", "DATETIME"),
+    ):
+        if col_name not in draft_cols:
+            conn.execute(f"ALTER TABLE email_drafts ADD COLUMN {col_name} {col_type}")
+
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS email_send_attempts (
+            attempt_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            draft_id INTEGER NOT NULL,
+            idempotency_key TEXT NOT NULL UNIQUE,
+            status TEXT NOT NULL DEFAULT 'PENDING'
+                CHECK (status IN ('PENDING', 'SENT', 'FAILED', 'UNCERTAIN')),
+            provider_message_id TEXT,
+            error_message TEXT,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+            FOREIGN KEY (draft_id) REFERENCES email_drafts(draft_id) ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS email_suppression (
+            suppression_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            business_lead_id INTEGER,
+            job_id INTEGER,
+            suppressed_email TEXT,
+            scope TEXT NOT NULL DEFAULT 'CONTACT' CHECK (scope IN ('CONTACT', 'COMPANY', 'JOB')),
+            reason TEXT,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+            FOREIGN KEY (business_lead_id) REFERENCES business_leads(id) ON DELETE CASCADE,
+            FOREIGN KEY (job_id) REFERENCES job_requirements(id) ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS gmail_sync_state (
+            sync_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            account_id INTEGER NOT NULL UNIQUE,
+            user_id INTEGER NOT NULL,
+            last_history_id TEXT,
+            last_synced_at DATETIME,
+            FOREIGN KEY (account_id) REFERENCES user_email_accounts(account_id) ON DELETE CASCADE,
+            FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_send_attempts_user_draft
+            ON email_send_attempts(user_id, draft_id);
+        CREATE INDEX IF NOT EXISTS idx_email_suppression_user
+            ON email_suppression(user_id, business_lead_id, suppressed_email);
+        """
+    )
+
+
+def _migration_005_match_validation(conn: sqlite3.Connection) -> None:
+    """Create independent LinkedIn Match Validator results table and indexes."""
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS match_validation_results (
+            validation_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source_key TEXT NOT NULL,
+            user_search_id INTEGER,
+            original_query TEXT NOT NULL,
+            search_mode TEXT NOT NULL CHECK (search_mode IN ('RECRUITMENT', 'B2B_LEAD_GENERATION')),
+            post_url TEXT,
+            activity_urn TEXT,
+            linkedin_author TEXT,
+            original_content TEXT,
+            match_status TEXT NOT NULL CHECK (match_status IN ('VALID', 'INVALID', 'NEEDS_REVIEW')),
+            match_score INTEGER NOT NULL DEFAULT 0 CHECK (match_score >= 0 AND match_score <= 100),
+            industry_match INTEGER NOT NULL DEFAULT 0 CHECK (industry_match IN (0, 1)),
+            location_match INTEGER NOT NULL DEFAULT 0 CHECK (location_match IN (0, 1)),
+            intent_match INTEGER NOT NULL DEFAULT 0 CHECK (intent_match IN (0, 1)),
+            role_match INTEGER NOT NULL DEFAULT 0 CHECK (role_match IN (0, 1)),
+            reason TEXT,
+            matched_evidence TEXT,
+            validator_engine TEXT NOT NULL DEFAULT 'DETERMINISTIC',
+            review_decision TEXT CHECK (review_decision IN ('APPROVED', 'REJECTED')),
+            reviewed_by INTEGER,
+            reviewed_at DATETIME,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE (source_key, original_query, search_mode),
+            FOREIGN KEY (user_search_id) REFERENCES user_searches(search_id) ON DELETE SET NULL,
+            FOREIGN KEY (reviewed_by) REFERENCES users(user_id) ON DELETE SET NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_match_val_status
+            ON match_validation_results(match_status, search_mode);
+        CREATE INDEX IF NOT EXISTS idx_match_val_source
+            ON match_validation_results(source_key);
+        CREATE INDEX IF NOT EXISTS idx_match_val_search
+            ON match_validation_results(user_search_id);
+        """
+    )
+
+
 MIGRATIONS: tuple[tuple[int, str, Callable[[sqlite3.Connection], None]], ...] = (
     (1, "shared_core_schema", _migration_001_shared_core_schema),
     (2, "multi_user_preparation", _migration_002_multi_user_tables),
     (3, "auth_sessions_and_security", _migration_003_auth_sessions),
+    (4, "outreach_and_profile_config", _migration_004_outreach_and_profile_config),
+    (5, "match_validation_results", _migration_005_match_validation),
 )
 
 
