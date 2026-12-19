@@ -1,0 +1,1021 @@
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+let currentMode = "recruitment";
+let currentLeadView = "ALL";
+let poller = null;
+let dashboardCache = null;
+let jobsCache = [];
+let leadsCache = [];
+const selectedJobIds = new Set();
+const selectedLeadIds = new Set();
+
+const esc = (v) =>
+  String(v ?? "—").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[c]));
+
+function toList(v) {
+  if (Array.isArray(v)) return v.map((x) => String(x ?? "").trim()).filter(Boolean);
+  if (typeof v === "string") {
+    const trimmed = v.trim();
+    if (!trimmed || ["null", "none", "[]", "n/a"].includes(trimmed.toLowerCase())) return [];
+    if (trimmed.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) return parsed.map((x) => String(x ?? "").trim()).filter(Boolean);
+      } catch {}
+    }
+    return [trimmed];
+  }
+  return v ? [String(v)] : [];
+}
+
+function listText(v, fallback = "—") {
+  const arr = toList(v);
+  return arr.length ? arr.join(", ") : fallback;
+}
+
+function sanitizeHref(url) {
+  if (!url) return null;
+  const raw = String(url).trim();
+  if (/^https?:\/\//i.test(raw)) return raw;
+  if (/^www\./i.test(raw) || /^[a-z0-9.-]+\.[a-z]{2,}/i.test(raw)) return "https://" + raw;
+  return null;
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 3000);
+}
+
+const PAGE_LABELS = {
+  overview: "Overview",
+  search: "Search studio",
+  jobs: "Job requirements",
+  leads: "Business leads",
+  recruiters: "Recruiter directory",
+  contacts: "Business contacts",
+  candidates: "Candidate marketing",
+  posts: "Source library",
+  activity: "Activity & pipeline",
+};
+
+const LEAD_VIEW_TITLES = {
+  ALL: {
+    crumb: "All business leads",
+    heading: 'Business <span class="accent">leads.</span>',
+    sub: "All qualified buyers, sellers, distributors, and retailers extracted from B2B searches.",
+  },
+  BUYER: {
+    crumb: "B2B Buyers",
+    heading: 'B2B <span class="accent">Buyers.</span>',
+    sub: "Importers, purchasing teams, and businesses actively sourcing products.",
+  },
+  SELLER: {
+    crumb: "B2B Sellers",
+    heading: 'B2B <span class="accent">Sellers.</span>',
+    sub: "Manufacturers, exporters, and suppliers offering commercial products.",
+  },
+  DISTRIBUTORS_RETAILERS: {
+    crumb: "Distributors & Retailers",
+    heading: 'Distributors &amp; <span class="accent">Retailers.</span>',
+    sub: "Wholesale distributors, retail store owners, and commercial resellers.",
+  },
+};
+
+function setLeadView(view) {
+  currentLeadView = view || "ALL";
+  const meta = LEAD_VIEW_TITLES[currentLeadView] || LEAD_VIEW_TITLES.ALL;
+  $("#leadsHeading").innerHTML = meta.heading;
+  $("#leadsSubheading").textContent = meta.sub;
+  $$(".seg-tab").forEach((t) => t.classList.toggle("active", t.dataset.leadTab === currentLeadView));
+  $$(".nav-item[data-lead-view]").forEach((n) => n.classList.toggle("active", n.dataset.leadView === currentLeadView));
+  $("#crumb").textContent = meta.crumb;
+}
+
+function nav(page, leadView = null) {
+  $$(".page").forEach((p) => p.classList.toggle("active", p.id === `page-${page}`));
+  $$(".nav-item").forEach((n) => {
+    if (page === "leads") {
+      const targetView = leadView || currentLeadView;
+      n.classList.toggle("active", n.dataset.page === "leads" && n.dataset.leadView === targetView);
+    } else {
+      n.classList.toggle("active", n.dataset.page === page);
+    }
+  });
+  $("#crumb").textContent = PAGE_LABELS[page] || page;
+  $("#sidebar").classList.remove("open");
+  if (page === "jobs") loadJobs();
+  if (page === "leads") {
+    setLeadView(leadView || currentLeadView);
+    loadLeads();
+  }
+  if (page === "recruiters") loadRecruiters();
+  if (page === "contacts") loadContacts();
+  if (page === "candidates") loadCandidates();
+  if (page === "posts") loadPosts();
+  if (page === "activity") loadStatus();
+}
+
+$$(".nav-item").forEach((b) =>
+  b.addEventListener("click", () => nav(b.dataset.page, b.dataset.leadView || null))
+);
+$$(".seg-tab").forEach((t) =>
+  t.addEventListener("click", () => {
+    setLeadView(t.dataset.leadTab);
+    loadLeads();
+  })
+);
+$$("[data-go]").forEach((b) => b.addEventListener("click", () => nav(b.dataset.go, b.dataset.leadView || null)));
+$("#mobileMenu").onclick = () => $("#sidebar").classList.add("open");
+$("#closeSidebar").onclick = () => $("#sidebar").classList.remove("open");
+$("#refreshBtn").onclick = () => {
+  loadDashboard();
+  toast("Workspace data refreshed");
+};
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  let d;
+  try {
+    d = await r.json();
+  } catch {
+    d = { detail: "Unexpected server response" };
+  }
+  if (!r.ok) throw new Error(d.detail || "Request failed");
+  return d;
+}
+
+function roleBadgeInfo(role, buyerStatus = null) {
+  const r = String(role || "UNKNOWN").toUpperCase();
+  const bs = String(buyerStatus || "").toUpperCase();
+  if (r === "BUYER") {
+    if (bs === "CONFIRMED_BUYER") return { label: "Confirmed Buyer", shortLabel: "Confirmed Buyer", cls: "buyer" };
+    if (bs === "POTENTIAL_BUYER") return { label: "Potential Buyer", shortLabel: "Potential Buyer", cls: "buyer" };
+    return { label: "Buyer", shortLabel: "Buyer", cls: "buyer" };
+  }
+  if (r === "SELLER") return { label: "Seller / Supplier", shortLabel: "Seller", cls: "seller" };
+  if (r === "BOTH") return { label: "Buyer & Seller", shortLabel: "Both", cls: "both" };
+  return { label: "Role Unverified", shortLabel: "Unverified", cls: "neutral" };
+}
+
+function formatWorkMode(j) {
+  if (j.work_mode_label) return j.work_mode_label;
+  const raw = String(j.work_mode || "").toUpperCase();
+  if (raw === "REMOTE") return "Remote";
+  if (raw === "HYBRID") return "Hybrid";
+  if (raw === "ONSITE") return "Onsite";
+  return null;
+}
+
+async function loadDashboard() {
+  try {
+    const d = await api("/api/dashboard");
+    dashboardCache = d;
+    const c = d.counts || {};
+    $("#countJobs").textContent = c.job_requirements ?? 0;
+    $("#countLeads").textContent = c.business_leads ?? 0;
+    $("#countLeadsMeta").textContent = `${c.buyers_count ?? 0} buyers · ${c.sellers_count ?? 0} sellers`;
+    $("#countContactsAll").textContent = (c.recruiters ?? 0) + (c.business_contacts ?? 0);
+    $("#countContactsMeta").textContent = `${c.recruiters ?? 0} recruiters · ${c.business_contacts ?? 0} B2B`;
+    $("#countCandidates").textContent = c.candidate_marketing ?? 0;
+    $("#countSources").textContent = c.post_sources ?? 0;
+    $("#lastUpdated").textContent =
+      "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    $("#recentJobs").innerHTML = d.recent_jobs && d.recent_jobs.length
+      ? d.recent_jobs
+          .map((j) => {
+            const tags = [...toList(j.contract_type), ...toList(j.employment_arrangement)].slice(0, 2);
+            return `
+              <div class="recent-row" data-job="${j.id}">
+                <div class="job-avatar">${esc((j.job_title || "J").slice(0, 1).toUpperCase())}</div>
+                <div class="recent-main">
+                  <b>${esc(j.job_title || "Untitled requirement")}</b>
+                  <small>${esc(j.company_name || "Company not specified")} · ${esc(listText(j.location, j.country || "Location not specified"))}</small>
+                </div>
+                <div class="recent-meta">
+                  <b>${esc(tags.length ? tags.join(" · ") : "Unspecified")}</b>
+                  <small>${j.recruiter_count || 0} contact(s)</small>
+                </div>
+              </div>`;
+          })
+          .join("")
+      : `<div class="empty">No job requirements found yet.</div>`;
+
+    $("#recentLeads").innerHTML = d.recent_leads && d.recent_leads.length
+      ? d.recent_leads
+          .map((l) => {
+            const rb = roleBadgeInfo(l.business_role);
+            return `
+              <div class="recent-row" data-lead="${l.id}">
+                <div class="job-avatar lead-avatar">${esc((l.business_name || l.business_category || "B").slice(0, 1).toUpperCase())}</div>
+                <div class="recent-main">
+                  <b>${esc(l.business_name || l.business_category || "Business lead")}</b>
+                  <small>${esc(l.business_type || l.business_category || "B2B")} · ${esc(listText(l.location, l.country || "Location not specified"))}</small>
+                </div>
+                <div class="recent-meta">
+                  <span class="role-pill ${rb.cls}">${esc(rb.shortLabel)}</span>
+                  <small>${l.contact_count || 0} contact(s)</small>
+                </div>
+              </div>`;
+          })
+          .join("")
+      : `<div class="empty">No B2B business leads yet. Run a B2B search to populate leads.</div>`;
+
+    $$("[data-job]").forEach((el) => (el.onclick = () => showJob(el.dataset.job)));
+    $$("[data-lead]").forEach((el) => (el.onclick = () => showLead(el.dataset.lead)));
+
+    $("#engineStatus").textContent = "Local API connected · database ready";
+    $("#dbState").textContent = "Connected";
+    $("#topStatus").textContent = "System ready";
+    loadStatus();
+  } catch (e) {
+    $("#engineStatus").textContent = "API unavailable";
+    $("#topStatus").textContent = "API offline";
+    toast(e.message);
+  }
+}
+
+function renderTable(id, rows, cols, empty, colspan = 6) {
+  $(id).innerHTML = rows.length
+    ? rows.map((row) => `<tr>${cols(row)}</tr>`).join("")
+    : `<tr><td colspan="${colspan}" class="empty">${empty}</td></tr>`;
+}
+
+// ============================================================
+// JOB REQUIREMENTS (COMPACT CARDS + DETAIL MODAL)
+// ============================================================
+
+function renderJobCard(j) {
+  const contracts = toList(j.contract_type);
+  const arrangements = toList(j.employment_arrangement);
+  const workMode = formatWorkMode(j);
+  const skills = toList(j.required_skills);
+  const visibleSkills = skills.slice(0, 5);
+  const extraSkills = Math.max(0, skills.length - visibleSkills.length);
+  const locations = listText(j.location, j.country || "Location not specified");
+  const company = j.company_name || j.vendor_name || j.client_name || "Company not specified";
+  const recruiterLabel = j.primary_recruiter_name
+    ? j.primary_recruiter_name
+    : toList(j.primary_recruiter_email)[0] || (j.recruiter_count ? `${j.recruiter_count} contact(s)` : "No recruiter extracted");
+  const checked = selectedJobIds.has(j.id);
+
+  return `
+    <article class="intel-card ${checked ? "selected" : ""}" data-job-card="${j.id}">
+      <div class="intel-card-top">
+        <div class="badge-group">
+          ${contracts.map((c) => `<span class="pill blue-pill">${esc(c)}</span>`).join("")}
+          ${arrangements.map((a) => `<span class="pill slate-pill">${esc(a)}</span>`).join("")}
+          ${workMode ? `<span class="pill teal-pill">${esc(workMode)}</span>` : ""}
+          ${!contracts.length && !arrangements.length && !workMode ? `<span class="pill">Not specified</span>` : ""}
+        </div>
+        <div class="card-top-right">
+          <span class="posted-date">${esc(j.date_text ? `Posted ${j.date_text.replace(/[•·]+$/g, "").trim()}` : "Date unknown")}</span>
+          <label class="card-check" title="Select for CSV export">
+            <input type="checkbox" class="job-select" data-job-id="${j.id}" ${checked ? "checked" : ""}>
+          </label>
+        </div>
+      </div>
+
+      <div class="intel-card-head">
+        <h3>${esc(j.job_title || "Untitled requirement")}</h3>
+        <div class="intel-sub">${esc(company)}</div>
+      </div>
+
+      <div class="intel-meta-strip">
+        <span><b>Location:</b> ${esc(locations)}</span>
+        ${j.experience ? `<span><b>Experience:</b> ${esc(j.experience)}</span>` : ""}
+        ${j.rate_or_salary ? `<span><b>Rate:</b> ${esc(j.rate_or_salary)}</span>` : ""}
+      </div>
+
+      <div class="skill-section">
+        <small>REQUIRED SKILLS</small>
+        <div class="skill-chips">
+          ${
+            visibleSkills.length
+              ? visibleSkills.map((s) => `<span class="chip">${esc(s)}</span>`).join("") +
+                (extraSkills ? `<span class="chip more">+${extraSkills} more</span>` : "")
+              : `<span class="muted-inline">No explicit skills listed</span>`
+          }
+        </div>
+      </div>
+
+      <div class="intel-card-foot">
+        <div class="contact-mini">
+          <small>RECRUITER</small>
+          <span>${esc(recruiterLabel)}</span>
+        </div>
+        <div class="card-actions">
+          <span class="source-tag">Source: LinkedIn</span>
+          ${
+            j.post_url
+              ? `<a href="${esc(j.post_url)}" target="_blank" rel="noopener" class="ext-link" data-stop-card="1">Original post ↗</a>`
+              : ""
+          }
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+async function loadJobs() {
+  try {
+    const q = $("#jobSearch").value || "";
+    const m = $("#jobMode").value || "all";
+    const wm = $("#jobWorkMode").value || "all";
+    const loc = $("#jobLocation").value || "";
+    const sort = $("#jobSort").value || "newest";
+    const data = await api(
+      `/api/jobs?q=${encodeURIComponent(q)}&mode=${encodeURIComponent(m)}&work_mode=${encodeURIComponent(wm)}&location=${encodeURIComponent(loc)}&sort=${encodeURIComponent(sort)}`
+    );
+    jobsCache = data;
+    $("#jobCount").textContent = `${data.length} record${data.length === 1 ? "" : "s"}`;
+    $("#jobKpiTotal").textContent = data.length;
+    $("#jobKpiContract").textContent = data.filter((j) =>
+      toList(j.contract_type).some((x) => ["C2C", "W2", "C2H"].includes(x.toUpperCase()))
+    ).length;
+    $("#jobKpiRemote").textContent = data.filter((j) => String(j.work_mode || "").toUpperCase() === "REMOTE").length;
+    $("#jobKpiContacts").textContent = data.reduce((sum, j) => sum + (j.recruiter_count || 0), 0);
+
+    $("#jobsGrid").innerHTML = data.length
+      ? data.map(renderJobCard).join("")
+      : `<div class="panel empty">No job requirements match your filters.</div>`;
+
+    $$("[data-job-card]").forEach((card) => {
+      card.onclick = (e) => {
+        if (e.target.closest("[data-stop-card]") || e.target.closest(".card-check")) return;
+        showJob(card.dataset.jobCard);
+      };
+    });
+    $$(".job-select").forEach((cb) => {
+      cb.onchange = () => {
+        const id = Number(cb.dataset.jobId);
+        if (cb.checked) selectedJobIds.add(id);
+        else selectedJobIds.delete(id);
+        cb.closest(".intel-card").classList.toggle("selected", cb.checked);
+        updateExportLabels();
+      };
+    });
+    updateExportLabels();
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+// ============================================================
+// BUSINESS LEADS (COMPACT B2B CARDS + DETAIL MODAL)
+// ============================================================
+
+function renderLeadCard(l) {
+  const rb = roleBadgeInfo(l.business_role, l.buyer_status);
+  const products = toList(l.products);
+  const locations = listText(l.location, l.country || "Unavailable");
+  const emails = toList(l.contact_email);
+  const contactText = l.primary_contact_name
+    ? l.primary_contact_designation
+      ? `${l.primary_contact_name} (${l.primary_contact_designation})`
+      : l.primary_contact_name
+    : "Unavailable";
+  const checked = selectedLeadIds.has(l.id);
+  const conf = String(l.confidence || "LOW").toUpperCase();
+  const confCls = conf === "HIGH" ? "conf-high" : conf === "LOW" ? "conf-low" : "conf-med";
+  const isSecondary = String(l.lead_tier || "").toUpperCase() === "SECONDARY_SUPPLIER";
+  const tierLabel = isSecondary ? "Secondary Supplier" : "Primary Target";
+  const sourceCount = Number(l.source_count || l.merged_post_count || 1);
+  const confDetail = [
+    l.industry_confidence ? `Ind: ${l.industry_confidence}` : null,
+    l.classification_confidence ? `Role: ${l.classification_confidence}` : null,
+  ].filter(Boolean).join(" · ");
+
+  return `
+    <article class="intel-card b2b-card ${checked ? "selected" : ""}" data-lead-card="${l.id}">
+      <div class="intel-card-top">
+        <div class="badge-group">
+          <span class="role-pill ${rb.cls}">${esc(rb.label)}</span>
+          <span class="pill ${isSecondary ? "slate-pill" : "teal-pill"}">${esc(tierLabel)}</span>
+          ${l.lead_classification && l.lead_classification !== l.business_role ? `<span class="pill slate-pill">${esc(l.lead_classification)}</span>` : ""}
+        </div>
+        <div class="card-top-right">
+          <span class="posted-date">${esc(l.date_text ? `Posted ${l.date_text.replace(/[•·]+$/g, "").trim()}` : "Date unavailable")}</span>
+          <label class="card-check" title="Select for CSV export">
+            <input type="checkbox" class="lead-select" data-lead-id="${l.id}" ${checked ? "checked" : ""}>
+          </label>
+        </div>
+      </div>
+
+      <div class="intel-card-head">
+        <h3>${esc(l.business_name || "Business name unavailable")}</h3>
+        <div class="intel-sub">${esc(l.business_category || l.business_type || "Category unavailable")}</div>
+      </div>
+
+      ${l.qualification_reason ? `<div class="qual-reason-bar">${esc(l.qualification_reason)}</div>` : ""}
+
+      <div class="b2b-kv-table">
+        <div><span>Business type</span><b>${esc(l.business_type || "Unavailable")}</b></div>
+        <div><span>Classification</span><b>${esc(l.lead_classification || rb.shortLabel)}</b></div>
+        <div><span>Products</span><b>${esc(products.length ? products.slice(0, 4).join(", ") : "Unavailable")}</b></div>
+        <div><span>Location</span><b>${esc(locations)}</b></div>
+        <div><span>Contact person</span><b>${esc(contactText)}</b></div>
+        <div><span>Email</span><b>${
+          emails.length
+            ? `<a href="mailto:${esc(emails[0])}" data-stop-card="1">${esc(emails[0])}</a>`
+            : "Unavailable"
+        }</b></div>
+      </div>
+
+      <div class="intel-card-foot">
+        <div class="contact-mini">
+          <small>CONFIDENCE${confDetail ? ` (${esc(confDetail)})` : ""}</small>
+          <span class="conf-badge ${confCls}">${esc(conf)}</span>
+        </div>
+        <div class="card-actions">
+          <span class="source-tag">LinkedIn (${sourceCount} post${sourceCount === 1 ? "" : "s"})</span>
+          ${
+            l.post_url
+              ? `<a href="${esc(l.post_url)}" target="_blank" rel="noopener" class="ext-link" data-stop-card="1">Original post ↗</a>`
+              : `<button class="ext-link" type="button" data-open-evidence="${l.id}">View evidence</button>`
+          }
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+async function loadLeads() {
+  try {
+    const q = $("#leadSearch").value || "";
+    const role = $("#leadRole").value || "all";
+    const buyerStatus = $("#leadBuyerStatus") ? $("#leadBuyerStatus").value || "all" : "all";
+    const tier = $("#leadTier") ? $("#leadTier").value || "all" : "all";
+    const conf = $("#leadConfidence").value || "all";
+    const loc = $("#leadLocation").value || "";
+    const cat = $("#leadCategory").value || "";
+    const sort = $("#leadSort").value || "newest";
+    const cls = currentLeadView || "ALL";
+    const res = await api(
+      `/api/leads?q=${encodeURIComponent(q)}&role=${encodeURIComponent(role)}&classification=${encodeURIComponent(cls)}&buyer_status=${encodeURIComponent(buyerStatus)}&tier=${encodeURIComponent(tier)}&confidence=${encodeURIComponent(conf)}&location=${encodeURIComponent(loc)}&category=${encodeURIComponent(cat)}&sort=${encodeURIComponent(sort)}`
+    );
+    const items = res.items || [];
+    const counts = res.counts || {};
+    leadsCache = items;
+
+    $("#leadCountPosts").textContent = counts.posts_collected ?? 0;
+    $("#leadCountTotal").textContent = counts.relevant_leads ?? items.length;
+    $("#leadCountBuyers").textContent = counts.buyers ?? 0;
+    $("#leadCountSellers").textContent = counts.sellers ?? 0;
+    $("#leadResultCount").textContent = `${items.length} lead${items.length === 1 ? "" : "s"}`;
+
+    $("#leadsGrid").innerHTML = items.length
+      ? items.map(renderLeadCard).join("")
+      : `<div class="panel empty">No business leads match your filters yet.</div>`;
+
+    $$("[data-lead-card]").forEach((card) => {
+      card.onclick = (e) => {
+        if (e.target.closest("[data-stop-card]") || e.target.closest(".card-check")) return;
+        showLead(card.dataset.leadCard);
+      };
+    });
+    $$("[data-open-evidence]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        showLead(btn.dataset.openEvidence);
+      };
+    });
+    $$(".lead-select").forEach((cb) => {
+      cb.onchange = () => {
+        const id = Number(cb.dataset.leadId);
+        if (cb.checked) selectedLeadIds.add(id);
+        else selectedLeadIds.delete(id);
+        cb.closest(".intel-card").classList.toggle("selected", cb.checked);
+        updateExportLabels();
+      };
+    });
+    updateExportLabels();
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+function updateExportLabels() {
+  const jobSel = [...selectedJobIds].filter((id) => jobsCache.some((j) => j.id === id)).length;
+  const leadSel = [...selectedLeadIds].filter((id) => leadsCache.some((l) => l.id === id)).length;
+  $("#exportJobs").textContent = jobSel ? `↓ Export selected (${jobSel})` : "↓ Export CSV";
+  $("#exportLeads").textContent = leadSel ? `↓ Export selected (${leadSel})` : "↓ Export CSV";
+}
+
+function downloadCsv(rows, filename) {
+  if (!rows.length) {
+    toast("No records available to export.");
+    return;
+  }
+  const keys = Object.keys(rows[0]);
+  const csv = [
+    keys.join(","),
+    ...rows.map((r) =>
+      keys
+        .map((k) => {
+          const val = Array.isArray(r[k]) ? r[k].join("; ") : typeof r[k] === "object" && r[k] ? JSON.stringify(r[k]) : r[k] ?? "";
+          return '"' + String(val).replace(/"/g, '""') + '"';
+        })
+        .join(",")
+    ),
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ============================================================
+// DIRECTORIES & SOURCE LIBRARY
+// ============================================================
+
+async function loadRecruiters() {
+  try {
+    const d = await api(`/api/recruiters?q=${encodeURIComponent($("#recruiterSearch").value || "")}`);
+    $("#recruiterCount").textContent = `${d.length} contacts`;
+    renderTable(
+      "#recruitersTable",
+      d,
+      (r) => {
+        const emails = toList(r.recruiter_email);
+        const phones = toList(r.recruiter_phone);
+        return `
+          <td><span class="cell-title">${esc(r.recruiter_name || "Name unavailable")}</span><span class="cell-sub">Recruiter #${r.id}</span></td>
+          <td>${esc(r.recruiter_company || "—")}</td>
+          <td>${emails.length ? emails.map((e) => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>") : "—"}</td>
+          <td>${esc(phones.length ? phones.join(", ") : "—")}</td>
+          <td>${r.recruiter_profile ? `<a href="${esc(r.recruiter_profile)}" target="_blank" rel="noopener">Open profile ↗</a>` : "—"}</td>`;
+      },
+      "No recruiter contacts found.",
+      5
+    );
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+async function loadContacts() {
+  try {
+    const d = await api(`/api/contacts?q=${encodeURIComponent($("#contactSearch").value || "")}`);
+    $("#contactCount").textContent = `${d.length} contacts`;
+    renderTable(
+      "#contactsTable",
+      d,
+      (c) => {
+        const emails = toList(c.contact_email);
+        const phones = toList(c.contact_phone);
+        const rb = roleBadgeInfo(c.business_role);
+        return `
+          <td><span class="cell-title">${esc(c.contact_name || "Name unavailable")}</span><span class="cell-sub">${esc(c.designation || "Decision maker")}</span></td>
+          <td>${esc(c.business_name || "—")} ${c.business_role ? `<span class="role-pill ${rb.cls}" style="margin-left:6px">${esc(rb.shortLabel)}</span>` : ""}</td>
+          <td>${emails.length ? emails.map((e) => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>") : "—"}</td>
+          <td>${esc(phones.length ? phones.join(", ") : "—")}</td>
+          <td>${
+            c.contact_linkedin_profile
+              ? `<a href="${esc(c.contact_linkedin_profile)}" target="_blank" rel="noopener">LinkedIn ↗</a>`
+              : c.business_lead_id
+              ? `<button class="text-link" data-open-lead="${c.business_lead_id}">View lead ↗</button>`
+              : "—"
+          }</td>`;
+      },
+      "No B2B business contacts found yet.",
+      5
+    );
+    $$("[data-open-lead]").forEach((b) => (b.onclick = () => showLead(b.dataset.openLead)));
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+async function loadCandidates() {
+  try {
+    const d = await api(`/api/candidates?q=${encodeURIComponent($("#candidateSearch").value || "")}`);
+    $("#candidateCount").textContent = `${d.length} records`;
+    renderTable(
+      "#candidatesTable",
+      d,
+      (r) => `
+        <td><span class="cell-title">${esc(r.candidate_name || "Name unavailable")}</span><span class="cell-sub">Candidate #${r.id}</span></td>
+        <td>${esc(listText(r.candidate_email))}</td>
+        <td>${esc(listText(r.skills))}</td>
+        <td>${esc(r.experience || "—")}</td>
+        <td>${esc(listText(r.location))}</td>
+        <td>${r.post_url ? `<a href="${esc(r.post_url)}" target="_blank" rel="noopener">View ↗</a>` : "—"}</td>`,
+      "No candidate marketing records found.",
+      6
+    );
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+async function loadPosts() {
+  try {
+    const cat = $("#postCategory").value || "all";
+    const mode = $("#postMode").value || "all";
+    const q = $("#postSearch").value || "";
+    const d = await api(
+      `/api/posts?category=${encodeURIComponent(cat)}&search_mode=${encodeURIComponent(mode)}&q=${encodeURIComponent(q)}`
+    );
+    $("#postCount").textContent = `${d.length} sources`;
+    $("#postList").innerHTML = d.length
+      ? d
+          .map(
+            (p) => `
+          <article class="post-card">
+            <div class="post-card-head">
+              <div>
+                <b>${esc(p.linkedin_author || p.linkedin_group_name || "LinkedIn source")}</b>
+                <div><small>${esc(p.post_category || "Unclassified")} ${p.search_mode ? `· ${esc(p.search_mode)}` : ""} · ${esc(p.date_text || "Date unknown")}</small></div>
+              </div>
+              ${p.post_url ? `<a href="${esc(p.post_url)}" target="_blank" rel="noopener">Open LinkedIn ↗</a>` : ""}
+            </div>
+            <p>${esc((p.original_content || "No original content available").slice(0, 800))}${(p.original_content || "").length > 800 ? "…" : ""}</p>
+          </article>`
+          )
+          .join("")
+      : `<div class="empty">No source posts found.</div>`;
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+// ============================================================
+// DETAIL MODALS (STRUCTURED INFO FIRST + ORIGINAL POST EVIDENCE)
+// ============================================================
+
+async function showJob(id) {
+  try {
+    const d = await api(`/api/jobs/${id}`);
+    const j = d.job;
+    const fields = [
+      ["Job title", j.job_title],
+      ["Related titles", listText(j.related_titles)],
+      ["Company", j.company_name],
+      ["Client", j.client_name],
+      ["Vendor", j.vendor_name],
+      ["Location", listText(j.location)],
+      ["Country", j.country],
+      ["Experience", j.experience],
+      ["Employment arrangement", listText(j.employment_arrangement)],
+      ["Contract type", listText(j.contract_type)],
+      ["Work mode", formatWorkMode(j) || "—"],
+      ["Work authorization", listText(j.work_authorization)],
+      ["Salary / rate", j.rate_or_salary],
+      ["Contract duration", j.contract_duration],
+      ["Confidence", j.confidence],
+      ["Duplicate check", j.duplicate_status || "—"],
+      ["Required skills", listText(j.required_skills)],
+      ["Summary", j.summary],
+      ["Responsibilities", listText(j.job_responsibilities)],
+      ["Eligibility requirements", listText(j.eligibility_requirements)],
+    ];
+
+    $("#modalEyebrow").textContent = "RECRUITMENT REQUIREMENT";
+    $("#modalTitle").textContent = j.job_title || "Job requirement";
+    $("#modalBody").innerHTML = `
+      <div class="detail-grid">
+        ${fields
+          .map(
+            ([k, v]) => `
+            <div class="detail-item">
+              <label>${esc(k)}</label>
+              <div>${esc(v || "—")}</div>
+            </div>`
+          )
+          .join("")}
+      </div>
+
+      <h3 class="detail-section">Recruiter contacts (${d.recruiters.length})</h3>
+      ${
+        d.recruiters.length
+          ? d.recruiters
+              .map((r) => {
+                const emails = toList(r.recruiter_email);
+                const phones = toList(r.recruiter_phone);
+                return `
+                  <div class="detail-item" style="margin-bottom:8px">
+                    <b>${esc(r.recruiter_name || "Name unavailable")}</b>
+                    <div>
+                      ${emails.length ? emails.map((e) => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(", ") : "No email"}
+                      ${r.recruiter_company ? ` · ${esc(r.recruiter_company)}` : ""}
+                      ${phones.length ? ` · ${esc(phones.join(", "))}` : ""}
+                      ${r.recruiter_profile ? ` · <a href="${esc(r.recruiter_profile)}" target="_blank" rel="noopener">Profile ↗</a>` : ""}
+                    </div>
+                  </div>`;
+              })
+              .join("")
+          : `<div class="empty">No linked recruiter contacts.</div>`
+      }
+
+      <h3 class="detail-section">Supporting source evidence (${d.sources.length})</h3>
+      ${
+        d.sources.length
+          ? d.sources
+              .map(
+                (s) => `
+                <div class="evidence-box">
+                  <div class="evidence-head">
+                    <span>${esc(s.date_text || "Date unknown")} · ${esc(s.linkedin_author || s.linkedin_group_name || "Unknown author")} ${s.search_query ? `· Query: "${esc(s.search_query)}"` : ""}</span>
+                    ${s.post_url ? `<a href="${esc(s.post_url)}" target="_blank" rel="noopener">Open original post ↗</a>` : ""}
+                  </div>
+                  <p>${esc(s.original_content || "No original content recorded.")}</p>
+                </div>`
+              )
+              .join("")
+          : `<div class="empty">No source record linked.</div>`
+      }
+    `;
+    $("#detailModal").classList.add("show");
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+async function showLead(id) {
+  try {
+    const d = await api(`/api/leads/${id}`);
+    const l = d.lead;
+    const rb = roleBadgeInfo(l.business_role);
+    const siteHref = sanitizeHref(l.website);
+    const liHref = sanitizeHref(l.company_linkedin_url);
+
+    const fields = [
+      ["Business name", l.business_name || "Unavailable"],
+      ["Business category", l.business_category || "Unavailable"],
+      ["Business type", l.business_type || "Unavailable"],
+      ["Lead classification", l.lead_classification || rb.shortLabel],
+      ["Business role", rb.label],
+      ["Buyer status", l.buyer_status || "Unavailable"],
+      ["Lead tier", l.lead_tier === "SECONDARY_SUPPLIER" ? "Secondary Supplier" : "Primary Target"],
+      ["Qualification status", l.qualification_status || "QUALIFIED"],
+      ["Qualification reason", l.qualification_reason || "Unavailable"],
+      ["Purchasing intent", l.purchasing_intent || "Unavailable"],
+      ["Evidence quote", l.evidence_quote || "Unavailable"],
+      ["Role classification rationale", l.buyer_or_seller_reason || "Unavailable"],
+      ["Products / offerings", listText(l.products, "Unavailable")],
+      ["Target market", listText(l.target_market, "Unavailable")],
+      ["Location", listText(l.location, "Unavailable")],
+      ["Country", l.country || "Unavailable"],
+      ["Contact method", listText(l.contact_method, "Unavailable")],
+      ["Overall confidence", l.confidence || "Unavailable"],
+      ["Industry confidence", l.industry_confidence || "Unavailable"],
+      ["Classification confidence", l.classification_confidence || "Unavailable"],
+      ["Duplicate check", l.duplicate_status || "NO_DUPLICATE_FOUND"],
+      ["Summary", l.summary || "Unavailable"],
+    ];
+
+    $("#modalEyebrow").textContent = "B2B BUSINESS LEAD";
+    $("#modalTitle").textContent = l.business_name || l.business_category || "Business lead";
+    $("#modalBody").innerHTML = `
+      <div class="detail-grid">
+        ${fields
+          .map(
+            ([k, v]) => `
+            <div class="detail-item">
+              <label>${esc(k)}</label>
+              <div>${esc(v || "—")}</div>
+            </div>`
+          )
+          .join("")}
+        <div class="detail-item">
+          <label>Website</label>
+          <div>${siteHref ? `<a href="${esc(siteHref)}" target="_blank" rel="noopener">${esc(l.website)} ↗</a>` : esc(l.website || "—")}</div>
+        </div>
+        <div class="detail-item">
+          <label>Company LinkedIn</label>
+          <div>${liHref ? `<a href="${esc(liHref)}" target="_blank" rel="noopener">Open company page ↗</a>` : "—"}</div>
+        </div>
+      </div>
+
+      <h3 class="detail-section">Decision-makers & contacts (${d.contacts.length})</h3>
+      ${
+        d.contacts.length
+          ? d.contacts
+              .map((c) => {
+                const emails = toList(c.contact_email);
+                const phones = toList(c.contact_phone);
+                return `
+                  <div class="detail-item" style="margin-bottom:8px">
+                    <b>${esc(c.contact_name || "Contact person unavailable")}</b>${c.designation ? ` · <span>${esc(c.designation)}</span>` : ""}
+                    <div>
+                      ${emails.length ? emails.map((e) => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(", ") : "No email"}
+                      ${phones.length ? ` · ${esc(phones.join(", "))}` : ""}
+                      ${c.contact_linkedin_profile ? ` · <a href="${esc(c.contact_linkedin_profile)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ""}
+                    </div>
+                  </div>`;
+              })
+              .join("")
+          : `<div class="empty">No individual business contact extracted.</div>`
+      }
+
+      <h3 class="detail-section">Supporting source evidence (${d.sources.length})</h3>
+      ${
+        d.sources.length
+          ? d.sources
+              .map(
+                (s) => `
+                <div class="evidence-box">
+                  <div class="evidence-head">
+                    <span>${esc(s.date_text || "Date unknown")} · ${esc(s.linkedin_author || s.linkedin_group_name || "Unknown author")} ${s.search_query ? `· Query: "${esc(s.search_query)}"` : ""}</span>
+                    ${s.post_url ? `<a href="${esc(s.post_url)}" target="_blank" rel="noopener">Open original post ↗</a>` : ""}
+                  </div>
+                  <p>${esc(s.original_content || "No original content recorded.")}</p>
+                </div>`
+              )
+              .join("")
+          : `<div class="empty">No source record linked.</div>`
+      }
+    `;
+    $("#detailModal").classList.add("show");
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+$("#modalClose").onclick = () => $("#detailModal").classList.remove("show");
+$("#detailModal").onclick = (e) => {
+  if (e.target.id === "detailModal") $("#detailModal").classList.remove("show");
+};
+
+// ============================================================
+// PIPELINE STATUS & SEARCH EXECUTION
+// ============================================================
+
+function updatePipeline(s) {
+  const running = s.running;
+  const stage = s.stage || "Idle";
+  const modeLabel = s.search_mode ? ` (${s.search_mode === "B2B_LEAD_GENERATION" ? "B2B" : "Recruitment"})` : "";
+
+  $("#pipelineStage").textContent = (stage === "Idle" ? "Ready to discover" : stage) + (running || stage === "Completed" ? modeLabel : "");
+  $("#pipelineMessage").textContent = s.message || "No active workflow.";
+  $("#pipelineState").textContent = running ? "RUNNING" : stage.toUpperCase();
+  $("#pipelineDot").style.background = running ? "#e5a33c" : "#39b78f";
+
+  $("#activityStage").textContent = stage + modeLabel;
+  $("#activityMessage").textContent = s.message || "No active search.";
+  $("#activityDot").style.background = running ? "#e5a33c" : "#39b78f";
+
+  const progress = running
+    ? ({
+        "Understanding request": 10,
+        "Request analyzed": 20,
+        "LinkedIn collection": 42,
+        "AI analysis": 68,
+        Filtering: 82,
+        "Database import": 93,
+      }[stage] || 45)
+    : stage === "Completed"
+    ? 100
+    : 0;
+
+  $("#progressBar").style.width = progress + "%";
+  $("#activityProgress").style.width = progress + "%";
+  $("#topStatus").textContent = running ? "Workflow running" : "System ready";
+
+  $("#logList").innerHTML =
+    (s.logs || [])
+      .slice()
+      .reverse()
+      .map(
+        (l) =>
+          `<div class="log-item"><span class="log-time">${esc(l.time)}</span><span class="log-text">${esc(l.message)}</span></div>`
+      )
+      .join("") || "<div class='empty'>No activity recorded yet.</div>";
+
+  const openBtn = $("#openCompletedResults");
+  if (openBtn) {
+    if (!running && stage === "Completed" && s.last_result) {
+      const target = s.last_result.search_mode === "B2B_LEAD_GENERATION" ? "leads" : "jobs";
+      openBtn.style.display = "inline-flex";
+      openBtn.textContent = target === "leads" ? "View Business Leads →" : "View Job Requirements →";
+      openBtn.onclick = () => nav(target);
+    } else {
+      openBtn.style.display = "none";
+    }
+  }
+}
+
+async function loadStatus() {
+  try {
+    const s = await api("/api/pipeline/status");
+    updatePipeline(s);
+    if (s.error) toast(s.error);
+    if (!s.running && poller) {
+      clearInterval(poller);
+      poller = null;
+      loadDashboard();
+    }
+  } catch {}
+}
+
+$("#runSearch").onclick = async () => {
+  const query = $("#searchQuery").value.trim();
+  if (!query) {
+    toast("Describe what you want to discover first.");
+    $("#searchQuery").focus();
+    return;
+  }
+  const b = $("#runSearch");
+  b.disabled = true;
+  b.innerHTML = "Starting workflow…";
+  try {
+    await api("/api/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        run_linkedin: $("#runLinkedin").checked,
+        mode_hint: currentMode,
+      }),
+    });
+    toast("Discovery workflow started");
+    nav("activity");
+    loadStatus();
+    if (poller) clearInterval(poller);
+    poller = setInterval(loadStatus, 2500);
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    b.disabled = false;
+    b.innerHTML = "Generate strategy & start discovery <span>→</span>";
+  }
+};
+
+$$(".mode-card").forEach(
+  (b) =>
+    (b.onclick = () => {
+      $$(".mode-card").forEach((x) => x.classList.remove("selected"));
+      b.classList.add("selected");
+      currentMode = b.dataset.mode;
+      $("#searchQuery").placeholder =
+        currentMode === "b2b"
+          ? "Example: Find home decor retailers, wholesalers and purchasing decision makers in the United States…"
+          : "Example: Find Java backend developers for C2C contract opportunities in the United States…";
+    })
+);
+
+$$(".example").forEach(
+  (b) =>
+    (b.onclick = () => {
+      $("#searchQuery").value = b.dataset.example;
+      currentMode = b.dataset.example.toLowerCase().includes("retailer") || b.dataset.example.toLowerCase().includes("decor") ? "b2b" : "recruitment";
+      $$(".mode-card").forEach((x) => x.classList.toggle("selected", x.dataset.mode === currentMode));
+    })
+);
+
+// Filters & search listeners
+["jobSearch", "jobLocation"].forEach((id) => $("#" + id).addEventListener("input", loadJobs));
+["jobMode", "jobWorkMode", "jobSort"].forEach((id) => $("#" + id).addEventListener("change", loadJobs));
+
+["leadSearch", "leadLocation", "leadCategory"].forEach((id) => $("#" + id).addEventListener("input", loadLeads));
+["leadRole", "leadBuyerStatus", "leadTier", "leadConfidence", "leadSort"].forEach((id) => {
+  const el = $("#" + id);
+  if (el) el.addEventListener("change", loadLeads);
+});
+
+$("#recruiterSearch").addEventListener("input", loadRecruiters);
+$("#contactSearch").addEventListener("input", loadContacts);
+$("#candidateSearch").addEventListener("input", loadCandidates);
+$("#postSearch").addEventListener("input", loadPosts);
+$("#postCategory").addEventListener("change", loadPosts);
+$("#postMode").addEventListener("change", loadPosts);
+$("#refreshActivity").onclick = loadStatus;
+
+$("#selectAllJobs").onchange = (e) => {
+  if (e.target.checked) jobsCache.forEach((j) => selectedJobIds.add(j.id));
+  else jobsCache.forEach((j) => selectedJobIds.delete(j.id));
+  loadJobs();
+};
+
+$("#selectAllLeads").onchange = (e) => {
+  if (e.target.checked) leadsCache.forEach((l) => selectedLeadIds.add(l.id));
+  else leadsCache.forEach((l) => selectedLeadIds.delete(l.id));
+  loadLeads();
+};
+
+$("#exportJobs").onclick = () => {
+  const selected = jobsCache.filter((j) => selectedJobIds.has(j.id));
+  const rows = selected.length ? selected : jobsCache;
+  downloadCsv(rows, "job_requirements.csv");
+};
+
+$("#exportLeads").onclick = () => {
+  const selected = leadsCache.filter((l) => selectedLeadIds.has(l.id));
+  const rows = selected.length ? selected : leadsCache;
+  downloadCsv(rows, "business_leads.csv");
+};
+
+loadDashboard();
+setInterval(loadStatus, 6000);

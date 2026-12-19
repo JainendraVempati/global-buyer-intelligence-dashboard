@@ -1,0 +1,16 @@
+pandas
+python-dotenv
+requests
+beautifulsoup4
+playwright
+rich
+fastapi
+uvicorn[standard]
+pydantic
+sqlalchemy
+pypdf
+python-docx
+openpyxl
+pytest
+ollama
+langchain-google-genai

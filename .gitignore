@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Database and private data
+*.db
+*.sqlite
+*.sqlite3
+
+# LinkedIn browser session and credentials
+data/linkedin_automation_profile/
+**/Cookies
+**/Login Data
+
+# Generated LinkedIn and AI output
+data/linkedin_posts.json
+data/analyzed_posts.json
+data/filtered_posts.json
+data/failed_posts.json
+data/gemini_analysis_progress.json
+data/rejected_b2b_posts.json
+
+# Logs
+*.log
+logs/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

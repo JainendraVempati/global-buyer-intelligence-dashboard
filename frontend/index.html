@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RecruitIQ — Recruitment &amp; B2B Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">R<span>✦</span></div>
+      <div>
+        <b>RECRUIT<span>IQ</span></b>
+        <small>INTELLIGENCE PLATFORM</small>
+      </div>
+      <button class="sidebar-close" id="closeSidebar">×</button>
+    </div>
+
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="overview"><i>▦</i><span>Overview</span></button>
+      <button class="nav-item" data-page="search"><i>⌕</i><span>Search studio</span><em class="nav-new">NEW</em></button>
+
+      <div class="nav-caption">RECRUITMENT</div>
+      <button class="nav-item" data-page="jobs"><i>▤</i><span>Job requirements</span></button>
+      <button class="nav-item" data-page="recruiters"><i>♙</i><span>Recruiter directory</span></button>
+      <button class="nav-item" data-page="candidates"><i>◈</i><span>Candidate marketing</span></button>
+
+      <div class="nav-caption">B2B LEAD GEN</div>
+      <button class="nav-item" data-page="leads" data-lead-view="ALL"><i>◫</i><span>All business leads</span></button>
+      <button class="nav-item" data-page="leads" data-lead-view="BUYER"><i>◈</i><span>B2B Buyers</span></button>
+      <button class="nav-item" data-page="leads" data-lead-view="SELLER"><i>▤</i><span>B2B Sellers</span></button>
+      <button class="nav-item" data-page="leads" data-lead-view="DISTRIBUTORS_RETAILERS"><i>▦</i><span>Distributors &amp; Retailers</span></button>
+      <button class="nav-item" data-page="contacts"><i>◎</i><span>Business contacts</span></button>
+
+      <div class="nav-caption">SYSTEM</div>
+      <button class="nav-item" data-page="posts"><i>▧</i><span>Source library</span></button>
+      <button class="nav-item" data-page="activity"><i>◷</i><span>Activity &amp; pipeline</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="engine-card">
+        <div class="engine-top"><span class="pulse"></span><b>Local AI engines</b></div>
+        <p>Qwen · Gemini · Playwright</p>
+        <small id="engineStatus">Checking system status…</small>
+      </div>
+      <div class="profile">
+        <div class="avatar">RI</div>
+        <div><b>Workspace operator</b><small>Local environment</small></div>
+        <span class="dots">•••</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+      <div class="top-actions">
+        <div class="system-pill"><span class="pulse"></span><span id="topStatus">System ready</span></div>
+        <button class="icon-btn" title="Refresh data" id="refreshBtn">↻</button>
+        <div class="top-avatar">RI</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- OVERVIEW -->
+      <section class="page active" id="page-overview">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">YOUR INTELLIGENCE WORKSPACE</div>
+            <h1>Good to see you<span class="accent">.</span></h1>
+            <p>Recruitment requirements and B2B commercial leads, structured in one place.</p>
+          </div>
+          <button class="btn btn-primary" data-go="search">＋ Start a new search <span>→</span></button>
+        </div>
+
+        <div class="hero-strip">
+          <div class="hero-copy">
+            <div class="eyebrow light">DUAL-MODE INTELLIGENCE</div>
+            <h2>Turn market signals<br>into <i>structured leads.</i></h2>
+            <p>Separate mode-aware extraction for recruitment opportunities and B2B buyers &amp; sellers.</p>
+            <button class="btn btn-light" data-go="search">Open search studio <span>↗</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core">R<span>✦</span></div>
+            <div class="float-card fc-one"><span>✳</span> MODE-AWARE AI <b>Active</b></div>
+            <div class="float-card fc-two"><span>↗</span> SOURCE DATA <b>Connected</b></div>
+            <div class="float-card fc-three"><span>◎</span> B2B &amp; HIRING <b>Ready</b></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div><h3>Workspace overview</h3><p>Live counts from your SQLite database</p></div>
+          <span class="updated" id="lastUpdated">Updating…</span>
+        </div>
+
+        <div class="stats-grid five-col">
+          <article class="stat-card clickable" data-go="jobs">
+            <div class="stat-top"><span class="stat-icon blue">▤</span><span class="stat-tag">RECRUITMENT</span></div>
+            <strong id="countJobs">—</strong>
+            <h4>Job requirements</h4>
+            <p>Structured openings</p>
+          </article>
+          <article class="stat-card clickable" data-go="leads">
+            <div class="stat-top"><span class="stat-icon teal">◫</span><span class="stat-tag">B2B LEADS</span></div>
+            <strong id="countLeads">—</strong>
+            <h4>Business leads</h4>
+            <p id="countLeadsMeta">0 buyers · 0 sellers</p>
+          </article>
+          <article class="stat-card clickable" data-go="recruiters">
+            <div class="stat-top"><span class="stat-icon violet">♙</span><span class="stat-tag">CONTACTS</span></div>
+            <strong id="countContactsAll">—</strong>
+            <h4>Total contacts</h4>
+            <p id="countContactsMeta">Recruiters &amp; B2B</p>
+          </article>
+          <article class="stat-card clickable" data-go="candidates">
+            <div class="stat-top"><span class="stat-icon amber">◈</span><span class="stat-tag">TALENT</span></div>
+            <strong id="countCandidates">—</strong>
+            <h4>Candidate marketing</h4>
+            <p>Bench &amp; consultant posts</p>
+          </article>
+          <article class="stat-card clickable" data-go="posts">
+            <div class="stat-top"><span class="stat-icon green">▧</span><span class="stat-tag">SOURCES</span></div>
+            <strong id="countSources">—</strong>
+            <h4>LinkedIn source posts</h4>
+            <p>Original evidence preserved</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel recent-panel">
+            <div class="panel-head">
+              <div><h3>Recent job requirements</h3><p>Latest structured recruitment roles</p></div>
+              <button class="text-link" data-go="jobs">View all ↗</button>
+            </div>
+            <div id="recentJobs" class="recent-list">
+              <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+            </div>
+          </div>
+
+          <div class="panel recent-panel">
+            <div class="panel-head">
+              <div><h3>Recent business leads</h3><p>Latest structured B2B buyers &amp; sellers</p></div>
+              <button class="text-link" data-go="leads">View all ↗</button>
+            </div>
+            <div id="recentLeads" class="recent-list">
+              <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel pipeline-panel" style="margin-top:15px">
+          <div class="panel-head">
+            <div><h3>Pipeline status</h3><p>Current automation activity</p></div>
+            <span class="status-dot" id="pipelineDot"></span>
+          </div>
+          <div class="pipeline-stage">
+            <div class="stage-icon">⌕</div>
+            <div>
+              <b id="pipelineStage">Ready to discover</b>
+              <p id="pipelineMessage">Start a search to begin the workflow.</p>
+            </div>
+          </div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <div class="pipeline-foot">
+            <span id="pipelineState">IDLE</span>
+            <button class="text-link" data-go="activity">View activity ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH STUDIO -->
+      <section class="page" id="page-search">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">DISCOVERY WORKSPACE</div>
+            <h1>Search <span class="accent">studio.</span></h1>
+            <p>Tell the system what you're looking for. Mode-aware AI handles recruitment or B2B extraction.</p>
+          </div>
+          <span class="live-chip"><span class="pulse"></span> LOCAL AUTOMATION</span>
+        </div>
+
+        <div class="search-layout">
+          <div class="panel search-builder">
+            <div class="builder-header">
+              <div class="builder-icon">✦</div>
+              <div><h3>Build your discovery brief</h3><p>Natural language in. Mode-specific intelligence out.</p></div>
+            </div>
+
+            <label class="field-label">01 / WHAT ARE YOU LOOKING FOR?</label>
+            <textarea id="searchQuery" class="query-box" placeholder="Example: Find Java backend developers for C2C contract opportunities in the United States, preferably with Spring Boot and AWS experience…"></textarea>
+
+            <div class="example-row">
+              <span>Try an example</span>
+              <button class="example" data-example="Find Java developers for C2C contract opportunities in the USA">Java · C2C · USA</button>
+              <button class="example" data-example="Find Python machine learning engineers for W2 roles in Texas and California">Python · W2 · US</button>
+              <button class="example" data-example="Find home decor buyers and retail store owners in the United States">Home decor buyers · B2B</button>
+            </div>
+
+            <div class="field-label source-label">02 / CHOOSE YOUR DISCOVERY MODE</div>
+            <div class="mode-grid">
+              <button class="mode-card selected" data-mode="recruitment">
+                <span class="mode-symbol">♙</span>
+                <b>Recruitment</b>
+                <small>Jobs, hiring posts &amp; recruiter contacts</small>
+                <span class="mode-check">✓</span>
+              </button>
+              <button class="mode-card" data-mode="b2b">
+                <span class="mode-symbol">◫</span>
+                <b>B2B lead generation</b>
+                <small>Buyers, sellers, retailers &amp; decision makers</small>
+                <span class="mode-check">✓</span>
+              </button>
+            </div>
+
+            <div class="field-label source-label">03 / DATA COLLECTION</div>
+            <div class="source-row">
+              <div class="source-logo">in</div>
+              <div class="source-desc">
+                <b>LinkedIn content search</b>
+                <small>Uses your existing Playwright browser profile</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="runLinkedin" checked><span></span></label>
+            </div>
+
+            <div class="notice">
+              <span>ⓘ</span>
+              <p>LinkedIn opens in a visible browser. Sign in manually if prompted. Respect platform rules and review collected data before outreach.</p>
+            </div>
+
+            <button class="btn btn-primary btn-run" id="runSearch">Generate strategy &amp; start discovery <span>→</span></button>
+            <div class="run-note">Qwen mode classification · LinkedIn collection · Gemini mode-aware extraction · SQLite import</div>
+          </div>
+
+          <aside class="search-aside">
+            <div class="panel strategy-panel">
+              <div class="panel-head"><div><h3>How it works</h3><p>Mode-aware intelligence pipeline</p></div><span class="spark">✦</span></div>
+              <div class="strategy-steps">
+                <div class="strategy-step"><span>01</span><div><b>Understand intent &amp; mode</b><small>Qwen classifies Recruitment vs B2B</small></div></div>
+                <div class="strategy-step"><span>02</span><div><b>Generate queries</b><small>Dynamic search terms, no fixed lists</small></div></div>
+                <div class="strategy-step"><span>03</span><div><b>Collect source posts</b><small>Playwright extracts LinkedIn posts</small></div></div>
+                <div class="strategy-step"><span>04</span><div><b>Mode-aware AI &amp; filter</b><small>Separate schemas, normalization &amp; dedupe</small></div></div>
+                <div class="strategy-step"><span>05</span><div><b>Store intelligence</b><small>Separate recruitment &amp; B2B SQLite tables</small></div></div>
+              </div>
+            </div>
+            <div class="panel safety-panel">
+              <span class="safety-icon">◈</span>
+              <h3>Human-controlled workflow</h3>
+              <p>Search and collection are initiated by you. Outreach is not sent automatically. Review contact details and relevance before taking action.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- JOB REQUIREMENTS (COMPACT STRUCTURED CARDS) -->
+      <section class="page" id="page-jobs">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">DISCOVERY / RECRUITMENT</div>
+            <h1>Job <span class="accent">requirements.</span></h1>
+            <p>Structured role cards with separated arrangement, contract type, and work mode.</p>
+          </div>
+          <button class="btn btn-secondary" id="exportJobs">↓ Export CSV</button>
+        </div>
+
+        <div class="mini-kpi-grid">
+          <div class="mini-kpi"><small>MATCHING ROLES</small><strong id="jobKpiTotal">—</strong></div>
+          <div class="mini-kpi"><small>C2C / W2 / C2H</small><strong id="jobKpiContract">—</strong></div>
+          <div class="mini-kpi"><small>REMOTE ROLES</small><strong id="jobKpiRemote">—</strong></div>
+          <div class="mini-kpi"><small>RECRUITER CONTACTS</small><strong id="jobKpiContacts">—</strong></div>
+        </div>
+
+        <div class="panel filter-panel">
+          <div class="table-toolbar wrap-toolbar">
+            <div class="search-input"><span>⌕</span><input id="jobSearch" placeholder="Search job titles, skills, company…"></div>
+            <div class="search-input small-input"><span>◎</span><input id="jobLocation" placeholder="Filter location…"></div>
+            <select id="jobMode">
+              <option value="all">All arrangements / types</option>
+              <option value="c2c">C2C</option>
+              <option value="w2">W2</option>
+              <option value="c2h">C2H</option>
+              <option value="contract">Contract</option>
+              <option value="full-time">Full-time</option>
+            </select>
+            <select id="jobWorkMode">
+              <option value="all">All work modes</option>
+              <option value="REMOTE">Remote</option>
+              <option value="HYBRID">Hybrid</option>
+              <option value="ONSITE">Onsite</option>
+            </select>
+            <select id="jobSort">
+              <option value="newest">Sort: Newest imported</option>
+              <option value="date">Sort: Post date</option>
+              <option value="oldest">Sort: Oldest imported</option>
+            </select>
+            <label class="select-all-pill"><input type="checkbox" id="selectAllJobs"> Select all</label>
+            <span class="result-count" id="jobCount">— records</span>
+          </div>
+        </div>
+
+        <div id="jobsGrid" class="cards-grid">
+          <div class="panel empty">Loading job requirements…</div>
+        </div>
+      </section>
+
+      <!-- BUSINESS LEADS (DEDICATED B2B CARDS) -->
+      <section class="page" id="page-leads">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">DISCOVERY / B2B INTELLIGENCE</div>
+            <h1 id="leadsHeading">Business <span class="accent">leads.</span></h1>
+            <p id="leadsSubheading">Qualified buyers, sellers, distributors, and retailers extracted from B2B searches.</p>
+          </div>
+          <button class="btn btn-secondary" id="exportLeads">↓ Export CSV</button>
+        </div>
+
+        <div class="lead-segment-tabs" id="leadSegmentTabs">
+          <button class="seg-tab active" data-lead-tab="ALL">All Business Leads</button>
+          <button class="seg-tab" data-lead-tab="BUYER">B2B Buyers</button>
+          <button class="seg-tab" data-lead-tab="SELLER">B2B Sellers</button>
+          <button class="seg-tab" data-lead-tab="DISTRIBUTORS_RETAILERS">Distributors &amp; Retailers</button>
+        </div>
+
+        <div class="mini-kpi-grid">
+          <div class="mini-kpi"><small>POSTS COLLECTED</small><strong id="leadCountPosts">—</strong></div>
+          <div class="mini-kpi"><small>QUALIFIED LEADS</small><strong id="leadCountTotal">—</strong></div>
+          <div class="mini-kpi buyer-kpi"><small>B2B BUYERS</small><strong id="leadCountBuyers">—</strong></div>
+          <div class="mini-kpi seller-kpi"><small>B2B SELLERS</small><strong id="leadCountSellers">—</strong></div>
+        </div>
+
+        <div class="panel filter-panel">
+          <div class="table-toolbar wrap-toolbar">
+            <div class="search-input"><span>⌕</span><input id="leadSearch" placeholder="Search business name, products, contact…"></div>
+            <select id="leadRole">
+              <option value="all">All buyer / seller roles</option>
+              <option value="BUYER">Buyers (All)</option>
+              <option value="SELLER">Sellers / Suppliers</option>
+              <option value="BOTH">Both (Buyer &amp; Seller)</option>
+              <option value="UNKNOWN">Unknown Role</option>
+            </select>
+            <select id="leadBuyerStatus">
+              <option value="all">All buyer statuses</option>
+              <option value="CONFIRMED_BUYER">Confirmed Buyer</option>
+              <option value="POTENTIAL_BUYER">Potential Buyer</option>
+              <option value="NOT_BUYER">Not a Buyer (Seller)</option>
+            </select>
+            <select id="leadTier">
+              <option value="all">All lead tiers</option>
+              <option value="PRIMARY_TARGET">Primary Target Leads</option>
+              <option value="SECONDARY_SUPPLIER">Secondary Suppliers</option>
+            </select>
+            <select id="leadConfidence">
+              <option value="all">All confidence levels</option>
+              <option value="HIGH">High confidence</option>
+              <option value="MEDIUM">Medium confidence</option>
+              <option value="LOW">Low confidence</option>
+            </select>
+            <div class="search-input small-input"><span>◎</span><input id="leadLocation" placeholder="Filter location…"></div>
+            <div class="search-input small-input"><span>◫</span><input id="leadCategory" placeholder="Product or category…"></div>
+            <select id="leadSort">
+              <option value="newest">Sort: Newest imported</option>
+              <option value="date">Sort: Post date</option>
+              <option value="oldest">Sort: Oldest imported</option>
+            </select>
+            <label class="select-all-pill"><input type="checkbox" id="selectAllLeads"> Select all</label>
+            <span class="result-count" id="leadResultCount">— leads</span>
+          </div>
+        </div>
+
+        <div id="leadsGrid" class="cards-grid">
+          <div class="panel empty">Loading business leads…</div>
+        </div>
+      </section>
+
+      <!-- RECRUITER DIRECTORY -->
+      <section class="page" id="page-recruiters">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">RECRUITMENT / CONTACTS</div>
+            <h1>Recruiter <span class="accent">directory.</span></h1>
+            <p>Contacts extracted from recruitment source posts.</p>
+          </div>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-toolbar">
+            <div class="search-input"><span>⌕</span><input id="recruiterSearch" placeholder="Search name, email or company…"></div>
+            <span class="result-count" id="recruiterCount">— contacts</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>RECRUITER</th><th>COMPANY</th><th>EMAIL</th><th>PHONE</th><th>PROFILE</th></tr></thead>
+              <tbody id="recruitersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUSINESS CONTACTS DIRECTORY -->
+      <section class="page" id="page-contacts">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">B2B / DECISION MAKERS</div>
+            <h1>Business <span class="accent">contacts.</span></h1>
+            <p>Owners, buyers, managers, and commercial decision makers from B2B leads.</p>
+          </div>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-toolbar">
+            <div class="search-input"><span>⌕</span><input id="contactSearch" placeholder="Search contact name, designation, company or email…"></div>
+            <span class="result-count" id="contactCount">— contacts</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>CONTACT</th><th>BUSINESS &amp; ROLE</th><th>EMAIL</th><th>PHONE</th><th>PROFILE / LEAD</th></tr></thead>
+              <tbody id="contactsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CANDIDATE MARKETING -->
+      <section class="page" id="page-candidates">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">RECRUITMENT / TALENT</div>
+            <h1>Candidate <span class="accent">marketing.</span></h1>
+            <p>Consultant and bench availability posts, kept separate from job requirements.</p>
+          </div>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-toolbar">
+            <div class="search-input"><span>⌕</span><input id="candidateSearch" placeholder="Search candidate, email or skills…"></div>
+            <span class="result-count" id="candidateCount">— records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>CANDIDATE</th><th>EMAIL</th><th>SKILLS</th><th>EXPERIENCE</th><th>LOCATION</th><th>SOURCE</th></tr></thead>
+              <tbody id="candidatesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE LIBRARY -->
+      <section class="page" id="page-posts">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">SOURCE INTELLIGENCE</div>
+            <h1>Source <span class="accent">library.</span></h1>
+            <p>Original LinkedIn posts preserved alongside extracted intelligence.</p>
+          </div>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-toolbar wrap-toolbar">
+            <div class="search-input"><span>⌕</span><input id="postSearch" placeholder="Search author, query or post content…"></div>
+            <select id="postMode">
+              <option value="all">All search modes</option>
+              <option value="RECRUITMENT">Recruitment</option>
+              <option value="B2B_LEAD_GENERATION">B2B Lead Generation</option>
+            </select>
+            <select id="postCategory">
+              <option value="all">All categories</option>
+              <option>JOB_REQUIREMENT</option>
+              <option>BUSINESS_LEAD</option>
+              <option>CANDIDATE_MARKETING</option>
+              <option>BENCH_MARKETING</option>
+              <option>GENERAL_RECRUITMENT</option>
+              <option>GENERAL_B2B</option>
+              <option>IRRELEVANT</option>
+            </select>
+            <span class="result-count" id="postCount">— sources</span>
+          </div>
+          <div id="postList" class="post-list"></div>
+        </div>
+      </section>
+
+      <!-- ACTIVITY & PIPELINE -->
+      <section class="page" id="page-activity">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">SYSTEM / OBSERVABILITY</div>
+            <h1>Activity &amp; <span class="accent">pipeline.</span></h1>
+            <p>Follow the status of your latest mode-aware automation run.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="openCompletedResults" style="display:none">View Results →</button>
+            <button class="btn btn-secondary" id="refreshActivity">↻ Refresh status</button>
+          </div>
+        </div>
+
+        <div class="activity-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Workflow progress</h3><p>Live pipeline state</p></div>
+              <span class="status-dot" id="activityDot"></span>
+            </div>
+            <div class="activity-current">
+              <span class="activity-orb">✦</span>
+              <div><b id="activityStage">Ready</b><p id="activityMessage">No active search.</p></div>
+            </div>
+            <div class="progress-track large"><span id="activityProgress"></span></div>
+            <div class="log-list" id="logList"><div class="empty">No activity recorded yet.</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h3>System components</h3><p>Local integration status</p></div></div>
+            <div class="component-row"><span class="component-icon">Q</span><div><b>Qwen · Ollama</b><small>Dynamic mode &amp; query intelligence</small></div><span class="component-state">Configured</span></div>
+            <div class="component-row"><span class="component-icon gemini">✦</span><div><b>Gemini (google-genai)</b><small>Mode-aware extraction &amp; deduplication</small></div><span class="component-state">Configured</span></div>
+            <div class="component-row"><span class="component-icon linkedin">in</span><div><b>Playwright · LinkedIn</b><small>Visible browser collection</small></div><span class="component-state">Configured</span></div>
+            <div class="component-row"><span class="component-icon db">▤</span><div><b>SQLite</b><small>Recruitment &amp; B2B lead database</small></div><span class="component-state" id="dbState">Checking</span></div>
+            <div class="component-note">API keys and authentication are loaded from your local environment. This dashboard never displays secret values.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>RECRUITIQ <b>·</b> LOCAL INTELLIGENCE WORKSPACE</span>
+      <span>Built for mode-aware discovery across recruitment &amp; B2B leads</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="eyebrow" id="modalEyebrow">RECORD DETAILS</div><h2 id="modalTitle">Details</h2></div>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

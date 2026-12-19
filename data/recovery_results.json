@@ -1,0 +1,293 @@
+{
+    "recovered_count": 3,
+    "unresolved_count": 0,
+    "recovered_posts": [
+        {
+            "post_category": "JOB_REQUIREMENT",
+            "is_job_requirement": true,
+            "job_title": "Java Developer",
+            "related_titles": [
+                "Backend Developer"
+            ],
+            "required_skills": [
+                "Java",
+                "Java 8/11/17",
+                "Spring Boot",
+                "Spring Framework",
+                "Microservices",
+                "REST APIs",
+                "Hibernate",
+                "JPA",
+                "SQL",
+                "Oracle",
+                "MySQL",
+                "PostgreSQL",
+                "Kafka",
+                "RabbitMQ",
+                "Docker",
+                "Kubernetes",
+                "AWS",
+                "Azure",
+                "GCP",
+                "Git",
+                "Maven",
+                "Jenkins",
+                "CI/CD"
+            ],
+            "experience": "5+ Years",
+            "location": [
+                "USA"
+            ],
+            "country": "USA",
+            "employment_type": [
+                "W2",
+                "C2C"
+            ],
+            "contract_type": [
+                "Contract"
+            ],
+            "work_mode": "REMOTE",
+            "work_authorization": [],
+            "contract_duration": "Long-Term",
+            "rate_or_salary": null,
+            "job_responsibilities": [
+                "Develop and maintain Java applications",
+                "Build REST APIs & Microservices",
+                "Optimize application performance",
+                "Collaborate with Agile development teams",
+                "Participate in code reviews and CI/CD deployments"
+            ],
+            "eligibility_requirements": [
+                "Must submit application through the provided link"
+            ],
+            "company_name": null,
+            "client_name": null,
+            "vendor_name": null,
+            "recruiter_name": null,
+            "recruiter_company": null,
+            "recruiter_email": [],
+            "recruiter_phone": [],
+            "recruiter_profile": null,
+            "contact_method": [
+                "https://lnkd.in/d2pwCYYu"
+            ],
+            "exclusion_signals": [],
+            "confidence": "HIGH",
+            "summary": "Remote long-term contract job opportunity for a Java Developer with 5+ years of experience, supporting W2 or C2C employment types.",
+            "post_number": 28,
+            "linkedin_author": "",
+            "linkedin_profile_url": null,
+            "linkedin_group_name": "Corp. to Corp. (C2C)",
+            "source_email_addresses": [],
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7488957141949652992/",
+            "activity_urn": "urn:li:activity:7488957141949652992",
+            "date_text": "4mo •",
+            "original_content": "☕ We're Hiring: Java Developer 📍 Location: Remote (USA) 💼 Employment Type: W2 / C2C 🕒 Duration: Long-Term Contract 👨‍💻 Experience: 5+ Years We're looking for an experienced Java Developer to build and maintain scalable enterprise applications. If you're passionate about backend development, microservices, and cloud technologies, we'd love to hear from you! Key Responsibilities ✅ Develop and maintain Java applications ✅ Build REST APIs & Microservices ✅ Optimize application performance ✅ Collaborate with Agile development teams ✅ Participate in code reviews and CI/CD deployments Required Skills ⭐ Java 8/11/17 ⭐ Spring Boot & Spring Framework ⭐ Microservices & REST APIs ⭐ Hibernate / JPA ⭐ SQL (Oracle, MySQL, PostgreSQL) ⭐ Kafka or RabbitMQ ⭐ Docker & Kubernetes ⭐ AWS / Azure / GCP ⭐ Git, Maven, Jenkins & CI/CD 🔗 Apply Here: https://lnkd.in/d2pwCYYu ⚠️ Important: To be considered for the recruitment process, you must submit your application through the link above. Only applications received via the application portal will be reviewed and shortlisted for the next stage of the hiring process. 📌 Not the right opportunity? We also support experienced IT professionals by marketing their profiles to our network of direct clients and implementation partners. If you're actively exploring new opportunities, we'd be happy to connect. #Hiring #JavaDeveloper #Java #SpringBoot #Microservices #RESTAPI #AWS #Azure #GCP #Docker #Kubernetes #CI_CD #RemoteJobs #W2Jobs #C2CJobs #TechJobs #OpenToWork",
+            "search_query": "Backend Developer Spring Boot Hibernate Microservices C2C USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T10:21:25",
+            "recovered_after_batch_failure": true
+        },
+        {
+            "post_category": "JOB_REQUIREMENT",
+            "is_job_requirement": true,
+            "job_title": "Java + Camunda Developer",
+            "related_titles": [
+                "Java Developer",
+                "Camunda Developer"
+            ],
+            "required_skills": [
+                "Java",
+                "Spring Boot",
+                "Camunda BPM",
+                "Camunda Platform",
+                "BPMN",
+                "DMN",
+                "Camunda Cockpit",
+                "Camunda Tasklist",
+                "REST APIs",
+                "Microservices",
+                "Enterprise application integration",
+                "Custom Camunda connectors",
+                "Spring MVC",
+                "Spring Data",
+                "Hibernate",
+                "JPA",
+                "SQL",
+                "PostgreSQL",
+                "MySQL",
+                "Git",
+                "JIRA",
+                "Agile"
+            ],
+            "experience": "10-12+ Years",
+            "location": [
+                "Whippany, NJ"
+            ],
+            "country": "USA",
+            "employment_type": [
+                "Contract"
+            ],
+            "contract_type": [
+                "C2C"
+            ],
+            "work_mode": "HYBRID",
+            "work_authorization": [],
+            "contract_duration": null,
+            "rate_or_salary": null,
+            "job_responsibilities": [
+                "Design and implement complex workflows using Camunda",
+                "Integrate workflows with microservices and enterprise applications",
+                "Optimize workflow performance and troubleshoot application issues",
+                "Develop scalable backend applications using Java and Spring Boot"
+            ],
+            "eligibility_requirements": [
+                "10-12+ years of experience required",
+                "Strong hands-on Java + Camunda experience is mandatory",
+                "Must be comfortable working onsite at Whippany, NJ at least 3 days per week"
+            ],
+            "company_name": null,
+            "client_name": null,
+            "vendor_name": "Tanisha Systems",
+            "recruiter_name": "Bhawna Sukhija",
+            "recruiter_company": "Tanisha Systems",
+            "recruiter_email": [
+                "bhawna.sukhija@tanishasystems.com"
+            ],
+            "recruiter_phone": [],
+            "recruiter_profile": null,
+            "contact_method": [
+                "email"
+            ],
+            "exclusion_signals": [],
+            "confidence": "HIGH",
+            "summary": "Tanisha Systems is hiring a Java + Camunda Developer with 10-12+ years of experience for a hybrid contract role in Whippany, NJ.",
+            "post_number": 29,
+            "linkedin_author": "",
+            "linkedin_profile_url": null,
+            "linkedin_group_name": "Corp. to Corp. (C2C)",
+            "source_email_addresses": [
+                "bhawna.sukhija@tanishasystems.com"
+            ],
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533594148298338304/",
+            "activity_urn": "urn:li:activity:7533594148298338304",
+            "date_text": "2w •",
+            "original_content": "🚀 Hiring: Java + Camunda Developer 📍 Location: Whippany, NJ 🏢 Work Model: Hybrid – Minimum 3 Days/Week Onsite 💼 Employment Type: Contract ⏳ Experience: 10-12+ Years Must-Have Skills: ✅ Strong hands-on experience with Java (8/11/17+) and Spring Boot. ✅ Extensive experience with Camunda BPM / Camunda Platform. ✅ Strong knowledge of BPMN and DMN standards. ✅ Experience with Camunda Cockpit and Tasklist. ✅ Design, develop, and optimize complex business workflows. ✅ REST APIs, Microservices, and enterprise application integration. ✅ Custom Camunda connectors and Java-based business logic development. ✅ Spring MVC, Spring Data, Hibernate/JPA. ✅ SQL and relational databases (PostgreSQL / MySQL). ✅ Git, JIRA, and Agile development. Key Responsibilities: Design and implement complex workflows using Camunda. Integrate workflows with microservices and enterprise applications. Optimize workflow performance and troubleshoot application issues. Develop scalable backend applications using Java and Spring Boot. Important Requirements: 📌 10-12+ years of experience required. 📌 Strong hands-on Java + Camunda experience is mandatory. 📌 Must be comfortable working onsite at Whippany, NJ at least 3 days per week. 📩 Interested candidates, please share your updated resume, current location, and work authorization. 📧 Bhawna.Sukhija@tanishasystems.com #JavaDeveloper #CamundaDeveloper #CamundaBPM #BPMN #DMN #SpringBoot #Microservices #RESTAPI #JavaJobs #WhippanyNJ #NewJerseyJobs #NJJobs #USA #Hiring #ContractJobs #C2C #BenchSale #BenchSales #BenchCandidates #Hotlist #VendorList #OpenToWork",
+            "search_query": "Backend Developer Spring Boot Hibernate Microservices C2C USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T10:21:26",
+            "recovered_after_batch_failure": true
+        },
+        {
+            "post_category": "JOB_REQUIREMENT",
+            "is_job_requirement": true,
+            "job_title": "Java Backend Developer",
+            "related_titles": [
+                "Java Backend Developers",
+                "Backend Developer",
+                "Java Developer",
+                "Software Engineer"
+            ],
+            "required_skills": [
+                "Core Java",
+                "Java 8+",
+                "Java 17+",
+                "Spring Boot",
+                "Spring Framework",
+                "Backend Development",
+                "Microservices",
+                "REST API Design",
+                "Hibernate",
+                "JPA",
+                "SQL",
+                "Relational Databases",
+                "Kafka",
+                "Messaging Systems",
+                "Data Structures",
+                "Design Patterns",
+                "Maven",
+                "Gradle",
+                "Git",
+                "CI/CD",
+                "Docker",
+                "Kubernetes",
+                "AWS",
+                "Azure",
+                "GCP",
+                "Agile",
+                "Scrum",
+                "SDLC",
+                "Spring Cloud",
+                "Event-Driven Architecture",
+                "PostgreSQL",
+                "MongoDB",
+                "NoSQL",
+                "Redis",
+                "Caching",
+                "OAuth2",
+                "JWT",
+                "API Security",
+                "Jenkins",
+                "GitHub Actions",
+                "OpenShift",
+                "API Gateway Technologies",
+                "Performance Tuning",
+                "Troubleshooting",
+                "High-Volume Distributed Systems",
+                "Banking, Healthcare, Insurance or Financial Services experience"
+            ],
+            "experience": "5+ Years",
+            "location": [
+                "NJ",
+                "Texas",
+                "NC",
+                "VA"
+            ],
+            "country": "USA",
+            "employment_type": [
+                "Contract",
+                "Full-Time"
+            ],
+            "contract_type": [
+                "C2C",
+                "W2"
+            ],
+            "work_mode": "NOT_SPECIFIED",
+            "work_authorization": [],
+            "contract_duration": null,
+            "rate_or_salary": "$70/hr",
+            "job_responsibilities": [
+                "Build scalable, secure, high-performance enterprise applications, APIs, and microservices"
+            ],
+            "eligibility_requirements": [],
+            "company_name": "ArrowTek IT LLC",
+            "client_name": null,
+            "vendor_name": null,
+            "recruiter_name": null,
+            "recruiter_company": "ArrowTek IT LLC",
+            "recruiter_email": [],
+            "recruiter_phone": [],
+            "recruiter_profile": null,
+            "contact_method": [
+                "www.arrowtekit.com/apply"
+            ],
+            "exclusion_signals": [],
+            "confidence": "HIGH",
+            "summary": "ArrowTek IT LLC is hiring experienced Java Backend Developers for contract (C2C/W2) or full-time positions across NJ, Texas, NC, and VA at $70/hr. The role requires 5+ years of experience with Java, Spring Boot, Microservices, REST APIs, SQL, Kafka, and Cloud technologies.",
+            "post_number": 30,
+            "linkedin_author": "",
+            "linkedin_profile_url": null,
+            "linkedin_group_name": "",
+            "source_email_addresses": [],
+            "post_url": null,
+            "activity_urn": null,
+            "date_text": "3mo •",
+            "original_content": "🚨 We're Hiring | Java Backend Developers ☕⚙️🚀 ArrowTek IT LLC is hiring experienced Java Backend Developers to build scalable, secure, high-performance enterprise applications, APIs, and microservices. 📍 Locations: NJ | Texas | NC | VA 💼 Employment: Contract | C2C | W2 | Full-Time 💰 Rate: $70/hr (C2C/W2) ⚡ Immediate Interviews 🔹 Required Skills ✅ Strong Core Java / Java 8+ / Java 17+ ✅ Spring Boot & Spring Framework ✅ Backend Development & Microservices ✅ REST API Design & Development ✅ Hibernate / JPA ✅ SQL & Relational Databases ✅ Kafka / Messaging Systems ✅ Data Structures & Design Patterns ✅ Maven / Gradle ✅ Git & CI/CD ✅ Docker & Kubernetes ✅ AWS / Azure / GCP ✅ Agile / Scrum & SDLC ⭐ Preferred ➕ Spring Cloud ➕ Event-Driven Architecture ➕ PostgreSQL / MongoDB / NoSQL ➕ Redis / Caching ➕ OAuth2 / JWT / API Security ➕ Jenkins / GitHub Actions ➕ Kubernetes / OpenShift ➕ API Gateway Technologies ➕ Performance Tuning & Troubleshooting ➕ High-Volume Distributed Systems ➕ Banking, Healthcare, Insurance or Financial Services experience 🎯 Experience: 5+ Years Preferred We are looking for candidates with strong hands-on backend expertise in Java, Spring Boot, Microservices, REST APIs, SQL, Kafka, and Cloud technologies. 🚀 APPLY NOW → www.arrowtekit.com/apply ArrowTek IT LLC Connecting Talent. Creating Opportunities. Delivering Results. #ArrowtekIT #Hiring #Java #JavaBackend #JavaBackendDeveloper #BackendDeveloper #JavaDeveloper #JavaJobs #SpringBoot #Microservices #RESTAPI #Kafka #SQL #AWS #Azure #GCP #Docker #Kubernetes #SoftwareEngineer #C2C #W2 #ContractJobs #FullTime #Recruiting #Staffing #USA #TechJobs #Jobs #Openings #OpenToWork #JobChange #Opportunities",
+            "search_query": "Backend Developer Spring Boot Hibernate Microservices C2C USA",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-19T10:21:26",
+            "recovered_after_batch_failure": true
+        }
+    ],
+    "unresolved_posts": []
+}

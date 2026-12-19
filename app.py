@@ -1,0 +1,777 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import sqlite3
+import threading
+import traceback
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from modules.ai_manager import (
+    MODE_B2B,
+    MODE_RECRUITMENT,
+    normalize_employment_fields,
+    normalize_search_mode,
+)
+from modules.database_manager import migrate_schema
+from modules.filtering import parse_linkedin_age
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+DB = DATA / "recruitment.db"
+FRONTEND = ROOT / "frontend"
+
+app = FastAPI(title="Recruitment & B2B Intelligence API", version="2.0.0")
+state_lock = threading.Lock()
+_migrated_dbs: set[str] = set()
+
+pipeline_state: dict[str, Any] = {
+    "running": False,
+    "stage": "Idle",
+    "search_mode": None,
+    "message": "Ready",
+    "logs": [],
+    "error": None,
+    "last_result": None,
+}
+
+
+def log(message: str, stage: str | None = None, search_mode: str | None = None):
+    with state_lock:
+        pipeline_state["logs"].append({
+            "time": datetime.now().strftime("%H:%M:%S"),
+            "message": message,
+        })
+        pipeline_state["logs"] = pipeline_state["logs"][-100:]
+        pipeline_state["message"] = message
+        if stage:
+            pipeline_state["stage"] = stage
+        if search_mode:
+            pipeline_state["search_mode"] = search_mode
+
+
+def db_conn() -> sqlite3.Connection:
+    if not DB.exists():
+        raise HTTPException(503, "Database not found. Run modules.database_manager first.")
+    conn = sqlite3.connect(DB)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
+    db_key = str(DB.resolve())
+    if db_key not in _migrated_dbs:
+        migrate_schema(conn)
+        conn.commit()
+        _migrated_dbs.add(db_key)
+    return conn
+
+
+def safe_json(value: Any) -> Any:
+    if value is None:
+        return None
+    if isinstance(value, (list, dict)):
+        return value
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not stripped:
+            return None
+        try:
+            return json.loads(stripped)
+        except Exception:
+            return value
+    return value
+
+
+def as_list(value: Any) -> list[str]:
+    parsed = safe_json(value)
+    if parsed is None:
+        return []
+    if isinstance(parsed, list):
+        return [str(x).strip() for x in parsed if str(x).strip()]
+    if isinstance(parsed, str):
+        cleaned = parsed.strip()
+        if cleaned.lower() in {"none", "null", "n/a", "na", "[]", ""}:
+            return []
+        return [cleaned]
+    return [str(parsed)]
+
+
+def work_mode_label(value: str | None) -> str | None:
+    if not value:
+        return None
+    mapping = {
+        "REMOTE": "Remote",
+        "HYBRID": "Hybrid",
+        "ONSITE": "Onsite",
+        "NOT_SPECIFIED": None,
+    }
+    upper = str(value).strip().upper()
+    return mapping.get(upper, str(value).strip().title())
+
+
+def decode_job(row: dict[str, Any]) -> dict[str, Any]:
+    list_keys = [
+        "related_titles",
+        "required_skills",
+        "employment_type",
+        "employment_arrangement",
+        "contract_type",
+        "work_authorization",
+        "job_responsibilities",
+        "eligibility_requirements",
+        "location",
+    ]
+    for key in list_keys:
+        row[key] = as_list(row.get(key))
+
+    normalize_employment_fields(row)
+    row["work_mode_label"] = work_mode_label(row.get("work_mode"))
+    row["age_days"] = parse_linkedin_age(row.get("date_text"))
+    return row
+
+
+def decode_recruiter(row: dict[str, Any]) -> dict[str, Any]:
+    for key in ["recruiter_email", "recruiter_phone", "contact_method"]:
+        row[key] = as_list(row.get(key))
+    return row
+
+
+def decode_candidate(row: dict[str, Any]) -> dict[str, Any]:
+    for key in ["candidate_email", "candidate_phone", "skills", "location"]:
+        row[key] = as_list(row.get(key))
+    return row
+
+
+QUALIFIED_LEAD_FILTER = (
+    "UPPER(COALESCE(b.qualification_status, 'QUALIFIED')) NOT IN "
+    "('REJECTED_INDUSTRY', 'REJECTED_LOCATION', 'REJECTED_SERVICE_PROVIDER', 'REJECTED_ROLE', 'LOW_EVIDENCE', 'IRRELEVANT')"
+)
+
+
+def decode_lead(row: dict[str, Any]) -> dict[str, Any]:
+    for key in ["products", "target_market", "location", "contact_method", "exclusion_signals"]:
+        row[key] = as_list(row.get(key))
+    row["contact_email"] = as_list(row.get("primary_contact_email"))
+    row["contact_phone"] = as_list(row.get("primary_contact_phone"))
+    row["age_days"] = parse_linkedin_age(row.get("date_text"))
+    return row
+
+
+def decode_contact(row: dict[str, Any]) -> dict[str, Any]:
+    for key in ["contact_email", "contact_phone", "contact_method"]:
+        row[key] = as_list(row.get(key))
+    return row
+
+
+def rows(sql: str, params: tuple[Any, ...] | list[Any] = ()) -> list[dict[str, Any]]:
+    with db_conn() as conn:
+        return [dict(r) for r in conn.execute(sql, params).fetchall()]
+
+
+def count_table(conn: sqlite3.Connection, table: str) -> int:
+    try:
+        return int(conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0])
+    except sqlite3.Error:
+        return 0
+
+
+def _pipeline_snapshot() -> dict[str, Any]:
+    with state_lock:
+        snap = dict(pipeline_state)
+        snap["logs"] = list(pipeline_state["logs"])
+        return snap
+
+
+@app.get("/api/health")
+def health():
+    return {
+        "ok": True,
+        "database_exists": DB.exists(),
+        "timestamp": datetime.now().isoformat(),
+    }
+
+
+@app.get("/api/dashboard")
+def dashboard():
+    with db_conn() as conn:
+        tables = [
+            "job_requirements",
+            "recruiters",
+            "job_recruiter_contacts",
+            "business_leads",
+            "business_contacts",
+            "business_lead_contacts",
+            "post_sources",
+            "candidate_marketing",
+            "general_recruitment_posts",
+        ]
+        counts = {t: count_table(conn, t) for t in tables}
+
+        counts["business_leads"] = int(
+            conn.execute(
+                f"SELECT COUNT(*) FROM business_leads b WHERE {QUALIFIED_LEAD_FILTER}"
+            ).fetchone()[0]
+        )
+
+        role_rows = conn.execute(
+            f"SELECT UPPER(COALESCE(b.business_role, 'UNKNOWN')) AS role, COUNT(*) AS cnt FROM business_leads b WHERE {QUALIFIED_LEAD_FILTER} GROUP BY role"
+        ).fetchall()
+        role_map = {r["role"]: r["cnt"] for r in role_rows}
+        counts["buyers_count"] = role_map.get("BUYER", 0)
+        counts["sellers_count"] = role_map.get("SELLER", 0)
+        counts["both_count"] = role_map.get("BOTH", 0)
+        counts["distributors_retailers_count"] = int(
+            conn.execute(
+                f"""
+                SELECT COUNT(*) FROM business_leads b
+                WHERE {QUALIFIED_LEAD_FILTER}
+                  AND (UPPER(COALESCE(b.lead_classification, '')) IN ('DISTRIBUTOR', 'WHOLESALER', 'RETAILER')
+                   OR LOWER(COALESCE(b.business_type, '')) LIKE '%distributor%'
+                   OR LOWER(COALESCE(b.business_type, '')) LIKE '%wholesal%'
+                   OR LOWER(COALESCE(b.business_type, '')) LIKE '%retail%')
+                """
+            ).fetchone()[0]
+        )
+
+        recent_jobs_raw = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT j.id, j.job_title, j.location, j.country, j.employment_type,
+                       j.employment_arrangement, j.contract_type, j.work_mode,
+                       j.company_name, j.confidence, j.created_at,
+                       (SELECT COUNT(*) FROM job_recruiter_contacts x WHERE x.job_id=j.id) AS recruiter_count,
+                       (SELECT r.recruiter_name FROM recruiters r
+                        JOIN job_recruiter_contacts x ON x.recruiter_id=r.id
+                        WHERE x.job_id=j.id LIMIT 1) AS primary_recruiter_name,
+                       (SELECT ps.date_text FROM post_sources ps
+                        WHERE ps.job_id=j.id ORDER BY ps.id DESC LIMIT 1) AS date_text,
+                       (SELECT ps.post_url FROM post_sources ps
+                        WHERE ps.job_id=j.id ORDER BY ps.id DESC LIMIT 1) AS post_url
+                FROM job_requirements j
+                ORDER BY j.id DESC
+                LIMIT 6
+                """
+            ).fetchall()
+        ]
+        recent_jobs = [decode_job(r) for r in recent_jobs_raw]
+
+        recent_leads_raw = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT b.*,
+                       (SELECT COUNT(*) FROM business_lead_contacts blc WHERE blc.business_lead_id=b.id) AS contact_count,
+                       (SELECT c.contact_name FROM business_contacts c
+                        JOIN business_lead_contacts blc ON blc.contact_id=c.id
+                        WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_name,
+                       (SELECT c.designation FROM business_contacts c
+                        JOIN business_lead_contacts blc ON blc.contact_id=c.id
+                        WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_designation,
+                       (SELECT c.contact_email FROM business_contacts c
+                        JOIN business_lead_contacts blc ON blc.contact_id=c.id
+                        WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_email,
+                       (SELECT c.contact_phone FROM business_contacts c
+                        JOIN business_lead_contacts blc ON blc.contact_id=c.id
+                        WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_phone,
+                       (SELECT COUNT(*) FROM post_sources ps
+                        WHERE ps.business_lead_id=b.id) AS source_count,
+                       (SELECT ps.date_text FROM post_sources ps
+                        WHERE ps.business_lead_id=b.id ORDER BY ps.id DESC LIMIT 1) AS date_text,
+                       (SELECT ps.post_url FROM post_sources ps
+                        WHERE ps.business_lead_id=b.id ORDER BY ps.id DESC LIMIT 1) AS post_url
+                FROM business_leads b
+                WHERE """ + QUALIFIED_LEAD_FILTER + """
+                ORDER BY b.id DESC
+                LIMIT 6
+                """
+            ).fetchall()
+        ]
+        recent_leads = [decode_lead(r) for r in recent_leads_raw]
+
+        activity = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT post_category, search_mode, linkedin_author, date_text, post_url, imported_at
+                FROM post_sources
+                ORDER BY id DESC
+                LIMIT 8
+                """
+            ).fetchall()
+        ]
+
+    return {
+        "counts": counts,
+        "recent_jobs": recent_jobs,
+        "recent_leads": recent_leads,
+        "activity": activity,
+        "pipeline": _pipeline_snapshot(),
+    }
+
+
+@app.get("/api/jobs")
+def jobs(
+    q: str = "",
+    mode: str = "all",
+    work_mode: str = "all",
+    location: str = "",
+    sort: str = "newest",
+    limit: int = 200,
+):
+    sql = """
+      SELECT j.*,
+             (SELECT COUNT(*) FROM job_recruiter_contacts x WHERE x.job_id=j.id) AS recruiter_count,
+             (SELECT r.recruiter_name FROM recruiters r
+              JOIN job_recruiter_contacts x ON x.recruiter_id=r.id
+              WHERE x.job_id=j.id LIMIT 1) AS primary_recruiter_name,
+             (SELECT r.recruiter_email FROM recruiters r
+              JOIN job_recruiter_contacts x ON x.recruiter_id=r.id
+              WHERE x.job_id=j.id LIMIT 1) AS primary_recruiter_email,
+             (SELECT ps.date_text FROM post_sources ps
+              WHERE ps.job_id=j.id ORDER BY ps.id DESC LIMIT 1) AS date_text,
+             (SELECT ps.post_url FROM post_sources ps
+              WHERE ps.job_id=j.id ORDER BY ps.id DESC LIMIT 1) AS post_url,
+             (SELECT ps.linkedin_author FROM post_sources ps
+              WHERE ps.job_id=j.id ORDER BY ps.id DESC LIMIT 1) AS linkedin_author
+      FROM job_requirements j
+      WHERE 1=1
+    """
+    params: list[Any] = []
+    if q:
+        like = f"%{q}%"
+        sql += (
+            " AND (j.job_title LIKE ? OR j.location LIKE ? OR j.required_skills LIKE ? "
+            "OR j.company_name LIKE ? OR j.vendor_name LIKE ? OR j.summary LIKE ?)"
+        )
+        params += [like, like, like, like, like, like]
+    if location:
+        loc_like = f"%{location}%"
+        sql += " AND (j.location LIKE ? OR j.country LIKE ?)"
+        params += [loc_like, loc_like]
+
+    sql += " ORDER BY j.id DESC"
+    raw_items = rows(sql, params)
+    items = [decode_job(r) for r in raw_items]
+
+    # Clean email preview for cards
+    for item in items:
+        item["primary_recruiter_email"] = as_list(item.get("primary_recruiter_email"))
+
+    mode_filter = mode.strip().lower()
+    if mode_filter and mode_filter != "all":
+        filtered = []
+        for item in items:
+            arr_vals = [x.lower() for x in item.get("employment_arrangement", [])]
+            ct_vals = [x.lower() for x in item.get("contract_type", [])]
+            if any(mode_filter in val for val in arr_vals + ct_vals):
+                filtered.append(item)
+        items = filtered
+
+    wm_filter = work_mode.strip().upper()
+    if wm_filter and wm_filter != "ALL":
+        items = [item for item in items if (item.get("work_mode") or "").upper() == wm_filter]
+
+    sort_key = sort.strip().lower()
+    if sort_key == "oldest":
+        items.sort(key=lambda x: x["id"])
+    elif sort_key == "date":
+        items.sort(key=lambda x: (x["age_days"] is None, x["age_days"] if x["age_days"] is not None else 10**9, -x["id"]))
+
+    cap = max(1, min(limit, 500))
+    return items[:cap]
+
+
+@app.get("/api/jobs/{job_id}")
+def job_detail(job_id: int):
+    with db_conn() as conn:
+        job_row = conn.execute("SELECT * FROM job_requirements WHERE id=?", (job_id,)).fetchone()
+        if not job_row:
+            raise HTTPException(404, "Job not found")
+        job = dict(job_row)
+        contacts = conn.execute(
+            """
+            SELECT r.* FROM recruiters r
+            JOIN job_recruiter_contacts x ON x.recruiter_id=r.id
+            WHERE x.job_id=?
+            """,
+            (job_id,),
+        ).fetchall()
+        sources = conn.execute(
+            "SELECT * FROM post_sources WHERE job_id=? ORDER BY id DESC",
+            (job_id,),
+        ).fetchall()
+
+    source_list = [dict(x) for x in sources]
+    if source_list:
+        job["date_text"] = source_list[0].get("date_text")
+        job["post_url"] = source_list[0].get("post_url")
+    decode_job(job)
+
+    return {
+        "job": job,
+        "recruiters": [decode_recruiter(dict(x)) for x in contacts],
+        "sources": source_list,
+    }
+
+
+@app.get("/api/leads")
+def leads(
+    q: str = "",
+    role: str = "all",
+    classification: str = "all",
+    buyer_status: str = "all",
+    tier: str = "all",
+    confidence: str = "all",
+    location: str = "",
+    category: str = "",
+    sort: str = "newest",
+    limit: int = 200,
+):
+    sql = f"""
+      SELECT b.*,
+             (SELECT COUNT(*) FROM business_lead_contacts blc WHERE blc.business_lead_id=b.id) AS contact_count,
+             (SELECT COUNT(*) FROM post_sources ps WHERE ps.business_lead_id=b.id) AS source_count,
+             (SELECT c.contact_name FROM business_contacts c
+              JOIN business_lead_contacts blc ON blc.contact_id=c.id
+              WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_name,
+             (SELECT c.designation FROM business_contacts c
+              JOIN business_lead_contacts blc ON blc.contact_id=c.id
+              WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_designation,
+             (SELECT c.contact_email FROM business_contacts c
+              JOIN business_lead_contacts blc ON blc.contact_id=c.id
+              WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_email,
+             (SELECT c.contact_phone FROM business_contacts c
+              JOIN business_lead_contacts blc ON blc.contact_id=c.id
+              WHERE blc.business_lead_id=b.id LIMIT 1) AS primary_contact_phone,
+             (SELECT ps.date_text FROM post_sources ps
+              WHERE ps.business_lead_id=b.id ORDER BY ps.id DESC LIMIT 1) AS date_text,
+             (SELECT ps.post_url FROM post_sources ps
+              WHERE ps.business_lead_id=b.id ORDER BY ps.id DESC LIMIT 1) AS post_url,
+             (SELECT ps.linkedin_author FROM post_sources ps
+              WHERE ps.business_lead_id=b.id ORDER BY ps.id DESC LIMIT 1) AS linkedin_author
+      FROM business_leads b
+      WHERE {QUALIFIED_LEAD_FILTER}
+    """
+    params: list[Any] = []
+    if q:
+        like = f"%{q}%"
+        sql += (
+            " AND (b.business_name LIKE ? OR b.business_category LIKE ? OR b.business_type LIKE ? "
+            "OR b.products LIKE ? OR b.location LIKE ? OR b.summary LIKE ? "
+            "OR EXISTS (SELECT 1 FROM business_contacts c "
+            "JOIN business_lead_contacts blc ON blc.contact_id=c.id "
+            "WHERE blc.business_lead_id=b.id AND (c.contact_name LIKE ? OR c.contact_email LIKE ?)))"
+        )
+        params += [like, like, like, like, like, like, like, like]
+    if role.strip().upper() != "ALL":
+        sql += " AND UPPER(COALESCE(b.business_role, 'UNKNOWN')) = ?"
+        params.append(role.strip().upper())
+    cls_filter = classification.strip().upper()
+    if cls_filter and cls_filter != "ALL":
+        if cls_filter == "DISTRIBUTORS_RETAILERS":
+            sql += (
+                " AND (UPPER(COALESCE(b.lead_classification, '')) IN ('DISTRIBUTOR', 'WHOLESALER', 'RETAILER') "
+                "OR LOWER(COALESCE(b.business_type, '')) LIKE '%distributor%' "
+                "OR LOWER(COALESCE(b.business_type, '')) LIKE '%wholesal%' "
+                "OR LOWER(COALESCE(b.business_type, '')) LIKE '%retail%')"
+            )
+        elif cls_filter == "BUYER":
+            sql += " AND (UPPER(COALESCE(b.lead_classification, '')) IN ('BUYER', 'IMPORTER', 'BUYING_AGENT') OR UPPER(COALESCE(b.business_role, '')) = 'BUYER')"
+        elif cls_filter == "SELLER":
+            sql += " AND (UPPER(COALESCE(b.lead_classification, '')) IN ('SELLER', 'MANUFACTURER', 'EXPORTER') OR UPPER(COALESCE(b.business_role, '')) = 'SELLER')"
+        else:
+            sql += " AND UPPER(COALESCE(b.lead_classification, b.business_role, '')) = ?"
+            params.append(cls_filter)
+    bs_filter = buyer_status.strip().upper()
+    if bs_filter and bs_filter != "ALL":
+        sql += " AND UPPER(COALESCE(b.buyer_status, '')) = ?"
+        params.append(bs_filter)
+    tier_filter = tier.strip().upper()
+    if tier_filter and tier_filter != "ALL":
+        sql += " AND UPPER(COALESCE(b.lead_tier, 'PRIMARY_TARGET')) = ?"
+        params.append(tier_filter)
+    conf_filter = confidence.strip().upper()
+    if conf_filter and conf_filter != "ALL":
+        sql += " AND UPPER(COALESCE(b.confidence, '')) = ?"
+        params.append(conf_filter)
+    if location:
+        loc_like = f"%{location}%"
+        sql += " AND (b.location LIKE ? OR b.country LIKE ? OR b.target_market LIKE ?)"
+        params += [loc_like, loc_like, loc_like]
+    if category:
+        cat_like = f"%{category}%"
+        sql += " AND (b.business_category LIKE ? OR b.business_type LIKE ? OR b.products LIKE ?)"
+        params += [cat_like, cat_like, cat_like]
+
+    sql += " ORDER BY b.id DESC"
+    items = [decode_lead(r) for r in rows(sql, params)]
+
+    sort_key = sort.strip().lower()
+    if sort_key == "oldest":
+        items.sort(key=lambda x: x["id"])
+    elif sort_key == "date":
+        items.sort(key=lambda x: (x["age_days"] is None, x["age_days"] if x["age_days"] is not None else 10**9, -x["id"]))
+
+    with db_conn() as conn:
+        b2b_posts_collected = conn.execute(
+            "SELECT COUNT(*) FROM post_sources WHERE search_mode = ?",
+            (MODE_B2B,),
+        ).fetchone()[0]
+        if not b2b_posts_collected:
+            b2b_posts_collected = conn.execute(
+                "SELECT COUNT(*) FROM post_sources WHERE business_lead_id IS NOT NULL"
+            ).fetchone()[0]
+        total_leads = int(
+            conn.execute(f"SELECT COUNT(*) FROM business_leads b WHERE {QUALIFIED_LEAD_FILTER}").fetchone()[0]
+        )
+        role_rows = conn.execute(
+            f"SELECT UPPER(COALESCE(b.business_role, 'UNKNOWN')) AS role, COUNT(*) AS cnt FROM business_leads b WHERE {QUALIFIED_LEAD_FILTER} GROUP BY role"
+        ).fetchall()
+        role_map = {r["role"]: r["cnt"] for r in role_rows}
+        dist_ret_count = int(
+            conn.execute(
+                f"""
+                SELECT COUNT(*) FROM business_leads b
+                WHERE {QUALIFIED_LEAD_FILTER}
+                  AND (UPPER(COALESCE(b.lead_classification, '')) IN ('DISTRIBUTOR', 'WHOLESALER', 'RETAILER')
+                   OR LOWER(COALESCE(b.business_type, '')) LIKE '%distributor%'
+                   OR LOWER(COALESCE(b.business_type, '')) LIKE '%wholesal%'
+                   OR LOWER(COALESCE(b.business_type, '')) LIKE '%retail%')
+                """
+            ).fetchone()[0]
+        )
+
+    cap = max(1, min(limit, 500))
+    return {
+        "items": items[:cap],
+        "counts": {
+            "posts_collected": int(b2b_posts_collected),
+            "relevant_leads": int(total_leads),
+            "buyers": int(role_map.get("BUYER", 0)),
+            "sellers": int(role_map.get("SELLER", 0)),
+            "both": int(role_map.get("BOTH", 0)),
+            "distributors_retailers": dist_ret_count,
+        },
+    }
+
+
+@app.get("/api/leads/{lead_id}")
+def lead_detail(lead_id: int):
+    with db_conn() as conn:
+        lead_row = conn.execute("SELECT * FROM business_leads WHERE id=?", (lead_id,)).fetchone()
+        if not lead_row:
+            raise HTTPException(404, "Business lead not found")
+        lead = dict(lead_row)
+        contacts = conn.execute(
+            """
+            SELECT c.* FROM business_contacts c
+            JOIN business_lead_contacts blc ON blc.contact_id=c.id
+            WHERE blc.business_lead_id=?
+            """,
+            (lead_id,),
+        ).fetchall()
+        sources = conn.execute(
+            "SELECT * FROM post_sources WHERE business_lead_id=? ORDER BY id DESC",
+            (lead_id,),
+        ).fetchall()
+
+    source_list = [dict(x) for x in sources]
+    if source_list:
+        lead["date_text"] = source_list[0].get("date_text")
+        lead["post_url"] = source_list[0].get("post_url")
+    decode_lead(lead)
+
+    return {
+        "lead": lead,
+        "contacts": [decode_contact(dict(x)) for x in contacts],
+        "sources": source_list,
+    }
+
+
+@app.get("/api/contacts")
+def business_contacts(q: str = "", limit: int = 300):
+    sql = """
+      SELECT c.*,
+             (SELECT b.id FROM business_leads b
+              JOIN business_lead_contacts blc ON blc.business_lead_id=b.id
+              WHERE blc.contact_id=c.id LIMIT 1) AS business_lead_id,
+             (SELECT b.business_role FROM business_leads b
+              JOIN business_lead_contacts blc ON blc.business_lead_id=b.id
+              WHERE blc.contact_id=c.id LIMIT 1) AS business_role
+      FROM business_contacts c
+      WHERE 1=1
+    """
+    params: list[Any] = []
+    if q:
+        like = f"%{q}%"
+        sql += " AND (c.contact_name LIKE ? OR c.designation LIKE ? OR c.business_name LIKE ? OR c.contact_email LIKE ?)"
+        params += [like, like, like, like]
+    sql += " ORDER BY c.id DESC LIMIT ?"
+    params.append(max(1, min(limit, 500)))
+    return [decode_contact(r) for r in rows(sql, params)]
+
+
+@app.get("/api/recruiters")
+def recruiters(q: str = "", limit: int = 300):
+    sql = "SELECT * FROM recruiters WHERE 1=1"
+    params: list[Any] = []
+    if q:
+        like = f"%{q}%"
+        sql += " AND (recruiter_name LIKE ? OR recruiter_email LIKE ? OR recruiter_company LIKE ?)"
+        params += [like, like, like]
+    sql += " ORDER BY id DESC LIMIT ?"
+    params.append(max(1, min(limit, 500)))
+    return [decode_recruiter(r) for r in rows(sql, params)]
+
+
+@app.get("/api/candidates")
+def candidates(q: str = ""):
+    sql = "SELECT * FROM candidate_marketing WHERE 1=1"
+    params: list[Any] = []
+    if q:
+        like = f"%{q}%"
+        sql += " AND (candidate_name LIKE ? OR candidate_email LIKE ? OR skills LIKE ? OR location LIKE ?)"
+        params += [like, like, like, like]
+    sql += " ORDER BY id DESC LIMIT 300"
+    return [decode_candidate(r) for r in rows(sql, params)]
+
+
+@app.get("/api/posts")
+def posts(category: str = "all", search_mode: str = "all", q: str = ""):
+    sql = "SELECT * FROM post_sources WHERE 1=1"
+    params: list[Any] = []
+    if category != "all":
+        sql += " AND post_category=?"
+        params.append(category)
+    if search_mode != "all":
+        norm_mode = normalize_search_mode(search_mode)
+        if norm_mode:
+            sql += " AND search_mode=?"
+            params.append(norm_mode)
+    if q:
+        like = f"%{q}%"
+        sql += " AND (original_content LIKE ? OR linkedin_author LIKE ? OR search_query LIKE ?)"
+        params += [like, like, like]
+    sql += " ORDER BY id DESC LIMIT 300"
+    items = rows(sql, params)
+    for item in items:
+        item["source_email_addresses"] = as_list(item.get("source_email_addresses"))
+    return items
+
+
+@app.get("/api/pipeline/status")
+def pipeline_status():
+    return _pipeline_snapshot()
+
+
+class SearchRequest(BaseModel):
+    query: str
+    run_linkedin: bool = True
+    mode_hint: str | None = None
+
+
+def run_pipeline(query: str, run_linkedin: bool, mode_hint: str | None = None):
+    try:
+        with state_lock:
+            pipeline_state.update({
+                "running": True,
+                "stage": "Understanding request",
+                "search_mode": normalize_search_mode(mode_hint),
+                "error": None,
+                "logs": [],
+                "last_result": None,
+            })
+
+        log("Qwen is interpreting the request and generating dynamic search queries.", "Understanding request")
+        from modules.query_engine import analyze_query
+        from modules.linkedin_extractor import extract_posts
+        from modules.ai_manager import analyze_all_posts
+        from modules.filtering import run_filtering
+        from modules.database_manager import import_records, DEFAULT_INPUT, DEFAULT_FILTERED, DEFAULT_DB
+
+        analysis = analyze_query(query)
+        if not isinstance(analysis, dict):
+            raise RuntimeError(
+                "Qwen could not interpret this request. Check that Ollama is running and qwen2.5:7b is available."
+            )
+
+        search_mode = (
+            normalize_search_mode(analysis.get("search_mode"))
+            or normalize_search_mode(mode_hint)
+            or MODE_RECRUITMENT
+        )
+        queries = analysis.get("search_queries") or []
+        log(
+            f"Detected {search_mode} · generated {len(queries)} search queries.",
+            "Request analyzed",
+            search_mode=search_mode,
+        )
+
+        filter_summary = None
+        posts_collected = 0
+
+        if run_linkedin:
+            if not queries:
+                raise RuntimeError("No search queries were generated.")
+            log("Opening LinkedIn in a visible browser. Complete sign-in manually if prompted.", "LinkedIn collection")
+            extracted = asyncio.run(extract_posts(queries))
+            posts_collected = len(extracted or [])
+            log(f"LinkedIn extraction finished. Extracted {posts_collected} posts.", "LinkedIn collection")
+
+            log(f"Gemini is classifying and structuring extracted posts in {search_mode} mode.", "AI analysis")
+            analyze_all_posts(search_mode=search_mode, search_context=analysis)
+
+            log(f"Applying shared date filtering and {search_mode} qualification.", "Filtering")
+            filter_summary = run_filtering(search_mode=search_mode, search_context=analysis)
+
+            log("Importing filtered intelligence records into SQLite.", "Database import")
+            import_source = DEFAULT_FILTERED if DEFAULT_FILTERED.exists() else DEFAULT_INPUT
+            summary = import_records(import_source, DEFAULT_DB, search_mode=search_mode)
+        else:
+            summary = {"message": "Search analysis only; LinkedIn collection was not started."}
+
+        result = {
+            "search_mode": search_mode,
+            "posts_collected": posts_collected,
+            "analysis": analysis,
+            "filter_summary": filter_summary,
+            "database_import": summary,
+        }
+        with state_lock:
+            pipeline_state["last_result"] = result
+            pipeline_state["running"] = False
+            pipeline_state["stage"] = "Completed"
+            pipeline_state["search_mode"] = search_mode
+        log("Workflow completed.", "Completed", search_mode=search_mode)
+    except Exception as exc:
+        with state_lock:
+            pipeline_state["running"] = False
+            pipeline_state["stage"] = "Error"
+            pipeline_state["error"] = str(exc)
+        log(f"Workflow stopped: {exc}", "Error")
+        traceback.print_exc()
+
+
+@app.post("/api/search")
+def start_search(req: SearchRequest, background: BackgroundTasks):
+    if not req.query.strip():
+        raise HTTPException(400, "Enter a search request.")
+    with state_lock:
+        if pipeline_state["running"]:
+            raise HTTPException(409, "A search is already running.")
+    background.add_task(run_pipeline, req.query.strip(), req.run_linkedin, req.mode_hint)
+    return {"accepted": True, "message": "Search workflow started."}
+
+
+app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
+
+
+@app.get("/")
+def index():
+    return FileResponse(FRONTEND / "index.html")
