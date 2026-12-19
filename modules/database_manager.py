@@ -29,6 +29,8 @@ from modules.ai_manager import (
     normalize_employment_fields,
     normalize_search_mode,
 )
+from modules.database_migrations import ACTIVITY_STATUSES, apply_migrations
+from modules.db_connection import open_connection
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = PROJECT_ROOT / "data" / "analyzed_posts.json"
@@ -192,122 +194,8 @@ def _table_columns(conn: sqlite3.Connection, table_name: str) -> set[str]:
 
 
 def migrate_schema(conn: sqlite3.Connection) -> None:
-    """Apply safe, non-destructive SQLite migrations to existing tables."""
-    # Ensure new B2B tables exist before adding foreign-key columns referencing them
-    conn.executescript(
-        """
-        CREATE TABLE IF NOT EXISTS business_leads (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            source_key TEXT NOT NULL UNIQUE,
-            business_key TEXT,
-            business_name TEXT,
-            business_category TEXT,
-            business_type TEXT,
-            lead_classification TEXT,
-            business_role TEXT,
-            buyer_status TEXT,
-            lead_tier TEXT,
-            industry_match TEXT,
-            location_match TEXT,
-            role_match TEXT,
-            industry_confidence TEXT,
-            classification_confidence TEXT,
-            purchasing_intent TEXT,
-            evidence_quote TEXT,
-            qualification_status TEXT,
-            qualification_reason TEXT,
-            evidence_notes TEXT,
-            buyer_or_seller_reason TEXT,
-            products TEXT,
-            target_market TEXT,
-            location TEXT,
-            country TEXT,
-            website TEXT,
-            company_linkedin_url TEXT,
-            contact_method TEXT,
-            exclusion_signals TEXT,
-            duplicate_status TEXT,
-            duplicate_group TEXT,
-            confidence TEXT,
-            summary TEXT,
-            merged_post_count INTEGER DEFAULT 1,
-            created_at TEXT NOT NULL
-        );
-
-        CREATE TABLE IF NOT EXISTS business_contacts (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            contact_key TEXT NOT NULL UNIQUE,
-            contact_name TEXT,
-            designation TEXT,
-            business_name TEXT,
-            contact_email TEXT,
-            contact_phone TEXT,
-            contact_linkedin_profile TEXT,
-            contact_method TEXT,
-            created_at TEXT NOT NULL
-        );
-
-        CREATE TABLE IF NOT EXISTS business_lead_contacts (
-            business_lead_id INTEGER NOT NULL,
-            contact_id INTEGER NOT NULL,
-            PRIMARY KEY (business_lead_id, contact_id),
-            FOREIGN KEY (business_lead_id) REFERENCES business_leads(id) ON DELETE CASCADE,
-            FOREIGN KEY (contact_id) REFERENCES business_contacts(id) ON DELETE CASCADE
-        );
-        """
-    )
-
-    post_source_cols = _table_columns(conn, "post_sources")
-    if "business_lead_id" not in post_source_cols:
-        conn.execute(
-            "ALTER TABLE post_sources ADD COLUMN business_lead_id INTEGER REFERENCES business_leads(id) ON DELETE SET NULL"
-        )
-    if "search_mode" not in post_source_cols:
-        conn.execute("ALTER TABLE post_sources ADD COLUMN search_mode TEXT")
-
-    job_cols = _table_columns(conn, "job_requirements")
-    if "employment_arrangement" not in job_cols:
-        conn.execute("ALTER TABLE job_requirements ADD COLUMN employment_arrangement TEXT")
-    if "duplicate_status" not in job_cols:
-        conn.execute("ALTER TABLE job_requirements ADD COLUMN duplicate_status TEXT")
-    if "duplicate_group" not in job_cols:
-        conn.execute("ALTER TABLE job_requirements ADD COLUMN duplicate_group TEXT")
-
-    lead_cols = _table_columns(conn, "business_leads")
-    for col_name, col_type in (
-        ("business_key", "TEXT"),
-        ("lead_classification", "TEXT"),
-        ("buyer_status", "TEXT"),
-        ("lead_tier", "TEXT"),
-        ("industry_match", "TEXT"),
-        ("location_match", "TEXT"),
-        ("role_match", "TEXT"),
-        ("industry_confidence", "TEXT"),
-        ("classification_confidence", "TEXT"),
-        ("purchasing_intent", "TEXT"),
-        ("evidence_quote", "TEXT"),
-        ("qualification_status", "TEXT"),
-        ("qualification_reason", "TEXT"),
-        ("evidence_notes", "TEXT"),
-        ("merged_post_count", "INTEGER DEFAULT 1"),
-    ):
-        if col_name not in lead_cols:
-            conn.execute(f"ALTER TABLE business_leads ADD COLUMN {col_name} {col_type}")
-
-    conn.executescript(
-        """
-        CREATE INDEX IF NOT EXISTS idx_jobs_title ON job_requirements(job_title);
-        CREATE INDEX IF NOT EXISTS idx_recruiters_email ON recruiters(recruiter_email);
-        CREATE INDEX IF NOT EXISTS idx_sources_job_id ON post_sources(job_id);
-        CREATE INDEX IF NOT EXISTS idx_sources_lead_id ON post_sources(business_lead_id);
-        CREATE INDEX IF NOT EXISTS idx_sources_date ON post_sources(date_text);
-        CREATE INDEX IF NOT EXISTS idx_leads_role ON business_leads(business_role);
-        CREATE INDEX IF NOT EXISTS idx_leads_class ON business_leads(lead_classification);
-        CREATE INDEX IF NOT EXISTS idx_leads_bkey ON business_leads(business_key);
-        CREATE INDEX IF NOT EXISTS idx_leads_category ON business_leads(business_category);
-        CREATE INDEX IF NOT EXISTS idx_contacts_email ON business_contacts(contact_email);
-        """
-    )
+    """Apply safe, non-destructive, versioned SQLite migrations."""
+    apply_migrations(conn)
 
 
 def create_tables(conn: sqlite3.Connection) -> None:
@@ -422,11 +310,7 @@ def create_tables(conn: sqlite3.Connection) -> None:
 
 
 def connect_database(db_path: Path) -> sqlite3.Connection:
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA journal_mode = WAL")
+    conn = open_connection(db_path)
     create_tables(conn)
     return conn
 
@@ -961,6 +845,189 @@ def import_records(input_path: Path, db_path: Path, search_mode: str | None = No
         conn.close()
 
     return counts
+
+
+def _validate_activity_status(status: str) -> str:
+    normalized = (status or "").strip().upper()
+    if normalized not in ACTIVITY_STATUSES:
+        raise ValueError(f"Unsupported activity status: {status!r}")
+    return normalized
+
+
+def create_user(
+    conn: sqlite3.Connection,
+    full_name: str,
+    email: str,
+    password_hash: str,
+    role: str = "USER",
+    is_active: int = 1,
+) -> int:
+    """Insert a user account and return its user_id."""
+    normalized_email = email.strip().lower()
+    if not normalized_email:
+        raise ValueError("Email is required")
+    if not password_hash:
+        raise ValueError("password_hash is required")
+    cur = conn.execute(
+        """INSERT INTO users (full_name, email, password_hash, role, is_active)
+        VALUES (?, ?, ?, ?, ?)""",
+        (full_name.strip(), normalized_email, password_hash, role.strip().upper(), int(is_active)),
+    )
+    return int(cur.lastrowid)
+
+
+def upsert_user_profile(
+    conn: sqlite3.Connection,
+    user_id: int,
+    phone: str | None = None,
+    company_name: str | None = None,
+    designation: str | None = None,
+    location: str | None = None,
+) -> int:
+    """Create or update a user's profile and return its profile_id."""
+    conn.execute(
+        """INSERT INTO user_profiles (user_id, phone, company_name, designation, location)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET
+            phone = COALESCE(excluded.phone, user_profiles.phone),
+            company_name = COALESCE(excluded.company_name, user_profiles.company_name),
+            designation = COALESCE(excluded.designation, user_profiles.designation),
+            location = COALESCE(excluded.location, user_profiles.location),
+            updated_at = CURRENT_TIMESTAMP""",
+        (user_id, clean_text(phone), clean_text(company_name), clean_text(designation), clean_text(location)),
+    )
+    row = conn.execute("SELECT profile_id FROM user_profiles WHERE user_id = ?", (user_id,)).fetchone()
+    return int(row["profile_id"])
+
+
+def record_user_search(
+    conn: sqlite3.Connection,
+    user_id: int,
+    search_query: str,
+    search_mode: str,
+    search_filters: dict[str, Any] | str | None = None,
+    result_count: int = 0,
+) -> int:
+    """Record a user-owned search and return its search_id."""
+    mode = "B2B" if normalize_search_mode(search_mode) == MODE_B2B else "RECRUITMENT"
+    filters_json = json_text(search_filters) if not isinstance(search_filters, str) else clean_text(search_filters)
+    cur = conn.execute(
+        """INSERT INTO user_searches (user_id, search_query, search_mode, search_filters, result_count)
+        VALUES (?, ?, ?, ?, ?)""",
+        (user_id, search_query.strip(), mode, filters_json, int(result_count)),
+    )
+    return int(cur.lastrowid)
+
+
+def upsert_user_job_activity(
+    conn: sqlite3.Connection,
+    user_id: int,
+    job_id: int,
+    status: str = "VIEWED",
+    search_id: int | None = None,
+) -> int:
+    """Create or update a user's activity for a shared job_requirements row."""
+    valid_status = _validate_activity_status(status)
+    conn.execute(
+        """INSERT INTO user_job_activity (user_id, job_id, search_id, status)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(user_id, job_id) DO UPDATE SET
+            status = excluded.status,
+            search_id = COALESCE(excluded.search_id, user_job_activity.search_id),
+            updated_at = CURRENT_TIMESTAMP""",
+        (user_id, job_id, search_id, valid_status),
+    )
+    row = conn.execute(
+        "SELECT activity_id FROM user_job_activity WHERE user_id = ? AND job_id = ?",
+        (user_id, job_id),
+    ).fetchone()
+    return int(row["activity_id"])
+
+
+def upsert_user_lead_activity(
+    conn: sqlite3.Connection,
+    user_id: int,
+    business_lead_id: int,
+    status: str = "VIEWED",
+    search_id: int | None = None,
+) -> int:
+    """Create or update a user's activity for a shared business_leads row."""
+    valid_status = _validate_activity_status(status)
+    conn.execute(
+        """INSERT INTO user_lead_activity (user_id, business_lead_id, search_id, status)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(user_id, business_lead_id) DO UPDATE SET
+            status = excluded.status,
+            search_id = COALESCE(excluded.search_id, user_lead_activity.search_id),
+            updated_at = CURRENT_TIMESTAMP""",
+        (user_id, business_lead_id, search_id, valid_status),
+    )
+    row = conn.execute(
+        "SELECT activity_id FROM user_lead_activity WHERE user_id = ? AND business_lead_id = ?",
+        (user_id, business_lead_id),
+    ).fetchone()
+    return int(row["activity_id"])
+
+
+def get_user_job_activities(
+    conn: sqlite3.Connection,
+    user_id: int,
+    status: str | None = None,
+) -> list[sqlite3.Row]:
+    """Return job activities belonging strictly to user_id."""
+    if status is not None:
+        valid_status = _validate_activity_status(status)
+        return conn.execute(
+            "SELECT * FROM user_job_activity WHERE user_id = ? AND status = ? ORDER BY updated_at DESC",
+            (user_id, valid_status),
+        ).fetchall()
+    return conn.execute(
+        "SELECT * FROM user_job_activity WHERE user_id = ? ORDER BY updated_at DESC",
+        (user_id,),
+    ).fetchall()
+
+
+def get_user_lead_activities(
+    conn: sqlite3.Connection,
+    user_id: int,
+    status: str | None = None,
+) -> list[sqlite3.Row]:
+    """Return B2B lead activities belonging strictly to user_id."""
+    if status is not None:
+        valid_status = _validate_activity_status(status)
+        return conn.execute(
+            "SELECT * FROM user_lead_activity WHERE user_id = ? AND status = ? ORDER BY updated_at DESC",
+            (user_id, valid_status),
+        ).fetchall()
+    return conn.execute(
+        "SELECT * FROM user_lead_activity WHERE user_id = ? ORDER BY updated_at DESC",
+        (user_id,),
+    ).fetchall()
+
+
+def create_email_draft(
+    conn: sqlite3.Connection,
+    user_id: int,
+    activity_type: str,
+    activity_id: int,
+    recipient_email: str | None = None,
+    subject: str | None = None,
+    body: str | None = None,
+    status: str = "DRAFT",
+) -> int:
+    """Create a user-owned email draft linked to a job or lead activity."""
+    kind = activity_type.strip().upper()
+    if kind not in {"JOB", "LEAD"}:
+        raise ValueError(f"Unsupported activity_type: {activity_type!r}")
+    job_act_id = activity_id if kind == "JOB" else None
+    lead_act_id = activity_id if kind == "LEAD" else None
+    cur = conn.execute(
+        """INSERT INTO email_drafts
+        (user_id, activity_type, job_activity_id, lead_activity_id, recipient_email, subject, body, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        (user_id, kind, job_act_id, lead_act_id, clean_text(recipient_email), subject, body, status.strip().upper()),
+    )
+    return int(cur.lastrowid)
 
 
 def show_database_summary(db_path: Path) -> None:

@@ -1,57 +1,47 @@
 {
-    "search_mode": "B2B_LEAD_GENERATION",
-    "workflow_mode": null,
-    "search_intent": "Identify potential buyers, importers, retailers, and wholesale distributors in the cosmetics, skincare, and beauty product industries in the USA.",
-    "industry": "Cosmetics, Skincare, Beauty Products",
-    "target_roles": [],
+    "search_mode": "RECRUITMENT",
+    "workflow_mode": "W2_RECRUITMENT",
+    "search_intent": "Senior Python FastAPI Backend Developers W2 USA",
+    "industry": null,
+    "target_roles": [
+        "Senior Python Developer",
+        "Python Backend Developer",
+        "FastAPI Developer"
+    ],
     "related_roles": [],
-    "target_audiences": [
-        "Cosmetics Importers",
-        "Skincare Retailers",
-        "Beauty Product Wholesale Distributors"
+    "target_audiences": [],
+    "desired_commercial_roles": [],
+    "required_skills": [
+        "Python",
+        "FastAPI",
+        "Backend Development",
+        "API Development"
     ],
-    "desired_commercial_roles": [
-        "BUYER",
-        "IMPORTER",
-        "RETAILER",
-        "WHOLESALER",
-        "PURCHASING_DECISION_MAKER"
+    "employment_type": [
+        "W2"
     ],
-    "required_skills": [],
-    "employment_type": [],
     "contract_type": [],
     "location": {
         "country": "USA",
         "regions": [],
-        "raw_text": "USA"
+        "raw_text": "W2 USA"
     },
     "experience_requirement": null,
     "work_authorization": null,
     "opportunity_type": null,
     "contact_designations": {
         "explicit": [],
-        "suggested": [
-            "Decision-makers",
-            "Business Owners",
-            "Purchasing Managers",
-            "Sourcing Managers",
-            "Procurement Managers"
-        ]
+        "suggested": []
     },
     "search_queries": [
-        "Cosmetics Importers USA",
-        "Skincare Retailers USA",
-        "Beauty Product Wholesale Distributors USA",
-        "Cosmetics Buyers USA",
-        "Skincare Buyers USA",
-        "Beauty Product Buyers USA",
-        "Cosmetics Decision-makers USA",
-        "Skincare Decision-makers USA",
-        "Beauty Product Decision-makers USA"
+        "Senior Python FastAPI Backend Developers W2 USA",
+        "Senior Python Backend Developers W2 USA",
+        "Python FastAPI Developer W2 USA",
+        "Python Backend Developer W2 USA"
     ],
     "exclusion_signals": [],
     "search_time_window": null,
     "needs_clarification": false,
     "clarification_reason": null,
-    "original_query": "Cosmetics Importers, Skincare Retailers, and Beauty Product Wholesale Distributors in USA."
+    "original_query": "enior Python FastAPI Backend Developers W2 USA"
 }

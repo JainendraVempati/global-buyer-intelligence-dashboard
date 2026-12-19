@@ -22,6 +22,7 @@ from modules.ai_manager import (
 )
 from modules.database_manager import migrate_schema
 from modules.filtering import parse_linkedin_age
+from routers.auth_routes import router as auth_router
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -29,6 +30,7 @@ DB = DATA / "recruitment.db"
 FRONTEND = ROOT / "frontend"
 
 app = FastAPI(title="Recruitment & B2B Intelligence API", version="2.0.0")
+app.include_router(auth_router)
 state_lock = threading.Lock()
 _migrated_dbs: set[str] = set()
 
@@ -775,3 +777,13 @@ app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
 @app.get("/")
 def index():
     return FileResponse(FRONTEND / "index.html")
+
+
+@app.get("/login")
+def login_page():
+    return FileResponse(FRONTEND / "login.html")
+
+
+@app.get("/register")
+def register_page():
+    return FileResponse(FRONTEND / "register.html")

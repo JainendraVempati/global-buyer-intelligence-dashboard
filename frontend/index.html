@@ -48,9 +48,9 @@
         <p>Qwen · Gemini · Playwright</p>
         <small id="engineStatus">Checking system status…</small>
       </div>
-      <div class="profile">
-        <div class="avatar">RI</div>
-        <div><b>Workspace operator</b><small>Local environment</small></div>
+      <div class="profile profile-clickable" id="sidebarProfileBtn" title="Account &amp; Profile">
+        <div class="avatar" id="sidebarAvatar">RI</div>
+        <div><b id="sidebarUserName">Workspace operator</b><small id="sidebarUserSub">Loading account…</small></div>
         <span class="dots">•••</span>
       </div>
     </div>
@@ -63,7 +63,7 @@
       <div class="top-actions">
         <div class="system-pill"><span class="pulse"></span><span id="topStatus">System ready</span></div>
         <button class="icon-btn" title="Refresh data" id="refreshBtn">↻</button>
-        <div class="top-avatar">RI</div>
+        <div class="top-avatar profile-clickable" id="topAvatarBtn" title="Account &amp; Profile">RI</div>
       </div>
     </header>
 

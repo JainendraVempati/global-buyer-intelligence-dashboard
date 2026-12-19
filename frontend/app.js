@@ -1017,5 +1017,179 @@ $("#exportLeads").onclick = () => {
   downloadCsv(rows, "business_leads.csv");
 };
 
-loadDashboard();
-setInterval(loadStatus, 6000);
+let currentUser = null;
+
+function getCookie(name) {
+  const match = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith(name + "="));
+  return match ? decodeURIComponent(match.split("=").slice(1).join("=")) : "";
+}
+
+function userInitials(fullName) {
+  const parts = String(fullName || "RI").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "RI";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function applyUserToChrome(user) {
+  currentUser = user;
+  const initials = userInitials(user.full_name);
+  const avatar = $("#sidebarAvatar");
+  const topAvatar = $("#topAvatarBtn");
+  const nameEl = $("#sidebarUserName");
+  const subEl = $("#sidebarUserSub");
+  if (avatar) avatar.textContent = initials;
+  if (topAvatar) topAvatar.textContent = initials;
+  if (nameEl) nameEl.textContent = user.full_name || "RecruitIQ User";
+  if (subEl) subEl.textContent = user.designation || user.email || "Active";
+}
+
+async function authFetch(url, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  const headers = new Headers(options.headers || {});
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const csrf = getCookie("recruitiq_csrf");
+    if (csrf) headers.set("X-CSRF-Token", csrf);
+  }
+  const res = await fetch(url, { ...options, credentials: "same-origin", headers });
+  if (res.status === 401) {
+    window.location.replace("/login");
+    throw new Error("Session expired");
+  }
+  return res;
+}
+
+async function openProfileModal() {
+  if (!currentUser) return;
+  const res = await authFetch("/api/auth/me");
+  const user = await res.json();
+  applyUserToChrome(user);
+
+  const sessRes = await authFetch("/api/auth/sessions");
+  const sessData = sessRes.ok ? await sessRes.json() : { sessions: [] };
+
+  $("#modalEyebrow").textContent = "ACCOUNT & PROFILE";
+  $("#modalTitle").textContent = user.full_name || "My Account";
+  $("#modalBody").innerHTML = `
+    <form id="profileForm">
+      <div class="profile-form-grid">
+        <label>Full Name<input type="text" id="profName" value="${esc(user.full_name || "")}" required></label>
+        <label>Email (read-only)<input type="email" value="${esc(user.email || "")}" disabled></label>
+        <label>Phone<input type="text" id="profPhone" value="${esc(user.phone || "")}"></label>
+        <label>Company<input type="text" id="profCompany" value="${esc(user.company_name || "")}"></label>
+        <label>Designation<input type="text" id="profDesignation" value="${esc(user.designation || "")}"></label>
+        <label>Location<input type="text" id="profLocation" value="${esc(user.location || "")}"></label>
+      </div>
+      <div class="profile-actions">
+        <button type="submit" class="primary-btn">Save Profile</button>
+        <button type="button" class="secondary-btn" id="logoutBtn">Log out</button>
+        <button type="button" class="btn-danger" id="logoutAllBtn">Log out all devices</button>
+      </div>
+    </form>
+
+    <div class="profile-modal-section">
+      <h4>Change Password</h4>
+      <form id="changePwForm">
+        <div class="profile-form-grid">
+          <label>Current Password<input type="password" id="curPw" required></label>
+          <label>New Password (min 12 chars)<input type="password" id="newPw" required></label>
+          <label>Confirm New Password<input type="password" id="confPw" required></label>
+        </div>
+        <button type="submit" class="secondary-btn">Update Password</button>
+      </form>
+    </div>
+
+    <div class="profile-modal-section">
+      <h4>Active Sessions (${(sessData.sessions || []).length})</h4>
+      <div class="session-list">
+        ${(sessData.sessions || []).map((s) => `
+          <div class="session-item">
+            <div>
+              <b>${s.is_current ? "Current session" : "Device session"}</b>
+              <div>${esc(s.ip_address || "unknown IP")} · Last active: ${esc(s.last_activity_at)}</div>
+            </div>
+            ${s.is_current ? "" : `<button type="button" class="secondary-btn revoke-sess-btn" data-id="${s.session_id}">Revoke</button>`}
+          </div>
+        `).join("") || "<div class='empty'>No active sessions.</div>"}
+      </div>
+    </div>
+  `;
+  $("#detailModal").classList.add("open");
+
+  $("#profileForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const r = await authFetch("/api/auth/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        full_name: $("#profName").value.trim(),
+        phone: $("#profPhone").value.trim() || null,
+        company_name: $("#profCompany").value.trim() || null,
+        designation: $("#profDesignation").value.trim() || null,
+        location: $("#profLocation").value.trim() || null,
+      }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) return toast(d.detail || "Could not update profile.");
+    applyUserToChrome(d.user);
+    toast("Profile updated.");
+  };
+
+  $("#changePwForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const r = await authFetch("/api/auth/change-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        current_password: $("#curPw").value,
+        new_password: $("#newPw").value,
+        confirm_password: $("#confPw").value,
+      }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) return toast(d.detail || "Could not update password.");
+    $("#changePwForm").reset();
+    toast("Password updated.");
+  };
+
+  $("#logoutBtn").onclick = async () => {
+    await authFetch("/api/auth/logout", { method: "POST" });
+    window.location.replace("/login");
+  };
+
+  $("#logoutAllBtn").onclick = async () => {
+    await authFetch("/api/auth/logout-all", { method: "POST" });
+    window.location.replace("/login");
+  };
+
+  $$(".revoke-sess-btn").forEach((btn) => {
+    btn.onclick = async () => {
+      const r = await authFetch(`/api/auth/sessions/${btn.dataset.id}`, { method: "DELETE" });
+      if (r.ok) {
+        toast("Session revoked.");
+        openProfileModal();
+      }
+    };
+  });
+}
+
+$("#sidebarProfileBtn")?.addEventListener("click", openProfileModal);
+$("#topAvatarBtn")?.addEventListener("click", openProfileModal);
+
+(async function initWorkspace() {
+  try {
+    const res = await fetch("/api/auth/me", { credentials: "same-origin" });
+    if (!res.ok) {
+      window.location.replace("/login");
+      return;
+    }
+    const user = await res.json();
+    applyUserToChrome(user);
+    loadDashboard();
+    setInterval(loadStatus, 6000);
+  } catch {
+    window.location.replace("/login");
+  }
+})();

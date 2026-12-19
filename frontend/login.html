@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign In — RecruitIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">R<span>✦</span></div>
+        <div>
+          <b>RECRUIT<span>IQ</span></b>
+          <small>INTELLIGENCE PLATFORM</small>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to access your private searches, activity, and workspace.</p>
+
+      <div class="auth-alert error" id="authError" hidden></div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <label class="auth-field">
+          <span>Email address</span>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+        </label>
+
+        <label class="auth-field">
+          <span>Password</span>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </label>
+
+        <div class="auth-row">
+          <label class="auth-check">
+            <input type="checkbox" id="rememberMe" name="remember_me">
+            <span>Remember me for 30 days</span>
+          </label>
+        </div>
+
+        <button type="submit" class="auth-submit" id="submitBtn">Sign in</button>
+      </form>
+
+      <p class="auth-footer">
+        Don't have an account? <a href="/register">Create one</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (async function checkExistingSession() {
+      try {
+        const res = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (res.ok) window.location.replace("/");
+      } catch {}
+    })();
+
+    const form = document.getElementById("loginForm");
+    const errBox = document.getElementById("authError");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in…";
+
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value,
+            remember_me: document.getElementById("rememberMe").checked,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          errBox.textContent = data.detail || "Invalid email or password";
+          errBox.hidden = false;
+          return;
+        }
+        window.location.replace("/");
+      } catch {
+        errBox.textContent = "Unable to reach the RecruitIQ server.";
+        errBox.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign in";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create Account — RecruitIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-card auth-card-wide">
+      <div class="auth-brand">
+        <div class="brand-mark">R<span>✦</span></div>
+        <div>
+          <b>RECRUIT<span>IQ</span></b>
+          <small>INTELLIGENCE PLATFORM</small>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Start with your private recruitment and B2B intelligence workspace.</p>
+
+      <div class="auth-alert error" id="authError" hidden></div>
+      <div class="auth-alert success" id="authSuccess" hidden></div>
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <div class="auth-grid">
+          <label class="auth-field">
+            <span>Full name *</span>
+            <input type="text" id="fullName" autocomplete="name" placeholder="Jane Doe" required>
+          </label>
+
+          <label class="auth-field">
+            <span>Email address *</span>
+            <input type="email" id="email" autocomplete="email" placeholder="jane@company.com" required>
+          </label>
+
+          <label class="auth-field">
+            <span>Password (min 12 chars) *</span>
+            <input type="password" id="password" autocomplete="new-password" placeholder="At least 12 characters" required>
+          </label>
+
+          <label class="auth-field">
+            <span>Confirm password *</span>
+            <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Repeat password" required>
+          </label>
+
+          <label class="auth-field">
+            <span>Phone (optional)</span>
+            <input type="text" id="phone" autocomplete="tel" placeholder="+1 555 0100">
+          </label>
+
+          <label class="auth-field">
+            <span>Company (optional)</span>
+            <input type="text" id="companyName" autocomplete="organization" placeholder="Acme Staffing">
+          </label>
+
+          <label class="auth-field">
+            <span>Designation (optional)</span>
+            <input type="text" id="designation" placeholder="Talent Partner">
+          </label>
+
+          <label class="auth-field">
+            <span>Location (optional)</span>
+            <input type="text" id="location" placeholder="Austin, TX">
+          </label>
+        </div>
+
+        <label class="auth-check">
+          <input type="checkbox" id="acceptedTerms" required>
+          <span>I accept the RecruitIQ terms and conditions.</span>
+        </label>
+
+        <button type="submit" class="auth-submit" id="submitBtn">Create account</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="/login">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const errBox = document.getElementById("authError");
+    const okBox = document.getElementById("authSuccess");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      okBox.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating account…";
+
+      try {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            full_name: document.getElementById("fullName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value,
+            confirm_password: document.getElementById("confirmPassword").value,
+            accepted_terms: document.getElementById("acceptedTerms").checked,
+            phone: document.getElementById("phone").value.trim() || null,
+            company_name: document.getElementById("companyName").value.trim() || null,
+            designation: document.getElementById("designation").value.trim() || null,
+            location: document.getElementById("location").value.trim() || null,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          errBox.textContent = data.detail || "Could not create account.";
+          errBox.hidden = false;
+          return;
+        }
+        okBox.textContent = "Account created! Redirecting to sign in…";
+        okBox.hidden = false;
+        setTimeout(() => window.location.replace("/login"), 900);
+      } catch {
+        errBox.textContent = "Unable to reach the RecruitIQ server.";
+        errBox.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create account";
+      }
+    });
+  </script>
+</body>
+</html>
