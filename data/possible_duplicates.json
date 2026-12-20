@@ -1,5 +1,481 @@
 {
-    "search_mode": "B2B_LEAD_GENERATION",
-    "duplicate_groups": [],
-    "posts": []
+    "search_mode": "RECRUITMENT",
+    "duplicate_groups": [
+        {
+            "post_numbers": [
+                4,
+                13
+            ],
+            "confidence": "HIGH",
+            "reason": "Posts 4 and 13 are identical job requirement postings for a Senior AI/ML Engineer in Texas, sharing the exact same responsibilities, required skills, experience level, and contact email (srija@strivenix.com).",
+            "group_id": "JOB-DUP-1"
+        },
+        {
+            "post_numbers": [
+                17,
+                20
+            ],
+            "confidence": "HIGH",
+            "reason": "Posts 17 and 20 are identical job requirement postings for an Expert AI/ML Engineer in Atlanta, GA / Oakland, CA, sharing the exact same required skills, responsibilities, and contact email (sai.s@soyosoft.com).",
+            "group_id": "JOB-DUP-2"
+        }
+    ],
+    "posts": [
+        {
+            "post_id": 4,
+            "post_category": "JOB_REQUIREMENT",
+            "is_job_requirement": true,
+            "job_title": "Senior AI/ML Engineer",
+            "related_titles": [
+                "AI/ML Engineer"
+            ],
+            "required_skills": [
+                "Python",
+                "Machine Learning",
+                "AI development",
+                "TensorFlow",
+                "PyTorch",
+                "Scikit-learn",
+                "Deep Learning",
+                "Statistical Modeling",
+                "Data Preprocessing",
+                "Feature Engineering",
+                "Model Evaluation",
+                "Generative AI",
+                "Large Language Models (LLMs)",
+                "Prompt Engineering",
+                "AWS",
+                "Azure",
+                "GCP",
+                "MLOps",
+                "Model Deployment",
+                "Docker",
+                "Kubernetes",
+                "CI/CD Pipelines"
+            ],
+            "experience": "8+ Years",
+            "location": [
+                "Texas"
+            ],
+            "country": "USA",
+            "employment_arrangement": [],
+            "contract_type": [
+                "W2"
+            ],
+            "work_mode": "ONSITE",
+            "work_authorization": [
+                "USA Candidates Only",
+                "Any Visa"
+            ],
+            "contract_duration": null,
+            "rate_or_salary": null,
+            "job_responsibilities": [
+                "Building, deploying, monitoring, and optimizing machine learning models"
+            ],
+            "eligibility_requirements": [
+                "Bachelor’s or Master’s degree in Computer Science, Engineering, Data Science, or a related field"
+            ],
+            "company_name": null,
+            "client_name": null,
+            "vendor_name": null,
+            "recruiter_name": "Nagaraju Nalabolu",
+            "recruiter_company": "Strivenix",
+            "recruiter_email": [
+                "srija@strivenix.com"
+            ],
+            "recruiter_phone": [],
+            "recruiter_profile": "https://www.linkedin.com/in/nagaraju-nalabolu-34152a373/",
+            "candidate_name": null,
+            "candidate_email": [],
+            "candidate_phone": [],
+            "contact_method": [
+                "Email"
+            ],
+            "exclusion_signals": [],
+            "confidence": "HIGH",
+            "summary": "Nagaraju Nalabolu is hiring a Senior AI/ML Engineer with 8+ years of experience for a W2 onsite role in Texas. The position requires strong Python skills, machine learning frameworks, and cloud experience.",
+            "search_mode": "RECRUITMENT",
+            "post_number": 4,
+            "linkedin_author": "Nagaraju Nalabolu •",
+            "linkedin_profile_url": "https://www.linkedin.com/in/nagaraju-nalabolu-34152a373/",
+            "linkedin_group_name": "",
+            "source_email_addresses": [
+                "srija@strivenix.com"
+            ],
+            "post_url": null,
+            "activity_urn": null,
+            "date_text": "1mo •",
+            "date_filter_reason": "1 month(s) old.",
+            "original_content": "🚀 Hiring: Senior AI/ML Engineer (8+ Years) | W2 | Texas We’re looking for an experienced Senior AI/ML Engineer to join our team in Texas. 📌 Key Details: - Role: Senior AI/ML Engineer - Experience: 8+ Years - Employment Type: W2 Only - Location: Texas – Onsite | USA Candidates Only - Visa Type: Any Visa ✅ What We’re Looking For: - Bachelor’s or Master’s degree in Computer Science, Engineering, Data Science, or a related field. - 8+ years of experience in software engineering, machine learning, or AI development. - Strong programming skills in Python and experience with relevant ML libraries. - Hands-on experience with machine learning frameworks such as TensorFlow, PyTorch, or Scikit-learn. - Strong knowledge of machine learning algorithms, deep learning, and statistical modeling. - Experience with data preprocessing, feature engineering, and model evaluation. - Knowledge of Generative AI, Large Language Models (LLMs), and prompt engineering is a plus. - Experience with cloud platforms such as AWS, Azure, or GCP. - Familiarity with MLOps, model deployment, Docker, Kubernetes, and CI/CD pipelines. - Experience building, deploying, monitoring, and optimizing machine learning models. - Strong problem-solving, analytical, and communication skills. 👉 How to Apply: 📩 Send your updated resume to srija@strivenix.com 🇺🇸 USA Candidates Only #Hiring #AIMLEngineer #MachineLearning #DeepLearning #Python #MLOps #PyTorch #TexasJobs #USAJobs #AWS #Azure #GCP",
+            "search_query": "Python Machine Learning Engineer W2 Texas",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-20T00:13:20",
+            "is_business_lead": false,
+            "candidate_profile": null,
+            "employment_type": [],
+            "date_text_used": "1mo •",
+            "age_days": 30,
+            "estimated_post_date": "2026-11-20",
+            "date_status": "WITHIN_LIMIT",
+            "source_type": "INDIVIDUAL_PROFILE",
+            "employment_types_normalized": [
+                "W2"
+            ],
+            "relevance_status": "RELEVANT_JOB",
+            "recruiter_validation": "RECRUITER_CONTACT_FOUND",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "duplicate_group": "JOB-DUP-1"
+        },
+        {
+            "post_id": 13,
+            "post_category": "JOB_REQUIREMENT",
+            "is_job_requirement": true,
+            "job_title": "Senior AI/ML Engineer",
+            "related_titles": [
+                "AI/ML Engineer"
+            ],
+            "required_skills": [
+                "Python",
+                "Machine Learning",
+                "TensorFlow",
+                "PyTorch",
+                "Scikit-learn",
+                "Deep Learning",
+                "Statistical Modeling",
+                "Data Preprocessing",
+                "Feature Engineering",
+                "Model Evaluation",
+                "Generative AI",
+                "LLMs",
+                "Prompt Engineering",
+                "AWS",
+                "Azure",
+                "GCP",
+                "MLOps",
+                "Docker",
+                "Kubernetes",
+                "CI/CD Pipelines"
+            ],
+            "experience": "8+ Years",
+            "location": [
+                "Texas"
+            ],
+            "country": "USA",
+            "employment_arrangement": [],
+            "contract_type": [
+                "W2"
+            ],
+            "work_mode": "ONSITE",
+            "work_authorization": [
+                "Any Visa",
+                "USA Candidates Only"
+            ],
+            "contract_duration": null,
+            "rate_or_salary": null,
+            "job_responsibilities": [
+                "Building machine learning models",
+                "Deploying machine learning models",
+                "Monitoring machine learning models",
+                "Optimizing machine learning models"
+            ],
+            "eligibility_requirements": [
+                "Bachelor's or Master's degree in Computer Science, Engineering, Data Science, or a related field",
+                "8+ years of experience in software engineering, machine learning, or AI development",
+                "USA Candidates Only"
+            ],
+            "company_name": null,
+            "client_name": null,
+            "vendor_name": null,
+            "recruiter_name": "Ramineni Eswar Choudary",
+            "recruiter_company": "Strivenix",
+            "recruiter_email": [
+                "srija@strivenix.com"
+            ],
+            "recruiter_phone": [],
+            "recruiter_profile": "https://www.linkedin.com/in/ramineni-eswar-choudary-8368292ab/",
+            "candidate_name": null,
+            "candidate_email": [],
+            "candidate_phone": [],
+            "contact_method": [
+                "Email"
+            ],
+            "exclusion_signals": [],
+            "confidence": "HIGH",
+            "summary": "Hiring a Senior AI/ML Engineer with 8+ years of experience for an onsite W2 role in Texas. Requires Python, ML frameworks (TensorFlow, PyTorch, Scikit-learn), cloud platforms, and MLOps experience. Open to any visa, USA candidates only.",
+            "search_mode": "RECRUITMENT",
+            "post_number": 13,
+            "linkedin_author": "Ramineni Eswar Choudary •",
+            "linkedin_profile_url": "https://www.linkedin.com/in/ramineni-eswar-choudary-8368292ab/",
+            "linkedin_group_name": "",
+            "source_email_addresses": [
+                "srija@strivenix.com"
+            ],
+            "post_url": null,
+            "activity_urn": null,
+            "date_text": "1mo •",
+            "date_filter_reason": "1 month(s) old.",
+            "original_content": "🚀 Hiring: Senior AI/ML Engineer (8+ Years) | W2 | Texas We’re looking for an experienced Senior AI/ML Engineer to join our team in Texas. 📌 Key Details: - Role: Senior AI/ML Engineer - Experience: 8+ Years - Employment Type: W2 Only - Location: Texas – Onsite | USA Candidates Only - Visa Type: Any Visa ✅ What We’re Looking For: - Bachelor’s or Master’s degree in Computer Science, Engineering, Data Science, or a related field. - 8+ years of experience in software engineering, machine learning, or AI development. - Strong programming skills in Python and experience with relevant ML libraries. - Hands-on experience with machine learning frameworks such as TensorFlow, PyTorch, or Scikit-learn. - Strong knowledge of machine learning algorithms, deep learning, and statistical modeling. - Experience with data preprocessing, feature engineering, and model evaluation. - Knowledge of Generative AI, Large Language Models (LLMs), and prompt engineering is a plus. - Experience with cloud platforms such as AWS, Azure, or GCP. - Familiarity with MLOps, model deployment, Docker, Kubernetes, and CI/CD pipelines. - Experience building, deploying, monitoring, and optimizing machine learning models. - Strong problem-solving, analytical, and communication skills. 👉 How to Apply: 📩 Send your updated resume to srija@strivenix.com 🇺🇸 USA Candidates Only",
+            "search_query": "Python Machine Learning Engineer W2 Texas",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-20T00:13:25",
+            "is_business_lead": false,
+            "candidate_profile": null,
+            "employment_type": [],
+            "date_text_used": "1mo •",
+            "age_days": 30,
+            "estimated_post_date": "2026-11-20",
+            "date_status": "WITHIN_LIMIT",
+            "source_type": "INDIVIDUAL_PROFILE",
+            "employment_types_normalized": [
+                "W2"
+            ],
+            "relevance_status": "RELEVANT_JOB",
+            "recruiter_validation": "RECRUITER_CONTACT_FOUND",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "duplicate_group": "JOB-DUP-1"
+        },
+        {
+            "post_id": 17,
+            "post_category": "JOB_REQUIREMENT",
+            "is_job_requirement": true,
+            "job_title": "Expert AI/ML Engineer",
+            "related_titles": [
+                "AI/ML Engineer"
+            ],
+            "required_skills": [
+                "Python",
+                "SQL",
+                "Scikit-learn",
+                "TensorFlow",
+                "PyTorch",
+                "XGBoost",
+                "MLflow",
+                "Azure ML",
+                "Dataiku",
+                "CI/CD",
+                "GitHub Actions",
+                "LLMs",
+                "RAG",
+                "Prompt Engineering",
+                "Semantic Search",
+                "Text-to-SQL",
+                "NLP",
+                "Forecasting",
+                "Predictive Analytics",
+                "Snowflake",
+                "Azure SQL",
+                "Oracle",
+                "Cloud Data Platforms"
+            ],
+            "experience": null,
+            "location": [
+                "Atlanta, GA",
+                "Oakland, CA"
+            ],
+            "country": "United States",
+            "employment_arrangement": [
+                "Contract",
+                "Full-time"
+            ],
+            "contract_type": [
+                "C2C",
+                "W2"
+            ],
+            "work_mode": "NOT_SPECIFIED",
+            "work_authorization": [],
+            "contract_duration": null,
+            "rate_or_salary": null,
+            "job_responsibilities": [
+                "Design, develop, train, and deploy scalable ML models",
+                "Build production-ready AI/ML solutions with MLOps best practices",
+                "Lead AI initiatives involving LLMs, NLP, RAG, and predictive analytics",
+                "Mentor engineering teams and establish AI/ML standards",
+                "Collaborate with Data Engineering, DevOps, Security, and Business teams",
+                "Ensure AI solutions meet governance, compliance, and healthcare regulations"
+            ],
+            "eligibility_requirements": [
+                "Must be local to Georgia / California - NO relocation allowed"
+            ],
+            "company_name": null,
+            "client_name": null,
+            "vendor_name": null,
+            "recruiter_name": "Sai S",
+            "recruiter_company": "Soyosoft",
+            "recruiter_email": [
+                "sai.s@soyosoft.com"
+            ],
+            "recruiter_phone": [],
+            "recruiter_profile": "https://www.linkedin.com/in/saisrik13/",
+            "candidate_name": null,
+            "candidate_email": [],
+            "candidate_phone": [],
+            "contact_method": [
+                "email"
+            ],
+            "exclusion_signals": [],
+            "confidence": "HIGH",
+            "summary": "Looking for an Expert AI/ML Engineer local to Atlanta, GA or Oakland, CA for an enterprise healthcare environment requiring Python, MLOps, Generative AI, and related machine learning technologies.",
+            "search_mode": "RECRUITMENT",
+            "post_number": 17,
+            "linkedin_author": "Sai S •",
+            "linkedin_profile_url": "https://www.linkedin.com/in/saisrik13/",
+            "linkedin_group_name": "",
+            "source_email_addresses": [
+                "sai.s@soyosoft.com"
+            ],
+            "post_url": null,
+            "activity_urn": null,
+            "date_text": "4mo •",
+            "date_filter_reason": "4 month(s) old.",
+            "original_content": "Need someone local to Georgia / California- NO relocation allowed 🚨 We're Hiring: Expert AI/ML Engineer 🚨 📍 Location: Atlanta, GA/ Oakland, CA (Only locals ) 💰 Employment Type: [W2/C2C/Contract/Full-Time] We are looking for an Expert AI/ML Engineer with strong experience in building, deploying, and optimizing enterprise AI/ML solutions in a healthcare environment. If you're passionate about Machine Learning, MLOps, Generative AI, and delivering production-ready AI solutions, we'd love to connect! 🔹 Required Skills: ✅ Python, SQL ✅ Machine Learning: Scikit-learn, TensorFlow, PyTorch, XGBoost ✅ MLOps: MLflow, Azure ML, Dataiku, CI/CD, GitHub Actions ✅ Generative AI: LLMs, RAG, Prompt Engineering, Semantic Search, Text-to-SQL ✅ NLP, Forecasting, Predictive Analytics ✅ Snowflake, Azure SQL, Oracle, Cloud Data Platforms ✅ Model Deployment, Monitoring & Performance Tuning ✅ AI Governance, Responsible AI, Data Privacy & Security 🔹 Responsibilities: Design, develop, train, and deploy scalable ML models. Build production-ready AI/ML solutions with MLOps best practices. Lead AI initiatives involving LLMs, NLP, RAG, and predictive analytics. Mentor engineering teams and establish AI/ML standards. Collaborate with Data Engineering, DevOps, Security, and Business teams. Ensure AI solutions meet governance, compliance, and healthcare regulations. 📩 Interested candidates, please share your updated resume at: sai.s@soyosoft.com #Hiring #AIEngineer #MachineLearning #MLEngineer #ArtificialIntelligence #GenerativeAI #LLM #RAG #PromptEngineering #MLOps #Python #TensorFlow #PyTorch #ScikitLearn #XGBoost #DataScience #AzureML #MLflow #Snowflake #NLP #HealthcareAI #PredictiveAnalytics #DataEngineering #CloudComputing #GitHubActions #ResponsibleAI #DataGovernance #TechJobs #OpenToWork #HiringNow",
+            "search_query": "Python Machine Learning Engineer W2 California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-20T00:13:43",
+            "is_business_lead": false,
+            "candidate_profile": null,
+            "employment_type": [
+                "Contract",
+                "Full-time"
+            ],
+            "date_text_used": "4mo •",
+            "age_days": 120,
+            "estimated_post_date": "2026-08-22",
+            "date_status": "WITHIN_LIMIT",
+            "source_type": "INDIVIDUAL_PROFILE",
+            "employment_types_normalized": [
+                "CONTRACT",
+                "FULL_TIME",
+                "C2C",
+                "W2"
+            ],
+            "relevance_status": "RELEVANT_JOB",
+            "recruiter_validation": "RECRUITER_CONTACT_FOUND",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "duplicate_group": "JOB-DUP-2"
+        },
+        {
+            "post_id": 20,
+            "post_category": "JOB_REQUIREMENT",
+            "is_job_requirement": true,
+            "job_title": "Expert AI/ML Engineer",
+            "related_titles": [
+                "AI/ML Engineer",
+                "Machine Learning Engineer",
+                "MLEngineer"
+            ],
+            "required_skills": [
+                "Python",
+                "SQL",
+                "Scikit-learn",
+                "TensorFlow",
+                "PyTorch",
+                "XGBoost",
+                "MLflow",
+                "Azure ML",
+                "Dataiku",
+                "CI/CD",
+                "GitHub Actions",
+                "LLMs",
+                "RAG",
+                "Prompt Engineering",
+                "Semantic Search",
+                "Text-to-SQL",
+                "NLP",
+                "Forecasting",
+                "Predictive Analytics",
+                "Snowflake",
+                "Azure SQL",
+                "Oracle",
+                "Cloud Data Platforms"
+            ],
+            "experience": "15 Years",
+            "location": [
+                "Atlanta, GA",
+                "Oakland, CA"
+            ],
+            "country": "USA",
+            "employment_arrangement": [
+                "Contract",
+                "Full-time"
+            ],
+            "contract_type": [
+                "C2C",
+                "W2"
+            ],
+            "work_mode": "NOT_SPECIFIED",
+            "work_authorization": [],
+            "contract_duration": null,
+            "rate_or_salary": null,
+            "job_responsibilities": [
+                "Design, develop, train, and deploy scalable ML models.",
+                "Build production-ready AI/ML solutions with MLOps best practices.",
+                "Lead AI initiatives involving LLMs, NLP, RAG, and predictive analytics.",
+                "Mentor engineering teams and establish AI/ML standards.",
+                "Collaborate with Data Engineering, DevOps, Security, and Business teams.",
+                "Ensure AI solutions meet governance, compliance, and healthcare regulations."
+            ],
+            "eligibility_requirements": [
+                "Must be local to Georgia / California",
+                "No relocation allowed"
+            ],
+            "company_name": null,
+            "client_name": null,
+            "vendor_name": "Soyosoft",
+            "recruiter_name": "Sai S",
+            "recruiter_company": "Soyosoft",
+            "recruiter_email": [
+                "sai.s@soyosoft.com"
+            ],
+            "recruiter_phone": [],
+            "recruiter_profile": "https://www.linkedin.com/in/saisrik13/",
+            "candidate_name": null,
+            "candidate_email": [],
+            "candidate_phone": [],
+            "contact_method": [
+                "Email"
+            ],
+            "exclusion_signals": [
+                "No relocation allowed"
+            ],
+            "confidence": "HIGH",
+            "summary": "Soyosoft is looking for an Expert AI/ML Engineer with 15 years of experience in healthcare environments, located locally in Atlanta, GA or Oakland, CA.",
+            "search_mode": "RECRUITMENT",
+            "post_number": 20,
+            "linkedin_author": "Sai S •",
+            "linkedin_profile_url": "https://www.linkedin.com/in/saisrik13/",
+            "linkedin_group_name": "",
+            "source_email_addresses": [
+                "sai.s@soyosoft.com"
+            ],
+            "post_url": null,
+            "activity_urn": null,
+            "date_text": "4mo •",
+            "date_filter_reason": "4 month(s) old.",
+            "original_content": "Need someone local to Georgia / California- No relocation allowed 🚨 We're Hiring: Expert AI/ML Engineer 🚨 📍 Location: Atlanta, GA/ Oakland, CA (Only locals ) 💰 Employment Type: [W2/C2C/Contract/Full-Time] Experience Level: 15 Years We are looking for an Expert AI/ML Engineer with strong experience in building, deploying, and optimizing enterprise AI/ML solutions in a healthcare environment. If you're passionate about Machine Learning, MLOps, Generative AI, and delivering production-ready AI solutions, we'd love to connect! 🔹 Required Skills: ✅ Python, SQL ✅ Machine Learning: Scikit-learn, TensorFlow, PyTorch, XGBoost ✅ MLOps: MLflow, Azure ML, Dataiku, CI/CD, GitHub Actions ✅ Generative AI: LLMs, RAG, Prompt Engineering, Semantic Search, Text-to-SQL ✅ NLP, Forecasting, Predictive Analytics ✅ Snowflake, Azure SQL, Oracle, Cloud Data Platforms ✅ Model Deployment, Monitoring & Performance Tuning ✅ AI Governance, Responsible AI, Data Privacy & Security 🔹 Responsibilities: Design, develop, train, and deploy scalable ML models. Build production-ready AI/ML solutions with MLOps best practices. Lead AI initiatives involving LLMs, NLP, RAG, and predictive analytics. Mentor engineering teams and establish AI/ML standards. Collaborate with Data Engineering, DevOps, Security, and Business teams. Ensure AI solutions meet governance, compliance, and healthcare regulations. 📩 Interested candidates, please share your updated resume at: sai.s@soyosoft.com #Hiring #AIEngineer #MachineLearning #MLEngineer #ArtificialIntelligence #GenerativeAI #LLM #RAG #PromptEngineering #MLOps #Python #TensorFlow #PyTorch #ScikitLearn #XGBoost #DataScience #AzureML #MLflow #Snowflake #NLP #HealthcareAI #PredictiveAnalytics #DataEngineering #CloudComputing #GitHubActions #ResponsibleAI #DataGovernance #TechJobs #OpenToWork #HiringNow",
+            "search_query": "Python Machine Learning Engineer W2 California",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-20T00:13:45",
+            "is_business_lead": false,
+            "candidate_profile": null,
+            "employment_type": [
+                "Contract",
+                "Full-time"
+            ],
+            "date_text_used": "4mo •",
+            "age_days": 120,
+            "estimated_post_date": "2026-08-22",
+            "date_status": "WITHIN_LIMIT",
+            "source_type": "INDIVIDUAL_PROFILE",
+            "employment_types_normalized": [
+                "CONTRACT",
+                "FULL_TIME",
+                "C2C",
+                "W2"
+            ],
+            "relevance_status": "RELEVANT_JOB",
+            "recruiter_validation": "RECRUITER_CONTACT_FOUND",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "duplicate_group": "JOB-DUP-2"
+        }
+    ]
 }

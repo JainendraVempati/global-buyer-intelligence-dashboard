@@ -130,17 +130,19 @@ def validate_post_match(
     )
     query = (original_query or "").strip() or str((search_context or {}).get("original_query") or post.get("search_query") or "").strip()
 
-    if use_llm and query:
+    # Optional smart hybrid mode: when use_llm=True, only invoke Qwen for ambiguous
+    # NEEDS_REVIEW posts so 50+ extracted posts finish in seconds instead of ~40 minutes.
+    if mode == MODE_B2B:
+        result = validate_b2b_match(post, query, search_context=search_context)
+    else:
+        result = validate_recruitment_match(post, query, search_context=search_context)
+
+    if use_llm and query and result.get("match_status") == MATCH_NEEDS_REVIEW:
         try:
             prompt = _build_qwen_validation_prompt(post, query, mode, search_context)
             parsed = call_qwen_json(prompt, MatchValidationSchema, temperature=0.1, max_retries=1)
             return _normalize_validation_output(parsed.model_dump(), engine="QWEN")
         except Exception:
             pass
-
-    if mode == MODE_B2B:
-        result = validate_b2b_match(post, query, search_context=search_context)
-    else:
-        result = validate_recruitment_match(post, query, search_context=search_context)
 
     return _normalize_validation_output(result, engine="DETERMINISTIC")

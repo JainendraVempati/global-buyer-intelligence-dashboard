@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import sqlite3
 import threading
 import traceback
@@ -14,6 +15,9 @@ from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
 
 from modules.ai_manager import (
     MODE_B2B,
@@ -31,11 +35,11 @@ from modules.services.activity_service import (
 )
 from routers.auth_routes import router as auth_router
 from routers.email_routes import router as email_router
+from routers.home_routes import router as home_router
+from routers.resume_routes import router as resume_router
 from routers.validation_routes import router as validation_router
 from routers.workspace_routes import router as workspace_router
 
-ROOT = Path(__file__).resolve().parent
-load_dotenv(ROOT / ".env")
 DATA = ROOT / "data"
 DB = DATA / "recruitment.db"
 FRONTEND = ROOT / "frontend"
@@ -44,6 +48,8 @@ app = FastAPI(title="Recruitment & B2B Intelligence API", version="2.0.0")
 app.include_router(auth_router)
 app.include_router(workspace_router)
 app.include_router(email_router)
+app.include_router(home_router)
+app.include_router(resume_router)
 app.include_router(validation_router)
 state_lock = threading.Lock()
 _migrated_dbs: set[str] = set()
@@ -781,6 +787,7 @@ def run_pipeline(
             log(f"LinkedIn extraction finished. Extracted {posts_collected} posts.", "LinkedIn collection")
 
             log("Running LinkedIn Match Validator against original user query.", "Match validation")
+            use_llm_validator = os.getenv("RECRUITIQ_VALIDATOR_USE_LLM", "0").strip().lower() in {"1", "true", "yes"}
             with db_conn() as val_conn:
                 with val_conn:
                     val_result = validate_extracted_posts(
@@ -788,7 +795,7 @@ def run_pipeline(
                         original_query=query,
                         search_mode=search_mode,
                         search_context=analysis,
-                        use_llm=True,
+                        use_llm=use_llm_validator,
                         conn=val_conn,
                         user_search_id=user_search_id,
                         save_files=True,
@@ -905,3 +912,13 @@ def login_page():
 @app.get("/register")
 def register_page():
     return FileResponse(FRONTEND / "register.html")
+
+
+@app.get("/resume")
+def resume_page():
+    return FileResponse(FRONTEND / "resume.html")
+
+
+@app.get("/home")
+def home_page():
+    return FileResponse(FRONTEND / "home.html")

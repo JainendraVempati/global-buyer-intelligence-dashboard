@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Home — RecruitIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    .home-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 24px 64px;
+    }
+    .home-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .home-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .home-brand b {
+      font: 800 15px Manrope, sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .home-brand b span { color: var(--blue); }
+    .home-nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .home-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 24px 26px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, #16243d 0%, #243b66 60%, #3a569e 100%);
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .home-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .home-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font: 800 22px Manrope, sans-serif;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .home-hero h1 {
+      margin: 0;
+      font: 800 24px Manrope, sans-serif;
+    }
+    .home-hero p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .home-gmail-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .home-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .home-kpi {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .home-kpi small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .home-kpi strong {
+      display: block;
+      font: 800 24px Manrope, sans-serif;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+    .home-section {
+      margin-top: 18px;
+    }
+    .home-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .home-kv {
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafbfe;
+    }
+    .home-kv label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .home-kv div {
+      font-size: 13px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .home-item-card {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      margin-top: 10px;
+    }
+    .home-item-card b { font-size: 13.5px; color: var(--ink); }
+    .home-item-card small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+    .home-item-card ul { margin: 6px 0 0 18px; padding: 0; font-size: 12.5px; color: #36455e; }
+    .home-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .email-body-preview {
+      margin-top: 8px;
+      white-space: pre-wrap;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .home-post-excerpt {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      max-width: 320px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      .home-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .home-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .home-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="home-shell">
+    <header class="home-topbar">
+      <a href="/home" class="home-brand">
+        <div class="brand-mark">R<span>✦</span></div>
+        <div>
+          <b>RECRUIT<span>IQ</span></b>
+          <small style="display:block;color:var(--muted);font-size:10px;letter-spacing:0.12em">PERSONAL HOME</small>
+        </div>
+      </a>
+      <div class="home-nav-actions">
+        <a href="/" class="btn btn-secondary" style="text-decoration:none">▦ Dashboard</a>
+        <a href="/resume" class="btn btn-secondary" style="text-decoration:none">▤ My Resume</a>
+        <button type="button" class="btn btn-secondary" id="refreshHomeBtn">↻ Refresh</button>
+        <button type="button" class="btn-danger" id="logoutHomeBtn">Log out</button>
+      </div>
+    </header>
+
+    <section class="home-hero">
+      <div class="home-hero-left">
+        <div class="home-avatar" id="heroAvatar">RI</div>
+        <div>
+          <h1 id="heroName">Loading your profile…</h1>
+          <p id="heroSub">—</p>
+        </div>
+      </div>
+      <div id="heroGmailStatus" class="home-gmail-chip">Checking Gmail status…</div>
+    </section>
+
+    <section class="home-kpi-grid">
+      <div class="home-kpi"><small>SEARCHES</small><strong id="kpiSearches">0</strong></div>
+      <div class="home-kpi"><small>SELECTED POSTS</small><strong id="kpiSelected">0</strong></div>
+      <div class="home-kpi"><small>DRAFTS PENDING</small><strong id="kpiDrafts">0</strong></div>
+      <div class="home-kpi"><small>EMAILS SENT</small><strong id="kpiSent">0</strong></div>
+      <div class="home-kpi"><small>REPLIES</small><strong id="kpiReplies">0</strong></div>
+      <div class="home-kpi"><small>FOLLOW-UPS</small><strong id="kpiFollowups">0</strong></div>
+    </section>
+
+    <!-- USER & RESUME PROFILE -->
+    <section class="panel home-section">
+      <div class="panel-head">
+        <div>
+          <h3>My Profile &amp; Extracted Resume Details</h3>
+          <p id="resumeSubtitle">Loaded from your account &amp; resume database record</p>
+        </div>
+        <a href="/resume" class="btn btn-primary" style="text-decoration:none">Upload / Update Resume</a>
+      </div>
+
+      <div class="home-info-grid" id="userInfoGrid"></div>
+
+      <div id="resumeDetailsWrap" hidden>
+        <div id="resumeSummaryWrap" style="margin-top:14px" hidden>
+          <h4 style="margin:0 0 6px;font:700 13px Manrope,sans-serif">Resume Summary</h4>
+          <div class="home-kv"><div id="resumeSummaryText"></div></div>
+        </div>
+
+        <div id="resumeSkillsWrap" style="margin-top:14px" hidden>
+          <h4 style="margin:0 0 8px;font:700 13px Manrope,sans-serif">Skills</h4>
+          <div class="skill-chips" id="resumeSkillsChips"></div>
+        </div>
+
+        <div class="home-two-col">
+          <div id="resumeExpWrap" hidden>
+            <h4 style="margin:0 0 4px;font:700 13px Manrope,sans-serif">Experience</h4>
+            <div id="resumeExpList"></div>
+          </div>
+          <div id="resumeProjWrap" hidden>
+            <h4 style="margin:0 0 4px;font:700 13px Manrope,sans-serif">Projects</h4>
+            <div id="resumeProjList"></div>
+          </div>
+        </div>
+
+        <div class="home-two-col">
+          <div id="resumeEduWrap" hidden>
+            <h4 style="margin:0 0 4px;font:700 13px Manrope,sans-serif">Education</h4>
+            <div id="resumeEduList"></div>
+          </div>
+          <div id="resumeExtrasWrap" hidden>
+            <h4 style="margin:0 0 8px;font:700 13px Manrope,sans-serif">Certifications, Languages &amp; Links</h4>
+            <div id="resumeExtrasBox" class="home-kv"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="noResumeNotice" class="empty" style="margin-top:12px" hidden>
+        No resume uploaded yet. <a href="/resume">Upload your PDF or DOCX resume</a> to extract your skills, projects, experience, and location.
+      </div>
+    </section>
+
+    <!-- SELECTED LINKEDIN POSTS -->
+    <section class="panel home-section">
+      <div class="panel-head">
+        <div>
+          <h3>Selected LinkedIn Posts</h3>
+          <p id="selectedPostsSub">Jobs and B2B leads you have selected or acted on</p>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Title / Business</th><th>Author &amp; Post</th><th>Status</th><th>Updated</th></tr>
+          </thead>
+          <tbody id="selectedPostsBody">
+            <tr><td colspan="5" class="empty">Loading selected posts…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DRAFTED & SENT EMAILS -->
+    <section class="panel home-section">
+      <div class="panel-head">
+        <div>
+          <h3>Drafted &amp; Sent Emails</h3>
+          <p id="emailsSub">Every email drafted and sent through your account</p>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead>
+            <tr><th>Recipient</th><th>Linked Opportunity</th><th>Subject &amp; Email Content</th><th>Status</th><th>Reply</th></tr>
+          </thead>
+          <tbody id="emailsBody">
+            <tr><td colspan="5" class="empty">Loading emails…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REPLIES RECEIVED -->
+    <section class="panel home-section">
+      <div class="panel-head">
+        <div>
+          <h3>Replies Received</h3>
+          <p id="repliesSub">Responses from recipients you contacted</p>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead>
+            <tr><th>From</th><th>Subject</th><th>Category</th><th>Reply Message</th><th>Received At</th></tr>
+          </thead>
+          <tbody id="repliesBody">
+            <tr><td colspan="5" class="empty">Loading replies…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEARCH HISTORY -->
+    <section class="panel home-section">
+      <div class="panel-head">
+        <div>
+          <h3>Search History</h3>
+          <p id="searchesSub">All discovery searches you have run</p>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead>
+            <tr><th>Search Query</th><th>Mode</th><th>Results</th><th>Date</th></tr>
+          </thead>
+          <tbody id="searchesBody">
+            <tr><td colspan="4" class="empty">Loading searches…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const esc = (v) =>
+      String(v ?? "—").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[c]));
+
+    function sanitizeHref(url) {
+      if (!url) return null;
+      const raw = String(url).trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      if (/^www\./i.test(raw) || /^[a-z0-9.-]+\.[a-z]{2,}/i.test(raw)) return "https://" + raw;
+      return null;
+    }
+
+    function getCookie(name) {
+      const m = document.cookie.split("; ").find((r) => r.startsWith(name + "="));
+      return m ? decodeURIComponent(m.split("=").slice(1).join("=")) : "";
+    }
+
+    function toast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function initials(name) {
+      const parts = String(name || "RI").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "RI";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    async function api(url, opts = {}) {
+      const method = (opts.method || "GET").toUpperCase();
+      const headers = new Headers(opts.headers || {});
+      if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+        const csrf = getCookie("recruitiq_csrf");
+        if (csrf) headers.set("X-CSRF-Token", csrf);
+      }
+      const res = await fetch(url, { ...opts, credentials: "same-origin", headers });
+      if (res.status === 401) {
+        window.location.replace("/login");
+        throw new Error("Authentication required");
+      }
+      const data = await res.json().catch(() => ({ detail: "Unexpected server response" }));
+      if (!res.ok) throw new Error(data.detail || "Request failed");
+      return data;
+    }
+
+    function renderHome(data) {
+      const u = data.user || {};
+      const r = data.resume || null;
+      const m = data.metrics || {};
+      const accounts = (data.gmail_accounts || []).filter((a) => a.connection_status === "CONNECTED");
+      const displayName = (r && r.full_name) || u.full_name || "RecruitIQ User";
+
+      $("#heroAvatar").textContent = initials(displayName);
+      $("#heroName").textContent = displayName;
+      $("#heroSub").textContent = [u.designation, u.company_name, (r && r.location) || u.location, u.email]
+        .filter(Boolean)
+        .join(" · ") || "Account active";
+      $("#heroGmailStatus").textContent = accounts.length
+        ? `● Gmail connected: ${accounts.map((a) => a.email_address).join(", ")}`
+        : "○ No Gmail account connected";
+
+      // KPIs
+      $("#kpiSearches").textContent = (data.searches || []).length;
+      $("#kpiSelected").textContent = (data.selected_jobs || []).length + (data.selected_leads || []).length;
+      $("#kpiDrafts").textContent = m.drafts_pending ?? 0;
+      $("#kpiSent").textContent = m.emails_sent ?? 0;
+      $("#kpiReplies").textContent = (data.replies || []).length;
+      $("#kpiFollowups").textContent = m.followups_pending ?? 0;
+
+      // User + Resume info grid
+      const kvItems = [
+        ["Name", (r && r.full_name) || u.full_name || "—"],
+        ["Email", (r && r.email) || u.email || "—"],
+        ["Phone", (r && r.phone) || u.phone || "—"],
+        ["Location", (r && r.location) || u.location || "—"],
+        ["Company / Role", [u.company_name, u.designation].filter(Boolean).join(" · ") || "—"],
+        ["Total Experience", r && r.total_experience_years != null ? `${r.total_experience_years} years` : "—"],
+        ["Work Authorization", (r && r.work_authorization) || "—"],
+        ["Preferred Roles", r && (r.preferred_roles || []).length ? r.preferred_roles.join(", ") : "—"],
+        ["Preferred Tone", u.preferred_tone || "professional"],
+      ];
+      $("#userInfoGrid").innerHTML = kvItems
+        .map(([k, v]) => `<div class="home-kv"><label>${esc(k)}</label><div>${esc(v)}</div></div>`)
+        .join("");
+
+      if (r) {
+        $("#noResumeNotice").hidden = true;
+        $("#resumeDetailsWrap").hidden = false;
+        $("#resumeSubtitle").textContent = `Resume: ${r.filename} · Status: ${r.parse_status}`;
+
+        $("#resumeSummaryWrap").hidden = !r.summary;
+        $("#resumeSummaryText").textContent = r.summary || "";
+
+        const skills = r.skills || [];
+        $("#resumeSkillsWrap").hidden = !skills.length;
+        $("#resumeSkillsChips").innerHTML = skills.map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+
+        const exps = r.experience || [];
+        $("#resumeExpWrap").hidden = !exps.length;
+        $("#resumeExpList").innerHTML = exps
+          .map((e) => `
+            <div class="home-item-card">
+              <b>${esc(e.role || "Role")} ${e.company ? `· ${esc(e.company)}` : ""}</b>
+              <small>${esc([e.duration, e.location].filter(Boolean).join(" · ") || "—")}</small>
+              ${(e.highlights || []).length ? `<ul>${e.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+            </div>`)
+          .join("");
+
+        const projs = r.projects || [];
+        $("#resumeProjWrap").hidden = !projs.length;
+        $("#resumeProjList").innerHTML = projs
+          .map((p) => `
+            <div class="home-item-card">
+              <b>${esc(p.name || "Project")}</b>
+              ${p.description ? `<p style="margin:5px 0 0;font-size:12.5px;color:#36455e">${esc(p.description)}</p>` : ""}
+              ${(p.technologies || []).length ? `<div class="skill-chips" style="margin-top:6px">${p.technologies.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+            </div>`)
+          .join("");
+
+        const edus = r.education || [];
+        $("#resumeEduWrap").hidden = !edus.length;
+        $("#resumeEduList").innerHTML = edus
+          .map((ed) => `
+            <div class="home-item-card">
+              <b>${esc(ed.degree || "Degree")}</b>
+              <small>${esc([ed.institution, ed.year].filter(Boolean).join(" · ") || "—")}</small>
+            </div>`)
+          .join("");
+
+        const certs = r.certifications || [];
+        const langs = r.languages || [];
+        const links = r.links || [];
+        const hasExtras = certs.length || langs.length || links.length;
+        $("#resumeExtrasWrap").hidden = !hasExtras;
+        $("#resumeExtrasBox").innerHTML = [
+          certs.length ? `<div><b>Certifications:</b> ${esc(certs.join(", "))}</div>` : "",
+          langs.length ? `<div style="margin-top:6px"><b>Languages:</b> ${esc(langs.join(", "))}</div>` : "",
+          links.length ? `<div style="margin-top:6px"><b>Links:</b> ${links.map((lnk) => {
+            const href = sanitizeHref(lnk);
+            return href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(lnk)} ↗</a>` : esc(lnk);
+          }).join(" · ")}</div>` : "",
+        ].join("");
+      } else {
+        $("#resumeDetailsWrap").hidden = true;
+        $("#noResumeNotice").hidden = false;
+      }
+
+      // Selected LinkedIn Posts
+      const allPosts = [
+        ...(data.selected_jobs || []).map((j) => ({
+          kind: "JOB",
+          title: j.job_title || "Untitled Job",
+          org: j.company_name || "—",
+          author: j.linkedin_author || "—",
+          url: j.post_url || "",
+          excerpt: j.post_excerpt || "",
+          status: j.status,
+          updated: j.updated_at,
+        })),
+        ...(data.selected_leads || []).map((l) => ({
+          kind: "B2B LEAD",
+          title: l.business_name || "Business Lead",
+          org: l.business_role || l.lead_classification || "—",
+          author: l.linkedin_author || "—",
+          url: l.post_url || "",
+          excerpt: l.post_excerpt || "",
+          status: l.status,
+          updated: l.updated_at,
+        })),
+      ];
+      $("#selectedPostsSub").textContent = `${allPosts.length} selected LinkedIn post${allPosts.length === 1 ? "" : "s"}`;
+      $("#selectedPostsBody").innerHTML = allPosts.length
+        ? allPosts
+            .map((p) => `
+              <tr>
+                <td><span class="badge">${esc(p.kind)}</span></td>
+                <td><b>${esc(p.title)}</b><br><small>${esc(p.org)}</small></td>
+                <td>
+                  <small>${esc(p.author)}</small>
+                  ${p.url && sanitizeHref(p.url) ? ` · <a href="${esc(sanitizeHref(p.url))}" target="_blank" rel="noopener">Open post ↗</a>` : ""}
+                  ${p.excerpt ? `<div class="home-post-excerpt">${esc(p.excerpt)}</div>` : ""}
+                </td>
+                <td><span class="badge">${esc(p.status)}</span></td>
+                <td><small>${esc(p.updated || "—")}</small></td>
+              </tr>`)
+            .join("")
+        : '<tr><td colspan="5" class="empty">No LinkedIn posts selected yet.</td></tr>';
+
+      // Drafted & Sent Emails
+      const emails = data.drafts_and_sent || [];
+      $("#emailsSub").textContent = `${emails.length} drafted/sent email${emails.length === 1 ? "" : "s"}`;
+      $("#emailsBody").innerHTML = emails.length
+        ? emails
+            .map((e) => {
+              const recip = e.recipient_name
+                ? `<b>${esc(e.recipient_name)}</b><br><small>${esc(e.recipient_email || "—")}</small>`
+                : esc(e.recipient_email || "—");
+              const linked = e.target_title
+                ? `<b>${esc(e.target_title)}</b>${e.post_url && sanitizeHref(e.post_url) ? `<br><a href="${esc(sanitizeHref(e.post_url))}" target="_blank" rel="noopener" style="font-size:11.5px">LinkedIn post ↗</a>` : ""}`
+                : esc(e.activity_type || "—");
+              const replyHtml =
+                e.reply_status && e.reply_status !== "NONE"
+                  ? `<span class="badge">${esc(e.reply_category || e.reply_status)}</span>${e.reply_snippet ? `<div class="home-post-excerpt">${esc(e.reply_snippet)}</div>` : ""}`
+                  : e.draft_status === "SENT"
+                  ? `<span class="notif-no-response" style="margin-top:0">No response</span>`
+                  : `<small style="color:var(--muted)">Not sent yet</small>`;
+              return `
+                <tr>
+                  <td>${recip}</td>
+                  <td>${linked}</td>
+                  <td>
+                    <b>${esc(e.subject || "(No subject)")}</b>
+                    <details style="margin-top:4px">
+                      <summary style="cursor:pointer;font-size:11.5px;color:var(--blue)">View email body</summary>
+                      <div class="email-body-preview">${esc(e.body || "")}</div>
+                    </details>
+                  </td>
+                  <td>
+                    <span class="badge">${esc(e.draft_status)}</span>
+                    ${e.outreach_sent_at ? `<br><small>${esc(e.outreach_sent_at)}</small>` : ""}
+                  </td>
+                  <td>${replyHtml}</td>
+                </tr>`;
+            })
+            .join("")
+        : '<tr><td colspan="5" class="empty">No emails drafted or sent yet.</td></tr>';
+
+      // Replies Received
+      const replies = data.replies || [];
+      $("#repliesSub").textContent = `${replies.length} repl${replies.length === 1 ? "y" : "ies"} received`;
+      $("#repliesBody").innerHTML = replies.length
+        ? replies
+            .map((rep) => `
+              <tr>
+                <td><b>${esc(rep.recipient_name || rep.recipient_email)}</b><br><small>${esc(rep.recipient_email)}</small></td>
+                <td>${esc(rep.subject || "(No subject)")}</td>
+                <td><span class="badge">${esc(rep.reply_category || rep.reply_status || "REPLIED")}</span></td>
+                <td><div style="max-width:380px;font-size:12.5px">${esc(rep.reply_snippet || "—")}</div></td>
+                <td><small>${esc(rep.received_at || "—")}</small></td>
+              </tr>`)
+            .join("")
+        : '<tr><td colspan="5" class="empty">No replies received yet.</td></tr>';
+
+      // Search History
+      const searches = data.searches || [];
+      $("#searchesSub").textContent = `${searches.length} search${searches.length === 1 ? "" : "es"} recorded`;
+      $("#searchesBody").innerHTML = searches.length
+        ? searches
+            .map((s) => `
+              <tr>
+                <td><b>${esc(s.search_query)}</b></td>
+                <td><span class="badge">${esc(s.search_mode)}</span></td>
+                <td>${esc(s.result_count)}</td>
+                <td><small>${esc(s.created_at)}</small></td>
+              </tr>`)
+            .join("")
+        : '<tr><td colspan="4" class="empty">No searches performed yet.</td></tr>';
+    }
+
+    async function loadHome() {
+      try {
+        const data = await api("/api/home");
+        renderHome(data);
+      } catch (e) {
+        toast(e.message || "Could not load home overview.");
+      }
+    }
+
+    $("#refreshHomeBtn").onclick = () => {
+      loadHome();
+      toast("Home overview refreshed.");
+    };
+
+    $("#logoutHomeBtn").onclick = async () => {
+      try {
+        await api("/api/auth/logout", { method: "POST" });
+      } catch {}
+      window.location.replace("/login");
+    };
+
+    loadHome();
+  </script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Resume — RecruitIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    .resume-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+    .resume-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .resume-brand-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .resume-brand-link b {
+      font: 800 15px Manrope, sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .resume-brand-link b span {
+      color: var(--blue);
+    }
+    .resume-dropzone {
+      border: 2px dashed #c8d3e6;
+      border-radius: 14px;
+      padding: 32px 20px;
+      text-align: center;
+      background: #f9fbff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .resume-dropzone:hover,
+    .resume-dropzone.dragover {
+      border-color: var(--blue);
+      background: #eef3ff;
+    }
+    .resume-dropzone h3 {
+      margin: 8px 0 4px;
+      font: 700 16px Manrope, sans-serif;
+    }
+    .resume-dropzone p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .resume-file-chosen {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .resume-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border: 1px solid #dbe4ff;
+      background: #f2f5ff;
+      color: #243b80;
+    }
+    .resume-banner.warn {
+      background: #fff8eb;
+      border-color: #f6d594;
+      color: #8a5308;
+    }
+    .resume-banner.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .resume-banner.ok {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .resume-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .resume-kv {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafbfe;
+    }
+    .resume-kv label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .resume-kv div {
+      font-size: 13.5px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .resume-item-card {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      margin-top: 10px;
+    }
+    .resume-item-card b {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .resume-item-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .resume-item-card ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+      font-size: 13px;
+      color: #36455e;
+      line-height: 1.45;
+    }
+    .resume-raw {
+      width: 100%;
+      max-height: 280px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) {
+      .resume-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-shell">
+    <header class="resume-topbar">
+      <a href="/" class="resume-brand-link">
+        <div class="brand-mark">R<span>✦</span></div>
+        <div>
+          <b>RECRUIT<span>IQ</span></b>
+          <small style="display:block;color:var(--muted);font-size:10px;letter-spacing:0.12em">RESUME PROFILE</small>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="userLabel" style="font-size:13px;color:var(--muted);font-weight:600">Loading…</span>
+        <a href="/home" class="btn btn-secondary" style="text-decoration:none">⌂ My Home</a>
+        <a href="/" class="btn btn-secondary" style="text-decoration:none">← Back to Dashboard</a>
+        <button type="button" class="btn-danger" id="logoutResumeBtn">Log out</button>
+      </div>
+    </header>
+
+    <div class="page-heading" style="margin-bottom:20px">
+      <div>
+        <div class="eyebrow">AI RESUME PARSER · OPENROUTER + LANGCHAIN</div>
+        <h1>Upload <span class="accent">Resume.</span></h1>
+        <p>Upload your PDF, DOC, or DOCX resume. RecruitIQ extracts your skills, experience, projects, education, and location into your private profile for future job similarity matching.</p>
+      </div>
+    </div>
+
+    <div id="openRouterBanner" class="resume-banner warn" hidden>
+      <strong>OpenRouter API key not configured yet.</strong>
+      Add your key to <code>OPENROUTER_API_KEY=</code> and <code>OPENROUTER_MODEL=openrouter/free</code> in <code>.env</code> (and ensure <code>langchain-openrouter</code> is installed). You can still upload your resume now and click <b>Re-parse with AI</b> after adding your key.
+    </div>
+
+    <div id="statusBar" class="draft-status-bar" hidden role="status" aria-live="polite">
+      <span class="draft-status-dot"></span>
+      <span class="draft-status-text"></span>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Upload Resume File</h3>
+          <p>Accepted formats: PDF, DOC, DOCX · Max size: 10 MB · Stored privately per account</p>
+        </div>
+        <span class="badge" id="modelBadge">openrouter/free</span>
+      </div>
+
+      <div class="resume-dropzone" id="dropzone">
+        <div style="font-size:28px">📄</div>
+        <h3>Drop your resume here, or click to browse</h3>
+        <p>Uploading a new resume replaces your previous stored resume for this account.</p>
+        <input type="file" id="resumeInput" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+        <button type="button" class="btn btn-secondary" id="browseBtn">Choose PDF / DOC / DOCX</button>
+        <div id="chosenFileWrap" hidden>
+          <span class="resume-file-chosen" id="chosenFileText"></span>
+        </div>
+      </div>
+
+      <div class="resume-actions">
+        <button type="button" class="btn btn-primary" id="uploadBtn" disabled>Upload &amp; Extract Resume</button>
+        <button type="button" class="btn btn-secondary" id="reparseBtn" hidden>↻ Re-parse with AI</button>
+        <button type="button" class="btn-danger" id="deleteBtn" hidden>Delete Resume</button>
+      </div>
+    </section>
+
+    <section class="panel" id="profilePanel" style="margin-top:18px" hidden>
+      <div class="panel-head">
+        <div>
+          <h3>Extracted Resume Profile</h3>
+          <p id="resumeMeta">Saved to database</p>
+        </div>
+        <span class="badge" id="parseStatusBadge">—</span>
+      </div>
+
+      <div id="parseErrorBox" class="resume-banner error" style="margin-top:12px" hidden></div>
+
+      <div class="resume-grid" id="basicInfoGrid"></div>
+
+      <div id="summarySection" style="margin-top:16px" hidden>
+        <h4 style="margin:0 0 6px;font:700 13px Manrope,sans-serif">Professional Summary</h4>
+        <div class="resume-kv"><div id="summaryText"></div></div>
+      </div>
+
+      <div id="skillsSection" style="margin-top:16px" hidden>
+        <h4 style="margin:0 0 8px;font:700 13px Manrope,sans-serif">Skills</h4>
+        <div class="skill-chips" id="skillsChips"></div>
+      </div>
+
+      <div id="preferredRolesSection" style="margin-top:16px" hidden>
+        <h4 style="margin:0 0 8px;font:700 13px Manrope,sans-serif">Target / Preferred Roles</h4>
+        <div class="skill-chips" id="preferredRolesChips"></div>
+      </div>
+
+      <div id="experienceSection" style="margin-top:16px" hidden>
+        <h4 style="margin:0 0 6px;font:700 13px Manrope,sans-serif">Work Experience</h4>
+        <div id="experienceList"></div>
+      </div>
+
+      <div id="projectsSection" style="margin-top:16px" hidden>
+        <h4 style="margin:0 0 6px;font:700 13px Manrope,sans-serif">Projects</h4>
+        <div id="projectsList"></div>
+      </div>
+
+      <div id="educationSection" style="margin-top:16px" hidden>
+        <h4 style="margin:0 0 6px;font:700 13px Manrope,sans-serif">Education</h4>
+        <div id="educationList"></div>
+      </div>
+
+      <div class="resume-grid" style="margin-top:16px">
+        <div id="certsSection" hidden>
+          <h4 style="margin:0 0 8px;font:700 13px Manrope,sans-serif">Certifications</h4>
+          <div class="skill-chips" id="certsChips"></div>
+        </div>
+        <div id="langsSection" hidden>
+          <h4 style="margin:0 0 8px;font:700 13px Manrope,sans-serif">Languages</h4>
+          <div class="skill-chips" id="langsChips"></div>
+        </div>
+      </div>
+
+      <div id="linksSection" style="margin-top:16px" hidden>
+        <h4 style="margin:0 0 8px;font:700 13px Manrope,sans-serif">Links &amp; Profiles</h4>
+        <div id="linksList" style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px"></div>
+      </div>
+
+      <details style="margin-top:18px">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted)">View Extracted Raw Text</summary>
+        <div class="resume-raw" id="rawTextBox"></div>
+      </details>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const esc = (v) =>
+      String(v ?? "—").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[c]));
+
+    function sanitizeHref(url) {
+      if (!url) return null;
+      const raw = String(url).trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      if (/^www\./i.test(raw) || /^[a-z0-9.-]+\.[a-z]{2,}/i.test(raw)) return "https://" + raw;
+      return null;
+    }
+
+    function getCookie(name) {
+      const m = document.cookie.split("; ").find((r) => r.startsWith(name + "="));
+      return m ? decodeURIComponent(m.split("=").slice(1).join("=")) : "";
+    }
+
+    function toast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function setStatus(state, text) {
+      const bar = $("#statusBar");
+      if (!state || state === "idle") {
+        bar.hidden = true;
+        return;
+      }
+      bar.hidden = false;
+      bar.className = `draft-status-bar ${state}`;
+      bar.querySelector(".draft-status-text").textContent = text;
+    }
+
+    function formatSize(bytes) {
+      const n = Number(bytes || 0);
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function readBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const s = String(reader.result || "");
+          const idx = s.indexOf(",");
+          resolve(idx >= 0 ? s.slice(idx + 1) : s);
+        };
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function api(url, opts = {}) {
+      const method = (opts.method || "GET").toUpperCase();
+      const headers = new Headers(opts.headers || {});
+      if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+        const csrf = getCookie("recruitiq_csrf");
+        if (csrf) headers.set("X-CSRF-Token", csrf);
+      }
+      const res = await fetch(url, { ...opts, credentials: "same-origin", headers });
+      if (res.status === 401) {
+        window.location.replace("/login");
+        throw new Error("Authentication required");
+      }
+      const data = await res.json().catch(() => ({ detail: "Unexpected server response" }));
+      if (!res.ok) throw new Error(data.detail || "Request failed");
+      return data;
+    }
+
+    let selectedFile = null;
+
+    function chooseFile(file) {
+      if (!file) return;
+      const lower = (file.name || "").toLowerCase();
+      if (![".pdf", ".doc", ".docx"].some((ext) => lower.endsWith(ext))) {
+        toast("Please choose a PDF, DOC, or DOCX file.");
+        return;
+      }
+      selectedFile = file;
+      $("#chosenFileText").textContent = `${file.name} (${formatSize(file.size)})`;
+      $("#chosenFileWrap").hidden = false;
+      $("#uploadBtn").disabled = false;
+    }
+
+    function renderResume(data) {
+      $("#openRouterBanner").hidden = Boolean(data.openrouter_configured);
+      $("#modelBadge").textContent = data.openrouter_model || "openrouter/free";
+
+      const r = data.resume;
+      const panel = $("#profilePanel");
+      const reparseBtn = $("#reparseBtn");
+      const deleteBtn = $("#deleteBtn");
+
+      if (!r) {
+        panel.hidden = true;
+        reparseBtn.hidden = true;
+        deleteBtn.hidden = true;
+        return;
+      }
+
+      panel.hidden = false;
+      reparseBtn.hidden = false;
+      deleteBtn.hidden = false;
+
+      const modelNote = r.ai_model ? ` · Parsed by ${r.ai_model}` : "";
+      $("#resumeMeta").textContent = `${r.filename} · ${formatSize(r.file_size)} · Updated ${r.updated_at || r.uploaded_at || ""}${modelNote}`;
+      $("#parseStatusBadge").textContent = r.parse_status || "PENDING";
+
+      const errBox = $("#parseErrorBox");
+      if (r.parse_error) {
+        errBox.hidden = false;
+        errBox.className = r.parse_status === "NEEDS_API_KEY" ? "resume-banner warn" : "resume-banner error";
+        errBox.textContent = r.parse_error;
+      } else {
+        errBox.hidden = true;
+      }
+
+      const basics = [
+        ["Full Name", r.full_name],
+        ["Email", r.email],
+        ["Phone", r.phone],
+        ["Location", r.location],
+        ["Total Experience", r.total_experience_years != null ? `${r.total_experience_years} years` : null],
+        ["Work Authorization", r.work_authorization],
+      ];
+      $("#basicInfoGrid").innerHTML = basics
+        .map(([label, val]) => `<div class="resume-kv"><label>${esc(label)}</label><div>${esc(val || "Not extracted yet")}</div></div>`)
+        .join("");
+
+      const toggleSection = (id, show) => { $(id).hidden = !show; };
+
+      toggleSection("#summarySection", Boolean(r.summary));
+      $("#summaryText").textContent = r.summary || "";
+
+      const skills = r.skills || [];
+      toggleSection("#skillsSection", skills.length > 0);
+      $("#skillsChips").innerHTML = skills.map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+
+      const roles = r.preferred_roles || [];
+      toggleSection("#preferredRolesSection", roles.length > 0);
+      $("#preferredRolesChips").innerHTML = roles.map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+
+      const exp = r.experience || [];
+      toggleSection("#experienceSection", exp.length > 0);
+      $("#experienceList").innerHTML = exp
+        .map((e) => `
+          <div class="resume-item-card">
+            <b>${esc(e.role || "Role")} ${e.company ? `· ${esc(e.company)}` : ""}</b>
+            <small>${esc([e.duration, e.location].filter(Boolean).join(" · ") || "—")}</small>
+            ${(e.highlights || []).length ? `<ul>${e.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+          </div>`)
+        .join("");
+
+      const projects = r.projects || [];
+      toggleSection("#projectsSection", projects.length > 0);
+      $("#projectsList").innerHTML = projects
+        .map((p) => `
+          <div class="resume-item-card">
+            <b>${esc(p.name || "Project")}</b>
+            ${p.description ? `<p style="margin:6px 0 0;font-size:13px;color:#36455e">${esc(p.description)}</p>` : ""}
+            ${(p.technologies || []).length ? `<div class="skill-chips" style="margin-top:8px">${p.technologies.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+            ${p.url && sanitizeHref(p.url) ? `<div style="margin-top:6px;font-size:12px"><a href="${esc(sanitizeHref(p.url))}" target="_blank" rel="noopener">${esc(p.url)} ↗</a></div>` : ""}
+          </div>`)
+        .join("");
+
+      const edu = r.education || [];
+      toggleSection("#educationSection", edu.length > 0);
+      $("#educationList").innerHTML = edu
+        .map((ed) => `
+          <div class="resume-item-card">
+            <b>${esc(ed.degree || "Degree")}</b>
+            <small>${esc([ed.institution, ed.year].filter(Boolean).join(" · ") || "—")}</small>
+            ${ed.details ? `<p style="margin:6px 0 0;font-size:12.5px;color:#36455e">${esc(ed.details)}</p>` : ""}
+          </div>`)
+        .join("");
+
+      const certs = r.certifications || [];
+      toggleSection("#certsSection", certs.length > 0);
+      $("#certsChips").innerHTML = certs.map((c) => `<span class="chip">${esc(c)}</span>`).join("");
+
+      const langs = r.languages || [];
+      toggleSection("#langsSection", langs.length > 0);
+      $("#langsChips").innerHTML = langs.map((l) => `<span class="chip">${esc(l)}</span>`).join("");
+
+      const links = r.links || [];
+      toggleSection("#linksSection", links.length > 0);
+      $("#linksList").innerHTML = links
+        .map((lnk) => {
+          const href = sanitizeHref(lnk);
+          return href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(lnk)} ↗</a>` : `<span>${esc(lnk)}</span>`;
+        })
+        .join("");
+
+      $("#rawTextBox").textContent = r.raw_text || "No raw text available.";
+    }
+
+    async function loadResume() {
+      try {
+        const data = await api("/api/resume");
+        renderResume(data);
+      } catch (e) {
+        toast(e.message || "Could not load resume profile.");
+      }
+    }
+
+    $("#browseBtn").onclick = () => $("#resumeInput").click();
+    $("#dropzone").onclick = (e) => {
+      if (e.target.id === "browseBtn") return;
+      $("#resumeInput").click();
+    };
+    $("#resumeInput").onchange = (e) => chooseFile(e.target.files?.[0]);
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      $("#dropzone").addEventListener(evt, (e) => {
+        e.preventDefault();
+        $("#dropzone").classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      $("#dropzone").addEventListener(evt, (e) => {
+        e.preventDefault();
+        $("#dropzone").classList.remove("dragover");
+      });
+    });
+    $("#dropzone").addEventListener("drop", (e) => chooseFile(e.dataTransfer?.files?.[0]));
+
+    $("#uploadBtn").onclick = async () => {
+      if (!selectedFile) return;
+      const btn = $("#uploadBtn");
+      btn.disabled = true;
+      setStatus("started", "Uploading resume and extracting text…");
+      const contTimer = setTimeout(() => {
+        setStatus("continuing", "Parsing resume details with OpenRouter AI…");
+      }, 700);
+      try {
+        const b64 = await readBase64(selectedFile);
+        const res = await api("/api/resume/upload", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            filename: selectedFile.name,
+            content_type: selectedFile.type || "",
+            data_base64: b64,
+          }),
+        });
+        clearTimeout(contTimer);
+        renderResume(res);
+        const st = res.resume?.parse_status;
+        if (st === "COMPLETED") {
+          setStatus("completed", "Resume uploaded and AI extraction completed.");
+          toast("✓ Resume extracted and saved!");
+        } else if (st === "NEEDS_API_KEY") {
+          setStatus("continuing", "Resume saved! Add OPENROUTER_API_KEY in .env to run AI extraction.");
+          toast("Resume saved — configure OPENROUTER_API_KEY to parse with AI.");
+        } else {
+          setStatus("error", `Resume saved, but AI parsing failed: ${res.resume?.parse_error || "Check logs"}`);
+        }
+        selectedFile = null;
+        $("#resumeInput").value = "";
+        $("#chosenFileWrap").hidden = true;
+      } catch (e) {
+        clearTimeout(contTimer);
+        setStatus("error", e.message || "Resume upload failed.");
+        toast(e.message || "Resume upload failed.");
+        btn.disabled = false;
+      }
+    };
+
+    $("#reparseBtn").onclick = async () => {
+      const btn = $("#reparseBtn");
+      btn.disabled = true;
+      setStatus("continuing", "Re-parsing resume with OpenRouter AI…");
+      try {
+        const res = await api("/api/resume/reparse", { method: "POST" });
+        renderResume(res);
+        const st = res.resume?.parse_status;
+        if (st === "COMPLETED") {
+          setStatus("completed", "AI extraction completed successfully.");
+          toast("✓ Resume re-parsed!");
+        } else if (st === "NEEDS_API_KEY") {
+          setStatus("continuing", res.resume?.parse_error || "Add OPENROUTER_API_KEY in .env first.");
+        } else {
+          setStatus("error", res.resume?.parse_error || "AI parsing failed.");
+        }
+      } catch (e) {
+        setStatus("error", e.message || "Could not re-parse resume.");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $("#deleteBtn").onclick = async () => {
+      if (!confirm("Delete your uploaded resume and extracted data?")) return;
+      try {
+        await api("/api/resume", { method: "DELETE" });
+        toast("Resume deleted.");
+        setStatus("idle", "");
+        loadResume();
+      } catch (e) {
+        toast(e.message || "Could not delete resume.");
+      }
+    };
+
+    $("#logoutResumeBtn").onclick = async () => {
+      try {
+        await api("/api/auth/logout", { method: "POST" });
+      } catch {}
+      window.location.replace("/login");
+    };
+
+    (async function init() {
+      try {
+        const res = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (!res.ok) {
+          window.location.replace("/login");
+          return;
+        }
+        const user = await res.json();
+        $("#userLabel").textContent = user.full_name || user.email || "Signed in";
+        loadResume();
+      } catch {
+        window.location.replace("/login");
+      }
+    })();
+  </script>
+</body>
+</html>

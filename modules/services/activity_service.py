@@ -33,6 +33,15 @@ def get_user_lead_status_map(conn: sqlite3.Connection, user_id: int) -> dict[int
     return {int(r["business_lead_id"]): str(r["status"]).upper() for r in rows}
 
 
+def get_user_suppressed_job_ids(conn: sqlite3.Connection, user_id: int) -> set[int]:
+    rows = conn.execute(
+        """SELECT job_id FROM email_suppression
+        WHERE user_id = ? AND job_id IS NOT NULL AND scope = 'JOB'""",
+        (user_id,),
+    ).fetchall()
+    return {int(r["job_id"]) for r in rows}
+
+
 def get_user_suppressed_lead_ids(conn: sqlite3.Connection, user_id: int) -> set[int]:
     rows = conn.execute(
         """SELECT business_lead_id FROM email_suppression
@@ -49,14 +58,18 @@ def filter_jobs_for_user(
     *,
     include_processed: bool = False,
 ) -> list[dict[str, Any]]:
-    """Annotate jobs with user_status and optionally hide processed opportunities."""
+    """Annotate jobs with user_status and optionally hide processed/suppressed opportunities."""
     status_map = get_user_job_status_map(conn, user_id)
+    suppressed_ids = get_user_suppressed_job_ids(conn, user_id)
     filtered: list[dict[str, Any]] = []
     for job in jobs:
         jid = int(job["id"])
         user_status = status_map.get(jid)
         job["user_status"] = user_status
-        if not include_processed and user_status in DEFAULT_HIDDEN_STATUSES:
+        job["is_suppressed"] = jid in suppressed_ids
+        if not include_processed and (
+            user_status in DEFAULT_HIDDEN_STATUSES or jid in suppressed_ids
+        ):
             continue
         filtered.append(job)
     return filtered
@@ -178,7 +191,16 @@ def get_user_activity_feed(
         sql += " ORDER BY a.updated_at DESC, a.activity_id DESC"
         leads = [dict(r) for r in conn.execute(sql, params).fetchall()]
 
-    return {"jobs": jobs, "leads": leads}
+    summary = {
+        "total": len(jobs) + len(leads),
+        "selected": sum(1 for x in jobs + leads if x.get("status") == "SELECTED"),
+        "drafted": sum(1 for x in jobs + leads if x.get("status") == "DRAFTED"),
+        "approved": sum(1 for x in jobs + leads if x.get("status") == "APPROVED"),
+        "sent": sum(1 for x in jobs + leads if x.get("status") == "SENT"),
+        "replied": sum(1 for x in jobs + leads if x.get("status") == "REPLIED"),
+        "completed": sum(1 for x in jobs + leads if x.get("status") in {"SENT", "REPLIED"}),
+    }
+    return {"jobs": jobs, "leads": leads, "summary": summary}
 
 
 def get_user_dashboard_metrics(conn: sqlite3.Connection, user_id: int) -> dict[str, int]:
@@ -199,7 +221,7 @@ def get_user_dashboard_metrics(conn: sqlite3.Connection, user_id: int) -> dict[s
     )
     drafts_pending = int(
         conn.execute(
-            "SELECT COUNT(*) FROM email_drafts WHERE user_id = ? AND status IN ('DRAFT', 'GENERATED', 'EDITED')",
+            "SELECT COUNT(*) FROM email_drafts WHERE user_id = ? AND status = 'DRAFT'",
             (user_id,),
         ).fetchone()[0]
     )

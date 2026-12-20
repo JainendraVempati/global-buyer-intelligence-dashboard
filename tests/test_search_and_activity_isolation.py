@@ -125,3 +125,26 @@ def test_search_history_and_personalized_filtering_isolated(two_user_clients, mo
     assert len(act1["leads"]) == 1
     assert len(act2["jobs"]) == 0
     assert len(act2["leads"]) == 0
+    assert act1["summary"]["selected"] == 1
+    assert act1["summary"]["completed"] == 0
+    assert act2["summary"]["total"] == 0
+
+    # When User 1 drafts & completes (sends) Python Developer (j2), it is hidden from User 1's future searches
+    assert (
+        c1.post(f"/api/jobs/{j2}/activity", headers={"X-CSRF-Token": csrf1}, json={"status": "DRAFTED"}).status_code
+        == 200
+    )
+    assert c1.get("/api/jobs?q=Python").json() == []
+    assert [j["id"] for j in c2.get("/api/jobs?q=Python").json()] == [j2]
+
+    assert (
+        c1.post(f"/api/jobs/{j2}/activity", headers={"X-CSRF-Token": csrf1}, json={"status": "SENT"}).status_code
+        == 200
+    )
+    assert c1.get("/api/jobs?q=Python").json() == []
+    assert [j["id"] for j in c2.get("/api/jobs?q=Python").json()] == [j2]
+
+    act1_after = c1.get("/api/activity").json()
+    assert act1_after["summary"]["sent"] == 1
+    assert act1_after["summary"]["completed"] == 1
+    assert c2.get("/api/activity").json()["summary"]["total"] == 0

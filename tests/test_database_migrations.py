@@ -73,9 +73,11 @@ def test_fresh_database_creates_all_tables_and_indexes(tmp_path):
             (3, "auth_sessions_and_security"),
             (4, "outreach_and_profile_config"),
             (5, "match_validation_results"),
+            (6, "email_draft_attachments"),
+            (7, "user_resumes"),
         ]
         assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 5
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 7
         assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
     finally:
         conn.close()
@@ -89,7 +91,7 @@ def test_migrations_are_idempotent(tmp_path):
         conn.commit()
         assert second_run == []
         count = conn.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]
-        assert count == 5
+        assert count == 7
     finally:
         conn.close()
 

@@ -38,6 +38,8 @@
       <button class="nav-item" data-page="contacts"><i>◎</i><span>Business contacts</span></button>
 
       <div class="nav-caption">MY WORKSPACE</div>
+      <a class="nav-item" href="/home" style="text-decoration:none"><i>⌂</i><span>My home</span><em class="nav-new">NEW</em></a>
+      <a class="nav-item" href="/resume" style="text-decoration:none"><i>▤</i><span>My resume</span></a>
       <button class="nav-item" data-page="search-history"><i>◴</i><span>Search history</span></button>
       <button class="nav-item" data-page="my-activity"><i>★</i><span>My activity</span></button>
       <button class="nav-item" data-page="email-center"><i>✉</i><span>Email center</span></button>
@@ -68,7 +70,29 @@
       <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
       <div class="top-actions">
         <div class="system-pill"><span class="pulse"></span><span id="topStatus">System ready</span></div>
+        <div class="notif-wrap">
+          <button class="icon-btn notif-btn" title="Email reply notifications" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+            <span aria-hidden="true">🔔</span>
+            <span class="notif-badge" id="notifBadge" hidden>0</span>
+          </button>
+          <div class="notif-panel" id="notifPanel" hidden>
+            <div class="notif-panel-head">
+              <div>
+                <b>Email Notifications</b>
+                <small id="notifSub">Checking replies…</small>
+              </div>
+              <div class="notif-head-actions">
+                <button class="text-link" id="syncRepliesBtn" type="button" title="Check Gmail for new replies">↻ Sync</button>
+                <button class="text-link" id="markAllReadBtn" type="button" hidden>Mark read</button>
+              </div>
+            </div>
+            <div class="notif-list" id="notifList">
+              <div class="empty">Loading notifications…</div>
+            </div>
+          </div>
+        </div>
         <button class="icon-btn" title="Refresh data" id="refreshBtn">↻</button>
+        <button class="btn btn-secondary" id="topLogoutBtn" type="button" style="padding:7px 12px;font-size:11.5px">Log out</button>
         <div class="top-avatar profile-clickable" id="topAvatarBtn" title="Account &amp; Profile">RI</div>
       </div>
     </header>
@@ -611,8 +635,23 @@
             <button class="primary-btn" id="generateSelectedDraftsBtn">Generate Email Drafts</button>
           </div>
         </div>
+        <div class="draft-status-bar" id="myActivityDraftStatus" hidden role="status" aria-live="polite">
+          <span class="draft-status-dot"></span>
+          <span class="draft-status-text"></span>
+        </div>
+        <div class="stats-grid five-col" style="margin-bottom:16px">
+          <article class="stat-card"><strong id="actSelectedCount">0</strong><h4>Selected</h4><p>Ready to draft</p></article>
+          <article class="stat-card"><strong id="actDraftedCount">0</strong><h4>Drafted</h4><p>Pending approval</p></article>
+          <article class="stat-card"><strong id="actApprovedCount">0</strong><h4>Approved</h4><p>Ready to send</p></article>
+          <article class="stat-card"><strong id="actSentCount">0</strong><h4>Completed (Sent)</h4><p>Outreach delivered</p></article>
+          <article class="stat-card"><strong id="actRepliedCount">0</strong><h4>Replied</h4><p>Responses received</p></article>
+        </div>
+        <div class="notice" style="margin-bottom:16px">
+          <span>ⓘ</span>
+          <p>Opportunities you have selected, drafted, approved, sent, or replied to are automatically hidden from your default search results and remain strictly private to your account.</p>
+        </div>
         <div class="panel">
-          <div class="panel-head"><div><h3>Selected &amp; Processed Jobs</h3></div></div>
+          <div class="panel-head"><div><h3>Selected &amp; Processed Jobs</h3><p>Shows completion state for every recruitment activity</p></div></div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Job Title</th><th>Company</th><th>Location</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead>
@@ -621,7 +660,7 @@
           </div>
         </div>
         <div class="panel" style="margin-top:16px">
-          <div class="panel-head"><div><h3>Selected &amp; Processed B2B Leads</h3></div></div>
+          <div class="panel-head"><div><h3>Selected &amp; Processed B2B Leads</h3><p>Shows completion state for every B2B outreach activity</p></div></div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Business</th><th>Role</th><th>Location</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead>
@@ -639,9 +678,14 @@
             <p class="sub">Review Qwen drafts, approve emails, connect Gmail, and track replies &amp; follow-ups.</p>
           </div>
           <div class="head-actions">
+            <button class="secondary-btn" id="syncRepliesEmailCenterBtn">↻ Check Replies</button>
             <button class="secondary-btn" id="connectGmailBtn">Connect Gmail</button>
             <button class="secondary-btn" id="refreshEmailCenter">↻ Refresh</button>
           </div>
+        </div>
+        <div class="draft-status-bar" id="emailCenterDraftStatus" hidden role="status" aria-live="polite">
+          <span class="draft-status-dot"></span>
+          <span class="draft-status-text"></span>
         </div>
         <div class="panel">
           <div class="panel-head"><div><h3>Connected Gmail Accounts</h3></div></div>
@@ -675,6 +719,10 @@
   </main>
 </div>
 
+<div class="draft-floating-pill" id="draftFloatingPill" hidden role="status" aria-live="polite">
+  <span class="draft-status-dot"></span>
+  <span class="draft-status-text"></span>
+</div>
 <div class="toast" id="toast"></div>
 <div class="modal-backdrop" id="detailModal">
   <div class="modal">

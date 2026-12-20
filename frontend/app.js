@@ -1203,6 +1203,12 @@ async function openProfileModal() {
 
 $("#sidebarProfileBtn")?.addEventListener("click", openProfileModal);
 $("#topAvatarBtn")?.addEventListener("click", openProfileModal);
+$("#topLogoutBtn")?.addEventListener("click", async () => {
+  try {
+    await authFetch("/api/auth/logout", { method: "POST" });
+  } catch {}
+  window.location.replace("/login");
+});
 
 async function loadSearchHistory() {
   const body = $("#searchHistoryBody");
@@ -1227,14 +1233,302 @@ async function loadSearchHistory() {
   }
 }
 
+function activityStatusLabel(status) {
+  const s = String(status || "").toUpperCase();
+  if (s === "SENT") return "✓ Completed · Sent";
+  if (s === "REPLIED") return "✓ Completed · Replied";
+  if (s === "APPROVED") return "Approved · Ready";
+  if (s === "DRAFTED") return "Draft Created";
+  if (s === "SELECTED") return "Selected";
+  if (s === "FOLLOWUP") return "Follow-up Pending";
+  if (s === "DISMISSED") return "Dismissed";
+  return s || "—";
+}
+
+function activityActionButton(item, type) {
+  const s = String(item.status || "").toUpperCase();
+  if (s === "SENT" || s === "REPLIED") {
+    return `<button class="secondary-btn view-email-center-btn">View Sent</button>`;
+  }
+  if (s === "DRAFTED" || s === "APPROVED") {
+    return `<button class="secondary-btn view-email-center-btn">${s === "APPROVED" ? "Send in Email Center" : "Open Draft"}</button>`;
+  }
+  if (s === "DISMISSED") {
+    return `<span style="color:var(--muted);font-size:12px">Dismissed</span>`;
+  }
+  return `<button class="secondary-btn gen-one-draft" data-type="${type}" data-id="${item.activity_id}">Draft Email</button>`;
+}
+
+let draftContinueTimer = null;
+let draftHideTimer = null;
+let notificationsCache = null;
+
+function setDraftingStatus(state, message) {
+  const targets = [
+    $("#myActivityDraftStatus"),
+    $("#emailCenterDraftStatus"),
+    $("#draftFloatingPill"),
+  ].filter(Boolean);
+
+  clearTimeout(draftHideTimer);
+  if (state === "idle") {
+    targets.forEach((el) => {
+      el.hidden = true;
+      el.classList.remove("started", "continuing", "completed", "error");
+    });
+    return;
+  }
+
+  targets.forEach((el) => {
+    el.hidden = false;
+    el.classList.remove("started", "continuing", "completed", "error");
+    el.classList.add(state);
+    const textEl = el.querySelector(".draft-status-text");
+    if (textEl) textEl.textContent = message;
+  });
+
+  if (state === "completed" || state === "error") {
+    draftHideTimer = setTimeout(() => {
+      const pill = $("#draftFloatingPill");
+      if (pill) pill.hidden = true;
+    }, 8000);
+  }
+}
+
+function beginDraftingIndicator(label = "") {
+  clearTimeout(draftContinueTimer);
+  setDraftingStatus("started", label ? `Drafting started (${label})…` : "Drafting started…");
+  draftContinueTimer = setTimeout(() => {
+    setDraftingStatus("continuing", label ? `Drafting is continuing (${label})…` : "Drafting is continuing…");
+  }, 650);
+}
+
+function finishDraftingIndicator(ok, message) {
+  clearTimeout(draftContinueTimer);
+  draftContinueTimer = null;
+  setDraftingStatus(ok ? "completed" : "error", message);
+}
+
+function formatFileSize(bytes) {
+  const n = Number(bytes || 0);
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const raw = String(reader.result || "");
+      const idx = raw.indexOf(",");
+      resolve(idx >= 0 ? raw.slice(idx + 1) : raw);
+    };
+    reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function loadNotifications() {
+  const badge = $("#notifBadge");
+  const sub = $("#notifSub");
+  const list = $("#notifList");
+  const markAllBtn = $("#markAllReadBtn");
+  if (!list) return;
+
+  try {
+    const data = await api("/api/email/notifications");
+    notificationsCache = data;
+    const replied = data.replied || [];
+    const noResponse = data.no_response || [];
+    const unread = Number(data.unread_count || 0);
+
+    if (badge) {
+      if (unread > 0) {
+        badge.hidden = false;
+        badge.textContent = unread > 99 ? "99+" : String(unread);
+      } else {
+        badge.hidden = true;
+      }
+    }
+
+    if (markAllBtn) {
+      markAllBtn.hidden = unread === 0;
+    }
+
+    if (data.mode === "REPLIES" && replied.length) {
+      if (sub) sub.textContent = `${replied.length} repl${replied.length === 1 ? "y" : "ies"} received${unread ? ` · ${unread} unread` : ""}`;
+      list.innerHTML = replied
+        .map(
+          (item) => `
+          <div class="notif-item replied ${item.is_read ? "" : "unread"}" data-reply-id="${item.reply_id}">
+            <div class="notif-item-top">
+              <b>${esc(item.recipient_name)}</b>
+              <span class="badge">${esc(item.reply_category || "REPLIED")}</span>
+            </div>
+            <div class="notif-item-meta">${esc(item.recipient_email)} · ${esc(item.subject || "(No subject)")}</div>
+            <div class="notif-item-snippet">${esc(item.reply_snippet || "Reply received.")}</div>
+            <div class="notif-item-meta">${esc(item.received_at || "")}</div>
+          </div>`
+        )
+        .join("");
+
+      $$("[data-reply-id]").forEach((el) => {
+        el.onclick = async () => {
+          const rid = Number(el.dataset.replyId);
+          const item = replied.find((x) => Number(x.reply_id) === rid);
+          if (item && !item.is_read) {
+            try {
+              await api(`/api/email/notifications/${rid}/read`, { method: "POST" });
+            } catch {}
+          }
+          const panel = $("#notifPanel");
+          const btn = $("#notifBtn");
+          if (panel) panel.hidden = true;
+          if (btn) btn.setAttribute("aria-expanded", "false");
+          if (item) openReplyNotificationModal(item);
+          loadNotifications();
+        };
+      });
+    } else if (noResponse.length) {
+      if (sub) sub.textContent = `${noResponse.length} sent · No replies yet`;
+      list.innerHTML = noResponse
+        .map(
+          (item) => `
+          <div class="notif-item">
+            <div class="notif-item-top">
+              <b>${esc(item.recipient_name)}</b>
+            </div>
+            <div class="notif-no-response">No response</div>
+            <div class="notif-item-meta">${esc(item.recipient_email)} · ${esc(item.subject || "(No subject)")}</div>
+          </div>`
+        )
+        .join("");
+    } else {
+      if (sub) sub.textContent = "No emails sent yet";
+      list.innerHTML = '<div class="empty">No emails sent yet. Send an email to track replies here.</div>';
+    }
+  } catch (e) {
+    if (sub) sub.textContent = "Unable to load notifications";
+    list.innerHTML = `<div class="empty">${esc(e.message || "Failed to load notifications.")}</div>`;
+  }
+}
+
+function openReplyNotificationModal(item) {
+  $("#modalEyebrow").textContent = `REPLY RECEIVED · ${item.reply_category || "REPLIED"}`;
+  $("#modalTitle").textContent = item.subject || "Email Reply";
+  $("#modalBody").innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-item"><label>From</label><div>${esc(item.recipient_name)}</div></div>
+      <div class="detail-item"><label>Email</label><div>${esc(item.recipient_email)}</div></div>
+      <div class="detail-item"><label>Received At</label><div>${esc(item.received_at || "—")}</div></div>
+      <div class="detail-item"><label>Classification</label><div><span class="badge">${esc(item.reply_category || "REPLIED")}</span></div></div>
+    </div>
+    <h3 class="detail-section">Replied Email</h3>
+    <div class="evidence-box">
+      <p>${esc(item.reply_snippet || "No preview text available.")}</p>
+    </div>
+    <div class="profile-actions" style="margin-top:12px">
+      <button type="button" class="primary-btn" id="openEmailCenterFromNotif">Open Email Center</button>
+    </div>
+  `;
+  $("#detailModal").classList.add("show");
+  $("#openEmailCenterFromNotif")?.addEventListener("click", () => {
+    $("#detailModal").classList.remove("show");
+    nav("email-center");
+  });
+}
+
+async function syncGmailRepliesNow() {
+  const btn1 = $("#syncRepliesBtn");
+  const btn2 = $("#syncRepliesEmailCenterBtn");
+  if (btn1) btn1.disabled = true;
+  if (btn2) {
+    btn2.disabled = true;
+    btn2.textContent = "Checking…";
+  }
+  try {
+    const res = await api("/api/email/notifications/sync", { method: "POST" });
+    const added = Number(res.new_replies || 0);
+    const errs = res.errors || [];
+    if (added > 0) {
+      toast(`✓ ${added} new repl${added === 1 ? "y" : "ies"} found!` + (errs.length ? ` (${errs.length} thread error${errs.length === 1 ? "" : "s"})` : ""));
+    } else if (errs.length) {
+      toast(`Could not sync ${errs.length} Gmail thread(s): ${errs[0]}`);
+    } else {
+      toast(`Checked ${res.checked_threads || 0} thread(s) · No new replies.`);
+    }
+    await loadNotifications();
+    if ($("#page-email-center")?.classList.contains("active")) {
+      await loadEmailCenter();
+    }
+  } catch (e) {
+    toast(e.message || "Could not check Gmail replies.");
+  } finally {
+    if (btn1) btn1.disabled = false;
+    if (btn2) {
+      btn2.disabled = false;
+      btn2.textContent = "↻ Check Replies";
+    }
+  }
+}
+
+$("#notifBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const panel = $("#notifPanel");
+  const btn = $("#notifBtn");
+  if (!panel || !btn) return;
+  const nextHidden = !panel.hidden;
+  panel.hidden = nextHidden;
+  btn.setAttribute("aria-expanded", String(!nextHidden));
+  if (!nextHidden) loadNotifications();
+});
+
+$("#notifPanel")?.addEventListener("click", (e) => e.stopPropagation());
+
+document.addEventListener("click", () => {
+  const panel = $("#notifPanel");
+  const btn = $("#notifBtn");
+  if (panel && !panel.hidden) {
+    panel.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+});
+
+$("#syncRepliesBtn")?.addEventListener("click", syncGmailRepliesNow);
+$("#syncRepliesEmailCenterBtn")?.addEventListener("click", syncGmailRepliesNow);
+$("#markAllReadBtn")?.addEventListener("click", async () => {
+  try {
+    await api("/api/email/notifications/read-all", { method: "POST" });
+    await loadNotifications();
+  } catch (e) {
+    toast(e.message || "Could not mark notifications read.");
+  }
+});
+
 async function loadMyActivity() {
   const jobBody = $("#myJobActivityBody");
   const leadBody = $("#myLeadActivityBody");
   if (!jobBody || !leadBody) return;
   const status = $("#myActivityStatus")?.value || "ALL";
-  const data = await api(`/api/activity?status=${encodeURIComponent(status)}`);
+  let data;
+  try {
+    data = await api(`/api/activity?status=${encodeURIComponent(status)}`);
+  } catch (e) {
+    toast(e.message || "Could not load activity.");
+    jobBody.innerHTML = `<tr><td colspan="6" class="empty">${esc(e.message || "Failed to load activity.")}</td></tr>`;
+    leadBody.innerHTML = `<tr><td colspan="6" class="empty">${esc(e.message || "Failed to load activity.")}</td></tr>`;
+    return;
+  }
   const jobs = data.jobs || [];
   const leads = data.leads || [];
+  const sum = data.summary || {};
+
+  if ($("#actSelectedCount")) $("#actSelectedCount").textContent = sum.selected ?? 0;
+  if ($("#actDraftedCount")) $("#actDraftedCount").textContent = sum.drafted ?? 0;
+  if ($("#actApprovedCount")) $("#actApprovedCount").textContent = sum.approved ?? 0;
+  if ($("#actSentCount")) $("#actSentCount").textContent = sum.sent ?? 0;
+  if ($("#actRepliedCount")) $("#actRepliedCount").textContent = sum.replied ?? 0;
 
   jobBody.innerHTML = jobs.length
     ? jobs
@@ -1243,9 +1537,9 @@ async function loadMyActivity() {
             <td><b>${esc(j.job_title)}</b></td>
             <td>${esc(j.company_name)}</td>
             <td>${esc(listText(j.location))}</td>
-            <td><span class="badge">${esc(j.status)}</span></td>
+            <td><span class="badge">${esc(activityStatusLabel(j.status))}</span></td>
             <td>${esc(j.updated_at)}</td>
-            <td><button class="secondary-btn gen-one-draft" data-type="JOB" data-id="${j.activity_id}">Draft Email</button></td>
+            <td>${activityActionButton(j, "JOB")}</td>
           </tr>`
         )
         .join("")
@@ -1258,29 +1552,49 @@ async function loadMyActivity() {
             <td><b>${esc(l.business_name)}</b></td>
             <td>${esc(l.business_role || l.lead_classification)}</td>
             <td>${esc(listText(l.location))}</td>
-            <td><span class="badge">${esc(l.status)}</span></td>
+            <td><span class="badge">${esc(activityStatusLabel(l.status))}</span></td>
             <td>${esc(l.updated_at)}</td>
-            <td><button class="secondary-btn gen-one-draft" data-type="LEAD" data-id="${l.activity_id}">Draft Email</button></td>
+            <td>${activityActionButton(l, "LEAD")}</td>
           </tr>`
         )
         .join("")
     : '<tr><td colspan="6" class="empty">No B2B lead activity yet.</td></tr>';
 
+  $$(".view-email-center-btn").forEach((btn) => {
+    btn.onclick = () => nav("email-center");
+  });
+
   $$(".gen-one-draft").forEach((btn) => {
     btn.onclick = async () => {
-      const type = btn.dataset.type;
-      const id = Number(btn.dataset.id);
-      const emailType = type === "JOB" ? "RECRUITER_OUTREACH" : "B2B_BUYER_OUTREACH";
-      const res = await api("/api/email/drafts/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ activity_type: type, activity_ids: [id], email_type: emailType }),
-      });
-      if ((res.missing_email || []).length) {
-        toast("Contact email is missing for this record (MISSING_EMAIL).");
-      } else {
-        toast(`Generated ${(res.drafts || []).length} draft(s).`);
-        nav("email-center");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Drafting…";
+      beginDraftingIndicator("1 email");
+      try {
+        const type = btn.dataset.type;
+        const id = Number(btn.dataset.id);
+        const emailType = type === "JOB" ? "RECRUITER_OUTREACH" : "B2B_BUYER_OUTREACH";
+        const res = await api("/api/email/drafts/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ activity_type: type, activity_ids: [id], email_type: emailType }),
+        });
+        if ((res.missing_email || []).length) {
+          finishDraftingIndicator(false, "Drafting skipped: contact email is missing.");
+          toast("Contact email is missing for this record (MISSING_EMAIL).");
+        } else {
+          const count = (res.drafts || []).length;
+          finishDraftingIndicator(true, `Drafting completed (${count} draft ready)`);
+          toast(`✓ Drafting completed! (${count} generated)`);
+          loadDashboard();
+          nav("email-center");
+        }
+      } catch (e) {
+        finishDraftingIndicator(false, `Drafting failed: ${e.message || "Error generating draft"}`);
+        toast(e.message || "Could not generate email draft.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
       }
     };
   });
@@ -1292,11 +1606,19 @@ async function loadEmailCenter() {
   const sentBody = $("#sentEmailsBody");
   if (!accList || !draftsBody || !sentBody) return;
 
-  const [accData, draftData, sentData] = await Promise.all([
-    api("/api/email/accounts"),
-    api("/api/email/drafts"),
-    api("/api/email/sent"),
-  ]);
+  let accData, draftData, sentData;
+  try {
+    [accData, draftData, sentData] = await Promise.all([
+      api("/api/email/accounts"),
+      api("/api/email/drafts"),
+      api("/api/email/sent"),
+    ]);
+  } catch (e) {
+    toast(e.message || "Could not load Email Center.");
+    draftsBody.innerHTML = `<tr><td colspan="5" class="empty">${esc(e.message || "Failed to load drafts.")}</td></tr>`;
+    sentBody.innerHTML = `<tr><td colspan="5" class="empty">${esc(e.message || "Failed to load sent emails.")}</td></tr>`;
+    return;
+  }
 
   const accounts = (accData.items || []).filter((a) => a.connection_status === "CONNECTED");
   accList.innerHTML = accounts.length
@@ -1313,51 +1635,99 @@ async function loadEmailCenter() {
   const drafts = draftData.items || [];
   draftsBody.innerHTML = drafts.length
     ? drafts
-        .map(
-          (d) => `<tr>
-            <td>${esc(d.recipient_email || "MISSING_EMAIL")}</td>
+        .map((d) => {
+          const statusLabel =
+            d.status === "SENT"
+              ? "✓ Completed · SENT"
+              : d.draft_stage === "REJECTED"
+              ? "REJECTED"
+              : d.status;
+          const recipientDisplay = d.recipient_name
+            ? `<b>${esc(d.recipient_name)}</b><br><small>${esc(d.recipient_email || "MISSING_EMAIL")}</small>`
+            : esc(d.recipient_email || "MISSING_EMAIL");
+          return `<tr>
+            <td>${recipientDisplay}</td>
             <td><b>${esc(d.subject)}</b></td>
             <td>${esc(d.email_type || d.activity_type)}</td>
-            <td><span class="badge">${esc(d.status)}</span></td>
+            <td><span class="badge">${esc(statusLabel)}</span></td>
             <td>
-              <button class="secondary-btn edit-draft-btn" data-id="${d.draft_id}">Review / Edit</button>
+              <button class="secondary-btn edit-draft-btn" data-id="${d.draft_id}">${d.status === "SENT" ? "View" : "Review / Edit"}</button>
             </td>
-          </tr>`
-        )
+          </tr>`;
+        })
         .join("")
     : '<tr><td colspan="5" class="empty">No drafts yet.</td></tr>';
 
   const sent = sentData.items || [];
   sentBody.innerHTML = sent.length
     ? sent
-        .map(
-          (o) => `<tr>
-            <td>${esc(o.recipient_email)}</td>
+        .map((o) => {
+          const recipientDisplay = o.recipient_name
+            ? `<b>${esc(o.recipient_name)}</b><br><small>${esc(o.recipient_email)}</small>`
+            : esc(o.recipient_email);
+          const replyCell =
+            o.reply_status && o.reply_status !== "NONE"
+              ? `<span class="badge">${esc(o.reply_status)}</span>${o.reply_snippet ? `<div class="sent-reply-preview" title="${esc(o.reply_snippet)}">${esc(o.reply_snippet)}</div>` : ""}`
+              : `<span class="notif-no-response" style="margin-top:0">No response</span>`;
+          return `<tr>
+            <td>${recipientDisplay}</td>
             <td><b>${esc(o.subject)}</b></td>
             <td><span class="badge">${esc(o.delivery_status)}</span></td>
-            <td>${esc(o.reply_status)}</td>
+            <td>${replyCell}</td>
             <td>${esc(o.sent_at)}</td>
-          </tr>`
-        )
+          </tr>`;
+        })
         .join("")
     : '<tr><td colspan="5" class="empty">No sent emails yet.</td></tr>';
 
   $$(".disconnect-acc-btn").forEach((btn) => {
     btn.onclick = async () => {
-      await api(`/api/email/accounts/${btn.dataset.id}`, { method: "DELETE" });
-      toast("Gmail account disconnected.");
-      loadEmailCenter();
+      try {
+        await api(`/api/email/accounts/${btn.dataset.id}`, { method: "DELETE" });
+        toast("Gmail account disconnected.");
+        loadEmailCenter();
+      } catch (e) {
+        toast(e.message || "Could not disconnect account.");
+      }
     };
   });
 
   $$(".edit-draft-btn").forEach((btn) => {
     btn.onclick = () => openDraftModal(Number(btn.dataset.id), accounts);
   });
+
+  loadNotifications();
+}
+
+function renderDraftAttachmentsHtml(attachments, isSent) {
+  if (!attachments || !attachments.length) {
+    return isSent
+      ? '<div class="muted-inline" style="margin-top:8px;font-size:11.5px">No files attached.</div>'
+      : '<div class="muted-inline" style="margin-top:8px;font-size:11.5px">No attachments added yet. You can attach images, PDFs, DOCs, or any file.</div>';
+  }
+  return `<div class="attachment-list">${attachments
+    .map(
+      (a) => `<span class="attachment-chip">
+        <span>${a.attachment_kind === "IMAGE" ? "🖼" : "📄"}</span>
+        <b>${esc(a.filename)}</b>
+        <small>${esc(formatFileSize(a.file_size))}</small>
+        ${isSent ? "" : `<button type="button" class="attachment-remove" data-att-id="${a.attachment_id}" title="Remove attachment">×</button>`}
+      </span>`
+    )
+    .join("")}</div>`;
 }
 
 async function openDraftModal(draftId, accounts) {
-  const d = await api(`/api/email/drafts/${draftId}`);
-  $("#modalEyebrow").textContent = "EMAIL DRAFT REVIEW";
+  let d;
+  try {
+    d = await api(`/api/email/drafts/${draftId}`);
+  } catch (e) {
+    toast(e.message || "Could not load draft.");
+    return;
+  }
+  const isSent = d.status === "SENT";
+  const attachments = d.attachments || [];
+  $("#modalEyebrow").textContent = isSent ? "COMPLETED EMAIL (SENT)" : "EMAIL DRAFT REVIEW";
   $("#modalTitle").textContent = d.subject || "Draft";
   const accountOptions = (accounts || [])
     .map((a) => `<option value="${a.account_id}">${esc(a.email_address)}</option>`)
@@ -1366,113 +1736,259 @@ async function openDraftModal(draftId, accounts) {
   $("#modalBody").innerHTML = `
     <form id="draftEditForm">
       <div class="profile-form-grid">
-        <label style="grid-column:1/-1">Recipient Email<input type="email" id="draftRecipient" value="${esc(d.recipient_email || "")}" required></label>
-        <label style="grid-column:1/-1">Subject<input type="text" id="draftSubject" value="${esc(d.subject || "")}" required></label>
-        <label style="grid-column:1/-1">Body<textarea id="draftBody" rows="8" style="border:1px solid var(--line);border-radius:8px;padding:8px">${esc(d.body || "")}</textarea></label>
+        <label style="grid-column:1/-1">Recipient Email<input type="email" id="draftRecipient" value="${esc(d.recipient_email || "")}" ${isSent ? "readonly" : "required"}></label>
+        <label style="grid-column:1/-1">Subject<input type="text" id="draftSubject" value="${esc(d.subject || "")}" ${isSent ? "readonly" : "required"}></label>
+        <label style="grid-column:1/-1">Body<textarea id="draftBody" rows="8" ${isSent ? "readonly" : ""}>${esc(d.body || "")}</textarea></label>
       </div>
+
+      <div class="draft-attachments-box">
+        <div class="draft-attachments-head">
+          <span>Attachments (${attachments.length})</span>
+          ${isSent
+            ? ""
+            : `<div class="draft-attach-actions">
+                <button type="button" class="attach-btn" id="addImageBtn">🖼 Add Image</button>
+                <button type="button" class="attach-btn" id="addFileBtn">📎 Add Doc / PDF / File</button>
+                <input type="file" id="imageFileInput" accept="image/*" multiple hidden>
+                <input type="file" id="docFileInput" accept=".pdf,.doc,.docx,.txt,.csv,.xls,.xlsx,.ppt,.pptx,.zip,*/*" multiple hidden>
+              </div>`}
+        </div>
+        <div id="draftAttachmentsList">${renderDraftAttachmentsHtml(attachments, isSent)}</div>
+      </div>
+
       <div class="profile-actions">
-        <button type="submit" class="secondary-btn">Save Changes</button>
-        <button type="button" class="primary-btn" id="approveDraftBtn">Approve Draft</button>
-        ${accountOptions && d.status === "APPROVED" ? `<select id="sendAccountSelect">${accountOptions}</select><button type="button" class="primary-btn" id="sendDraftBtn">Send via Gmail</button>` : ""}
+        ${isSent
+          ? `<span class="badge">✓ Activity completed · Sent ${esc(d.sent_at || "")}</span>`
+          : `<button type="submit" class="secondary-btn">Save Changes</button>
+             <button type="button" class="primary-btn" id="approveDraftBtn">Approve Draft</button>
+             ${d.status === "APPROVED"
+               ? accountOptions
+                 ? `<select id="sendAccountSelect">${accountOptions}</select><button type="button" class="primary-btn" id="sendDraftBtn">Send via Gmail</button>`
+                 : `<span class="muted-inline" style="font-size:12px">Connect a Gmail account in Email Center to send this approved draft.</span>`
+               : ""}`}
       </div>
     </form>
   `;
   $("#detailModal").classList.add("show");
 
+  if (isSent) return;
+
+  async function refreshAttachmentList() {
+    const res = await api(`/api/email/drafts/${draftId}/attachments`);
+    const items = res.items || [];
+    const headSpan = $(".draft-attachments-head > span");
+    if (headSpan) headSpan.textContent = `Attachments (${items.length})`;
+    const container = $("#draftAttachmentsList");
+    if (container) container.innerHTML = renderDraftAttachmentsHtml(items, false);
+    bindAttachmentRemoveButtons();
+  }
+
+  function bindAttachmentRemoveButtons() {
+    $$(".attachment-remove").forEach((btn) => {
+      btn.onclick = async () => {
+        try {
+          await api(`/api/email/drafts/${draftId}/attachments/${btn.dataset.attId}`, {
+            method: "DELETE",
+          });
+          toast("Attachment removed.");
+          await refreshAttachmentList();
+        } catch (err) {
+          toast(err.message || "Could not remove attachment.");
+        }
+      };
+    });
+  }
+
+  async function uploadFiles(fileList, kind) {
+    const files = [...(fileList || [])];
+    if (!files.length) return;
+    let uploaded = 0;
+    for (const file of files) {
+      try {
+        const b64 = await readFileAsBase64(file);
+        await api(`/api/email/drafts/${draftId}/attachments`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            filename: file.name,
+            content_type: file.type || "application/octet-stream",
+            data_base64: b64,
+            attachment_kind: kind,
+          }),
+        });
+        uploaded += 1;
+      } catch (err) {
+        toast(`Failed to attach ${file.name}: ${err.message}`);
+      }
+    }
+    if (uploaded) {
+      toast(`✓ Attached ${uploaded} file${uploaded === 1 ? "" : "s"}.`);
+      await refreshAttachmentList();
+    }
+  }
+
+  bindAttachmentRemoveButtons();
+
+  $("#addImageBtn")?.addEventListener("click", () => $("#imageFileInput")?.click());
+  $("#addFileBtn")?.addEventListener("click", () => $("#docFileInput")?.click());
+
+  $("#imageFileInput")?.addEventListener("change", async (e) => {
+    await uploadFiles(e.target.files, "IMAGE");
+    e.target.value = "";
+  });
+
+  $("#docFileInput")?.addEventListener("change", async (e) => {
+    await uploadFiles(e.target.files, "FILE");
+    e.target.value = "";
+  });
+
   $("#draftEditForm").onsubmit = async (e) => {
     e.preventDefault();
-    await api(`/api/email/drafts/${draftId}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        recipient_email: $("#draftRecipient").value.trim(),
-        subject: $("#draftSubject").value.trim(),
-        body: $("#draftBody").value,
-      }),
-    });
-    toast("Draft saved.");
-    loadEmailCenter();
+    try {
+      await api(`/api/email/drafts/${draftId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recipient_email: $("#draftRecipient").value.trim(),
+          subject: $("#draftSubject").value.trim(),
+          body: $("#draftBody").value,
+        }),
+      });
+      toast("✓ Draft saved.");
+      loadEmailCenter();
+    } catch (err) {
+      toast(err.message || "Could not save draft.");
+    }
   };
 
-  $("#approveDraftBtn").onclick = async () => {
-    await api(`/api/email/drafts/${draftId}/approve`, { method: "POST" });
-    toast("Draft approved.");
-    openDraftModal(draftId, accounts);
-    loadEmailCenter();
-  };
+  $("#approveDraftBtn")?.addEventListener("click", async () => {
+    try {
+      // Save any pending edits before approving so nothing is lost
+      await api(`/api/email/drafts/${draftId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recipient_email: $("#draftRecipient").value.trim(),
+          subject: $("#draftSubject").value.trim(),
+          body: $("#draftBody").value,
+        }),
+      });
+      await api(`/api/email/drafts/${draftId}/approve`, { method: "POST" });
+      toast("✓ Draft approved and ready to send.");
+      openDraftModal(draftId, accounts);
+      loadEmailCenter();
+      loadDashboard();
+    } catch (err) {
+      toast(err.message || "Could not approve draft.");
+    }
+  });
 
   $("#sendDraftBtn")?.addEventListener("click", async () => {
-    const accountId = Number($("#sendAccountSelect").value);
-    await api(`/api/email/drafts/${draftId}/send`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ account_id: accountId }),
-    });
-    toast("Email sent.");
-    $("#detailModal").classList.remove("show");
-    loadEmailCenter();
+    try {
+      const accountId = Number($("#sendAccountSelect").value);
+      await api(`/api/email/drafts/${draftId}/send`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ account_id: accountId }),
+      });
+      toast("✓ Activity completed! Email sent.");
+      $("#detailModal").classList.remove("show");
+      loadEmailCenter();
+      loadDashboard();
+      loadNotifications();
+    } catch (err) {
+      toast(err.message || "Failed to send email.");
+    }
   });
 }
 
 $("#selectJobsForOutreach")?.addEventListener("click", async () => {
   const ids = [...selectedJobIds];
   if (!ids.length) return toast("Check at least one job card first.");
-  for (const id of ids) {
-    await api(`/api/jobs/${id}/activity`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: "SELECTED" }),
-    });
+  try {
+    for (const id of ids) {
+      await api(`/api/jobs/${id}/activity`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "SELECTED" }),
+      });
+    }
+    selectedJobIds.clear();
+    toast(`${ids.length} job(s) saved to My Activity.`);
+    nav("my-activity");
+  } catch (e) {
+    toast(e.message || "Could not save selected jobs.");
   }
-  selectedJobIds.clear();
-  toast(`${ids.length} job(s) saved to My Activity.`);
-  nav("my-activity");
 });
 
 $("#selectLeadsForOutreach")?.addEventListener("click", async () => {
   const ids = [...selectedLeadIds];
   if (!ids.length) return toast("Check at least one business lead card first.");
-  for (const id of ids) {
-    await api(`/api/leads/${id}/activity`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: "SELECTED" }),
-    });
+  try {
+    for (const id of ids) {
+      await api(`/api/leads/${id}/activity`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "SELECTED" }),
+      });
+    }
+    selectedLeadIds.clear();
+    toast(`${ids.length} lead(s) saved to My Activity.`);
+    nav("my-activity");
+  } catch (e) {
+    toast(e.message || "Could not save selected leads.");
   }
-  selectedLeadIds.clear();
-  toast(`${ids.length} lead(s) saved to My Activity.`);
-  nav("my-activity");
 });
 
 $("#generateSelectedDraftsBtn")?.addEventListener("click", async () => {
-  const data = await api("/api/activity?status=SELECTED");
-  const jobActIds = (data.jobs || []).map((j) => j.activity_id);
-  const leadActIds = (data.leads || []).map((l) => l.activity_id);
-  if (!jobActIds.length && !leadActIds.length) {
-    return toast("No SELECTED opportunities found in My Activity.");
+  const btn = $("#generateSelectedDraftsBtn");
+  try {
+    const data = await api("/api/activity?status=SELECTED");
+    const jobActIds = (data.jobs || []).map((j) => j.activity_id);
+    const leadActIds = (data.leads || []).map((l) => l.activity_id);
+    if (!jobActIds.length && !leadActIds.length) {
+      return toast("No SELECTED opportunities found in My Activity.");
+    }
+    const total = jobActIds.length + leadActIds.length;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Drafting…";
+    }
+    beginDraftingIndicator(`${total} email${total === 1 ? "" : "s"}`);
+
+    let created = 0;
+    let missing = 0;
+    if (jobActIds.length) {
+      const r = await api("/api/email/drafts/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ activity_type: "JOB", activity_ids: jobActIds, email_type: "RECRUITER_OUTREACH" }),
+      });
+      created += (r.drafts || []).length;
+      missing += (r.missing_email || []).length;
+    }
+    if (leadActIds.length) {
+      const r = await api("/api/email/drafts/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ activity_type: "LEAD", activity_ids: leadActIds, email_type: "B2B_BUYER_OUTREACH" }),
+      });
+      created += (r.drafts || []).length;
+      missing += (r.missing_email || []).length;
+    }
+    const msg = `Drafting completed (${created} draft${created === 1 ? "" : "s"} ready${missing ? ` · ${missing} missing email` : ""})`;
+    finishDraftingIndicator(true, msg);
+    toast(`✓ ${msg}`);
+    nav("email-center");
+  } catch (e) {
+    finishDraftingIndicator(false, `Drafting failed: ${e.message || "Error generating drafts"}`);
+    toast(e.message || "Could not generate email drafts.");
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Generate Email Drafts";
+    }
   }
-  let created = 0;
-  let missing = 0;
-  if (jobActIds.length) {
-    const r = await api("/api/email/drafts/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ activity_type: "JOB", activity_ids: jobActIds, email_type: "RECRUITER_OUTREACH" }),
-    });
-    created += (r.drafts || []).length;
-    missing += (r.missing_email || []).length;
-  }
-  if (leadActIds.length) {
-    const r = await api("/api/email/drafts/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ activity_type: "LEAD", activity_ids: leadActIds, email_type: "B2B_BUYER_OUTREACH" }),
-    });
-    created += (r.drafts || []).length;
-    missing += (r.missing_email || []).length;
-  }
-  toast(`Generated ${created} draft(s)` + (missing ? ` · ${missing} missing email` : ""));
-  nav("email-center");
 });
 
 async function loadValidation() {
@@ -1565,7 +2081,20 @@ $("#connectGmailBtn")?.addEventListener("click", async () => {
     const user = await res.json();
     applyUserToChrome(user);
     loadDashboard();
+    loadNotifications();
     setInterval(loadStatus, 6000);
+    setInterval(loadNotifications, 30000);
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("gmail") === "connected") {
+      toast("✓ Gmail account connected successfully!");
+      nav("email-center");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } else if (params.get("gmail") === "error") {
+      toast("Gmail connection was cancelled or failed. Please try again.");
+      nav("email-center");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
   } catch {
     window.location.replace("/login");
   }

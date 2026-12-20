@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import base64
+import mimetypes
 import os
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
+from email.utils import parseaddr
 from typing import Any
 from urllib.parse import urlencode
 
@@ -110,6 +112,7 @@ def send_gmail_message(
     subject: str,
     body: str,
     thread_id: str | None = None,
+    attachments: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     msg = EmailMessage()
     msg["To"] = recipient_email
@@ -117,12 +120,29 @@ def send_gmail_message(
     msg["Subject"] = subject
     msg.set_content(body)
 
+    for att in attachments or []:
+        data = att.get("data")
+        filename = str(att.get("filename") or "attachment")
+        if not data:
+            continue
+        content_type = str(att.get("content_type") or "").strip()
+        if not content_type or "/" not in content_type:
+            guessed, _ = mimetypes.guess_type(filename)
+            content_type = guessed or "application/octet-stream"
+        maintype, subtype = content_type.split("/", 1)
+        msg.add_attachment(
+            data,
+            maintype=maintype,
+            subtype=subtype,
+            filename=filename,
+        )
+
     raw_b64 = base64.urlsafe_b64encode(msg.as_bytes()).decode("ascii")
     payload: dict[str, Any] = {"raw": raw_b64}
     if thread_id:
         payload["threadId"] = thread_id
 
-    with httpx.Client(timeout=20.0) as client:
+    with httpx.Client(timeout=30.0) as client:
         resp = client.post(
             GMAIL_SEND_URL,
             headers={"Authorization": f"Bearer {access_token}"},
@@ -141,6 +161,56 @@ def fetch_thread_messages(*, access_token: str, thread_id: str) -> list[dict[str
         resp = client.get(
             GMAIL_THREAD_URL.format(thread_id=thread_id),
             headers={"Authorization": f"Bearer {access_token}"},
+            params={"format": "full"},
         )
         resp.raise_for_status()
         return resp.json().get("messages", [])
+
+
+def _extract_plain_text_from_payload(payload: dict[str, Any] | None) -> str:
+    if not payload:
+        return ""
+    mime = str(payload.get("mimeType") or "").lower()
+    body = payload.get("body") or {}
+    data = body.get("data")
+    if data and mime == "text/plain":
+        try:
+            padded = data + "=" * (-len(data) % 4)
+            return base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8", errors="replace").strip()
+        except Exception:
+            pass
+    for part in payload.get("parts") or []:
+        text = _extract_plain_text_from_payload(part)
+        if text:
+            return text
+    if data:
+        try:
+            padded = data + "=" * (-len(data) % 4)
+            return base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8", errors="replace").strip()
+        except Exception:
+            pass
+    return ""
+
+
+def parse_gmail_message(msg: dict[str, Any]) -> dict[str, Any]:
+    """Extract normalized sender, subject, date, and text snippet from a Gmail API message."""
+    payload = msg.get("payload") or {}
+    headers_raw = payload.get("headers") or []
+    headers: dict[str, str] = {}
+    for h in headers_raw:
+        name = str(h.get("name") or "").strip().lower()
+        if name:
+            headers[name] = str(h.get("value") or "").strip()
+
+    from_name, from_email = parseaddr(headers.get("from", ""))
+    text = _extract_plain_text_from_payload(payload) or str(msg.get("snippet") or "").strip()
+    return {
+        "provider_message_id": str(msg.get("id") or "").strip(),
+        "provider_thread_id": str(msg.get("threadId") or "").strip(),
+        "from_name": from_name.strip(),
+        "from_email": from_email.strip().lower(),
+        "subject": headers.get("subject", ""),
+        "date": headers.get("date", ""),
+        "snippet": str(msg.get("snippet") or text[:500]).strip(),
+        "body_text": text,
+    }

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import re
 import sqlite3
 import uuid
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Callable
 
 import httpx
@@ -16,10 +18,19 @@ from modules.ai.followup_generator import generate_followup_draft
 from modules.ai.reply_classifier import classify_reply
 from modules.auth.profile_manager import get_user_with_profile
 from modules.database_manager import clean_text, extract_email_list
-from modules.email.gmail_service import refresh_access_token, send_gmail_message
+from modules.email.gmail_service import (
+    fetch_thread_messages,
+    parse_gmail_message,
+    refresh_access_token,
+    send_gmail_message,
+)
 from modules.email.token_crypto import decrypt_credentials, encrypt_credentials
 
 _EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
+_SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9._\-]+")
+ATTACHMENTS_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "email_attachments"
+MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024  # 15 MB per file
+MAX_DRAFT_TOTAL_BYTES = 25 * 1024 * 1024  # 25 MB total per draft (Gmail limit)
 
 
 def _is_valid_email(value: str | None) -> bool:
@@ -203,6 +214,146 @@ def list_drafts(conn: sqlite3.Connection, user_id: int, status: str | None = Non
     return [dict(r) for r in conn.execute(sql, params).fetchall()]
 
 
+def _sanitize_filename(filename: str) -> str:
+    base = Path(filename or "attachment").name.strip()
+    cleaned = _SAFE_FILENAME_RE.sub("_", base).strip("._")
+    return cleaned[:120] or "attachment"
+
+
+def list_draft_attachments(conn: sqlite3.Connection, user_id: int, draft_id: int) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        """SELECT attachment_id, user_id, draft_id, filename, content_type, file_size, attachment_kind, created_at
+        FROM email_draft_attachments
+        WHERE user_id = ? AND draft_id = ?
+        ORDER BY attachment_id ASC""",
+        (user_id, draft_id),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def add_draft_attachment(
+    conn: sqlite3.Connection,
+    *,
+    user_id: int,
+    draft_id: int,
+    filename: str,
+    content_type: str | None = None,
+    data_bytes: bytes,
+    attachment_kind: str = "FILE",
+) -> dict[str, Any]:
+    """Attach an image, PDF, doc, or other file to a user's unsent email draft."""
+    draft_row = conn.execute(
+        "SELECT draft_id, status FROM email_drafts WHERE draft_id = ? AND user_id = ?",
+        (draft_id, user_id),
+    ).fetchone()
+    if not draft_row:
+        raise LookupError("Email draft not found")
+    if draft_row["status"] == "SENT":
+        raise ValueError("Cannot add attachments to a draft that has already been sent.")
+    if not data_bytes:
+        raise ValueError("Attachment file is empty.")
+    if len(data_bytes) > MAX_ATTACHMENT_BYTES:
+        raise ValueError("File exceeds the 15 MB per-attachment limit.")
+
+    current_total = int(
+        conn.execute(
+            "SELECT COALESCE(SUM(file_size), 0) FROM email_draft_attachments WHERE user_id = ? AND draft_id = ?",
+            (user_id, draft_id),
+        ).fetchone()[0]
+    )
+    if current_total + len(data_bytes) > MAX_DRAFT_TOTAL_BYTES:
+        raise ValueError("Total attachments exceed the 25 MB per-email limit.")
+
+    safe_name = _sanitize_filename(filename)
+    resolved_ct = (content_type or "").strip()
+    if not resolved_ct or "/" not in resolved_ct:
+        guessed, _ = mimetypes.guess_type(safe_name)
+        resolved_ct = guessed or "application/octet-stream"
+
+    kind = (attachment_kind or "FILE").strip().upper()
+    if kind not in {"IMAGE", "FILE"}:
+        kind = "IMAGE" if resolved_ct.lower().startswith("image/") else "FILE"
+    if resolved_ct.lower().startswith("image/"):
+        kind = "IMAGE"
+
+    ATTACHMENTS_DIR.mkdir(parents=True, exist_ok=True)
+    disk_name = f"u{user_id}_d{draft_id}_{uuid.uuid4().hex}_{safe_name}"
+    dest = ATTACHMENTS_DIR / disk_name
+    dest.write_bytes(data_bytes)
+
+    cur = conn.execute(
+        """INSERT INTO email_draft_attachments
+        (user_id, draft_id, filename, content_type, file_size, attachment_kind, storage_path)
+        VALUES (?, ?, ?, ?, ?, ?, ?)""",
+        (user_id, draft_id, safe_name, resolved_ct, len(data_bytes), kind, str(dest)),
+    )
+    att_id = int(cur.lastrowid)
+    row = conn.execute(
+        """SELECT attachment_id, user_id, draft_id, filename, content_type, file_size, attachment_kind, created_at
+        FROM email_draft_attachments WHERE attachment_id = ?""",
+        (att_id,),
+    ).fetchone()
+    return dict(row)
+
+
+def delete_draft_attachment(
+    conn: sqlite3.Connection,
+    *,
+    user_id: int,
+    draft_id: int,
+    attachment_id: int,
+) -> bool:
+    draft_row = conn.execute(
+        "SELECT draft_id, status FROM email_drafts WHERE draft_id = ? AND user_id = ?",
+        (draft_id, user_id),
+    ).fetchone()
+    if not draft_row:
+        raise LookupError("Email draft not found")
+    if draft_row["status"] == "SENT":
+        raise ValueError("Cannot remove attachments from a draft that has already been sent.")
+
+    row = conn.execute(
+        "SELECT storage_path FROM email_draft_attachments WHERE attachment_id = ? AND draft_id = ? AND user_id = ?",
+        (attachment_id, draft_id, user_id),
+    ).fetchone()
+    if not row:
+        return False
+
+    conn.execute(
+        "DELETE FROM email_draft_attachments WHERE attachment_id = ? AND draft_id = ? AND user_id = ?",
+        (attachment_id, draft_id, user_id),
+    )
+    try:
+        p = Path(row["storage_path"])
+        if p.exists():
+            p.unlink()
+    except OSError:
+        pass
+    return True
+
+
+def _load_draft_attachment_payloads(conn: sqlite3.Connection, user_id: int, draft_id: int) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        """SELECT filename, content_type, storage_path
+        FROM email_draft_attachments
+        WHERE user_id = ? AND draft_id = ?
+        ORDER BY attachment_id ASC""",
+        (user_id, draft_id),
+    ).fetchall()
+    payloads: list[dict[str, Any]] = []
+    for r in rows:
+        p = Path(r["storage_path"])
+        if p.exists():
+            payloads.append(
+                {
+                    "filename": r["filename"],
+                    "content_type": r["content_type"],
+                    "data": p.read_bytes(),
+                }
+            )
+    return payloads
+
+
 def get_draft(conn: sqlite3.Connection, user_id: int, draft_id: int) -> dict[str, Any]:
     row = conn.execute(
         "SELECT * FROM email_drafts WHERE draft_id = ? AND user_id = ?",
@@ -210,7 +361,9 @@ def get_draft(conn: sqlite3.Connection, user_id: int, draft_id: int) -> dict[str
     ).fetchone()
     if not row:
         raise LookupError("Email draft not found")
-    return dict(row)
+    data = dict(row)
+    data["attachments"] = list_draft_attachments(conn, user_id, draft_id)
+    return data
 
 
 def update_draft(
@@ -434,27 +587,25 @@ def send_approved_draft(
         (user_id, draft_id, idem_key),
     )
 
+    attachment_payloads = _load_draft_attachment_payloads(conn, user_id, draft_id)
+    send_kwargs: dict[str, Any] = {
+        "sender_email": account["email_address"],
+        "recipient_email": recipient,
+        "subject": draft["subject"] or "",
+        "body": draft["body"] or "",
+    }
+    if attachment_payloads:
+        send_kwargs["attachments"] = attachment_payloads
+
     try:
         access_token = _resolve_access_token(conn, account)
         dispatch = sender_fn or send_gmail_message
         try:
-            send_result = dispatch(
-                access_token=access_token,
-                sender_email=account["email_address"],
-                recipient_email=recipient,
-                subject=draft["subject"] or "",
-                body=draft["body"] or "",
-            )
+            send_result = dispatch(access_token=access_token, **send_kwargs)
         except httpx.HTTPStatusError as http_exc:
             if http_exc.response is not None and http_exc.response.status_code == 401:
                 refreshed_token = _refresh_account_token(conn, account)
-                send_result = dispatch(
-                    access_token=refreshed_token,
-                    sender_email=account["email_address"],
-                    recipient_email=recipient,
-                    subject=draft["subject"] or "",
-                    body=draft["body"] or "",
-                )
+                send_result = dispatch(access_token=refreshed_token, **send_kwargs)
             else:
                 raise
     except Exception as exc:
@@ -538,7 +689,17 @@ def send_approved_draft(
 
 def list_sent_outreach(conn: sqlite3.Connection, user_id: int) -> list[dict[str, Any]]:
     rows = conn.execute(
-        """SELECT o.*, d.subject, d.email_type, d.activity_type, a.email_address AS sender_email
+        """SELECT o.*, d.subject, d.recipient_name, d.email_type, d.activity_type,
+                  a.email_address AS sender_email,
+                  (SELECT r.reply_id FROM email_replies r
+                   WHERE r.outreach_id = o.outreach_id AND r.user_id = o.user_id
+                   ORDER BY r.reply_id DESC LIMIT 1) AS reply_id,
+                  (SELECT r.reply_content_ref FROM email_replies r
+                   WHERE r.outreach_id = o.outreach_id AND r.user_id = o.user_id
+                   ORDER BY r.reply_id DESC LIMIT 1) AS latest_reply_ref,
+                  (SELECT r.received_at FROM email_replies r
+                   WHERE r.outreach_id = o.outreach_id AND r.user_id = o.user_id
+                   ORDER BY r.reply_id DESC LIMIT 1) AS reply_received_at
         FROM outreach_tracking o
         LEFT JOIN email_drafts d ON d.draft_id = o.draft_id
         LEFT JOIN user_email_accounts a ON a.account_id = o.account_id
@@ -546,7 +707,203 @@ def list_sent_outreach(conn: sqlite3.Connection, user_id: int) -> list[dict[str,
         ORDER BY o.outreach_id DESC""",
         (user_id,),
     ).fetchall()
-    return [dict(r) for r in rows]
+    result: list[dict[str, Any]] = []
+    for r in rows:
+        item = dict(r)
+        raw_ref = item.pop("latest_reply_ref", None)
+        if raw_ref:
+            try:
+                parsed = json.loads(raw_ref)
+                item["reply_category"] = parsed.get("category")
+                item["reply_snippet"] = parsed.get("snippet")
+            except (TypeError, ValueError):
+                item["reply_category"] = item.get("reply_status")
+                item["reply_snippet"] = str(raw_ref)
+        else:
+            item["reply_category"] = None
+            item["reply_snippet"] = None
+        result.append(item)
+    return result
+
+
+def get_email_notifications(conn: sqlite3.Connection, user_id: int) -> dict[str, Any]:
+    """Return reply notifications if any exist, otherwise all sent recipients with 'No response'."""
+    reply_rows = conn.execute(
+        """SELECT r.reply_id, r.outreach_id, r.provider_message_id, r.reply_content_ref,
+                  r.received_at, r.is_read,
+                  o.recipient_email, o.reply_status, o.sent_at,
+                  d.recipient_name, d.subject
+        FROM email_replies r
+        JOIN outreach_tracking o ON o.outreach_id = r.outreach_id
+        LEFT JOIN email_drafts d ON d.draft_id = o.draft_id
+        WHERE r.user_id = ?
+        ORDER BY r.reply_id DESC""",
+        (user_id,),
+    ).fetchall()
+
+    replied: list[dict[str, Any]] = []
+    replied_outreach_ids: set[int] = set()
+    unread_count = 0
+    for r in reply_rows:
+        item = dict(r)
+        replied_outreach_ids.add(int(item["outreach_id"]))
+        if not item.get("is_read"):
+            unread_count += 1
+        snippet = ""
+        category = item.get("reply_status") or "REPLIED"
+        raw_ref = item.pop("reply_content_ref", None)
+        if raw_ref:
+            try:
+                parsed = json.loads(raw_ref)
+                snippet = str(parsed.get("snippet") or "")
+                category = str(parsed.get("category") or category)
+            except (TypeError, ValueError):
+                snippet = str(raw_ref)
+        display_name = (item.get("recipient_name") or "").strip() or item.get("recipient_email") or "Unknown"
+        replied.append(
+            {
+                "reply_id": item["reply_id"],
+                "outreach_id": item["outreach_id"],
+                "recipient_name": display_name,
+                "recipient_email": item["recipient_email"],
+                "subject": item.get("subject") or "(No subject)",
+                "reply_snippet": snippet,
+                "reply_category": category,
+                "received_at": item["received_at"],
+                "is_read": bool(item.get("is_read")),
+            }
+        )
+
+    sent_rows = conn.execute(
+        """SELECT o.outreach_id, o.recipient_email, o.sent_at, o.reply_status,
+                  d.recipient_name, d.subject
+        FROM outreach_tracking o
+        LEFT JOIN email_drafts d ON d.draft_id = o.draft_id
+        WHERE o.user_id = ?
+        ORDER BY o.outreach_id DESC""",
+        (user_id,),
+    ).fetchall()
+
+    no_response: list[dict[str, Any]] = []
+    for s in sent_rows:
+        if int(s["outreach_id"]) in replied_outreach_ids:
+            continue
+        display_name = (s["recipient_name"] or "").strip() or s["recipient_email"] or "Unknown"
+        no_response.append(
+            {
+                "outreach_id": s["outreach_id"],
+                "recipient_name": display_name,
+                "recipient_email": s["recipient_email"],
+                "subject": s["subject"] or "(No subject)",
+                "sent_at": s["sent_at"],
+                "caption": "No response",
+            }
+        )
+
+    return {
+        "mode": "REPLIES" if replied else "NO_RESPONSE",
+        "replied": replied,
+        "no_response": no_response,
+        "replied_count": len(replied),
+        "no_response_count": len(no_response),
+        "all_sent_count": len(sent_rows),
+        "unread_count": unread_count,
+    }
+
+
+def mark_reply_read(conn: sqlite3.Connection, user_id: int, reply_id: int) -> bool:
+    cur = conn.execute(
+        "UPDATE email_replies SET is_read = 1 WHERE reply_id = ? AND user_id = ?",
+        (reply_id, user_id),
+    )
+    return cur.rowcount > 0
+
+
+def mark_all_replies_read(conn: sqlite3.Connection, user_id: int) -> int:
+    cur = conn.execute(
+        "UPDATE email_replies SET is_read = 1 WHERE user_id = ? AND is_read = 0",
+        (user_id,),
+    )
+    return int(cur.rowcount)
+
+
+def sync_gmail_replies(
+    conn: sqlite3.Connection,
+    user_id: int,
+    *,
+    fetch_thread_fn: Callable[..., list[dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    """Check connected Gmail threads for any new replies to sent outreach emails."""
+    rows = conn.execute(
+        """SELECT o.outreach_id, o.provider_message_id, o.provider_thread_id,
+                  o.account_id, o.recipient_email,
+                  a.email_address AS sender_email, a.encrypted_credentials, a.connection_status
+        FROM outreach_tracking o
+        JOIN user_email_accounts a ON a.account_id = o.account_id
+        WHERE o.user_id = ?
+          AND o.provider_thread_id IS NOT NULL
+          AND o.provider_thread_id != ''
+          AND a.connection_status = 'CONNECTED'
+        ORDER BY o.outreach_id DESC""",
+        (user_id,),
+    ).fetchall()
+
+    fetcher = fetch_thread_fn or fetch_thread_messages
+    checked = 0
+    new_replies = 0
+    errors: list[str] = []
+
+    existing_msg_ids = {
+        str(r["provider_message_id"])
+        for r in conn.execute(
+            "SELECT provider_message_id FROM email_replies WHERE user_id = ? AND provider_message_id IS NOT NULL",
+            (user_id,),
+        ).fetchall()
+    }
+
+    for row in rows:
+        checked += 1
+        sender_email = (row["sender_email"] or "").strip().lower()
+        sent_msg_id = (row["provider_message_id"] or "").strip()
+        thread_id = (row["provider_thread_id"] or "").strip()
+        try:
+            access_token = _resolve_access_token(conn, row)
+            try:
+                messages = fetcher(access_token=access_token, thread_id=thread_id)
+            except httpx.HTTPStatusError as http_exc:
+                if http_exc.response is not None and http_exc.response.status_code == 401:
+                    refreshed_token = _refresh_account_token(conn, row)
+                    messages = fetcher(access_token=refreshed_token, thread_id=thread_id)
+                else:
+                    raise
+        except Exception as exc:
+            errors.append(f"Thread {thread_id}: {exc}")
+            continue
+
+        for raw_msg in messages or []:
+            parsed = parse_gmail_message(raw_msg)
+            msg_id = parsed["provider_message_id"]
+            if not msg_id or msg_id == sent_msg_id or msg_id in existing_msg_ids:
+                continue
+            if sender_email and parsed["from_email"] == sender_email:
+                continue
+            process_incoming_reply(
+                conn,
+                user_id=user_id,
+                outreach_id=int(row["outreach_id"]),
+                provider_message_id=msg_id,
+                subject=parsed["subject"],
+                reply_text=parsed["body_text"] or parsed["snippet"],
+            )
+            existing_msg_ids.add(msg_id)
+            new_replies += 1
+
+    return {
+        "checked_threads": checked,
+        "new_replies": new_replies,
+        "errors": errors,
+        "notifications": get_email_notifications(conn, user_id),
+    }
 
 
 def process_incoming_reply(
@@ -565,6 +922,20 @@ def process_incoming_reply(
     ).fetchone()
     if not outreach:
         raise LookupError("Outreach record not found")
+
+    if provider_message_id:
+        existing_reply = conn.execute(
+            """SELECT * FROM email_replies
+            WHERE user_id = ? AND outreach_id = ? AND provider_message_id = ?
+            ORDER BY reply_id DESC LIMIT 1""",
+            (user_id, outreach_id, provider_message_id),
+        ).fetchone()
+        if existing_reply:
+            return {
+                "reply": dict(existing_reply),
+                "classification": {"category": outreach["reply_status"], "duplicate": True},
+                "duplicate": True,
+            }
 
     classification = classify_reply(subject=subject, reply_text=reply_text)
     category = str(classification["category"])
