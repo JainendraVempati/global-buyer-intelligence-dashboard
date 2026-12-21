@@ -1,254 +1,501 @@
 [
     {
-        "input_number": 7,
+        "input_number": 2,
         "date_status": "old",
-        "date_filter_reason": "8 months old; maximum allowed is 6.",
+        "date_filter_reason": "10 months old; maximum allowed is 6.",
         "post": {
-            "author": "",
-            "profile_url": null,
-            "group_name": "USA Staffing-Hotlist And Requirement",
-            "date": "8mo •",
-            "content": "Hi, I have great opportunity with our client. Share your updated resume if you would like to apply. Senior AI / ML Engineer Duration: Contract Location: Snoqualmie, WA( Hybrid- only local ) ( Hybrid- only local ) Mandatory Skills: AI/ML, GenAI, Cloud, RAG, ADF Role Summary We are seeking a Senior AI / ML Engineer with strong hands on experience in Artificial Intelligence, Machine Learning, and Generative AI to design and deliver enterprise grade, production ready AI solutions. This is an AI/ML focused role, with data engineering skills as a secondary capability to support scalable and high quality data pipelines. Key Responsibilities • AI / ML & Generative AI (Primary) • Design, build, and deploy AI/ML solutions, including deep learning, NLP, LLMs, and generative AI • Develop and operationalize end to end ML pipelines (feature engineering, training, deployment, monitoring) • Build and optimize LLM based architectures, including prompt engineering and RAG patterns • Lead AI experimentation and prototyping to solve complex business problems • Implement MLOps and CI/CD practices for reliable and scalable AI systems • Establish AI best practices covering governance, security, and observability • Data Engineering & Analytics (Secondary) • Design and maintain scalable data pipelines supporting AI and analytics use cases • Build and manage cloud data platforms using Snowflake • Develop ETL/ELT pipelines using Azure Data Factory (ADF) or equivalent tools • Create dashboards and analytical views using Power BI / Tableau • Ensure data quality, performance, and reliability across pipelines Required Skills • Strong Python skills for AI/ML development and analytics • Hands on experience with machine learning, deep learning, NLP, and LLMs • Experience delivering production grade AI solutions • Experience with Snowflake and cloud data platforms • Experience with ADF or similar ETL/ELT tools • Knowledge of CI/CD, DevOps, and cloud platforms (Azure preferred) • Strong communication skills to translate technical concepts into business value Preferred / Nice to Have • Experience with MLOps, model monitoring, and observability • Familiarity with vector databases, embeddings, and RAG architectures • Experience integrating LLMs with enterprise systems • Exposure to telecom or large scale enterprise data • Experience working in Agile enterprise environments Warm Regards Krishna Svara Software Solutions Hyderabad TS, India || Austin TX, USA krishna@svarasoft.com #AIML #GenAI #Cloud #RAG #ADF #c2c #w2 #llm",
-            "activity_urn": "urn:li:activity:7452043823825727488",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7452043823825727488/",
-            "emails": [
-                "krishna@svarasoft.com"
-            ],
-            "search_query": "India Python Machine Learning Engineer W2 Role",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-21T08:21:29",
-            "match_validation": {
-                "match_status": "VALID",
-                "match_score": 100,
-                "industry_match": true,
-                "location_match": true,
-                "intent_match": true,
-                "role_match": true,
-                "reason": "The post matches the requested recruitment search 'Python machine learning engineers for W2 roles in India'.",
-                "matched_evidence": [
-                    "data",
-                    "engineer",
-                    "learning",
-                    "machine",
-                    "python",
-                    "c2c",
-                    "w2",
-                    "W2"
-                ],
-                "validator_engine": "DETERMINISTIC"
-            },
-            "match_status": "VALID",
-            "match_score": 100
-        }
-    },
-    {
-        "input_number": 8,
-        "date_status": "old",
-        "date_filter_reason": "11 months old; maximum allowed is 6.",
-        "post": {
-            "author": "",
-            "profile_url": null,
-            "group_name": "🦾 Machine Learning, Artificial Intelligence, Deep Learning, Computer Vision, Robotics, Gen AI, GPT",
-            "date": "11mo •",
-            "content": "🌞🌍 WE ARE HIRING – MACHINE LEARNING & AI PROFESSIONALS (SOLAR & RENEWABLE ENERGY) 🚨🚨🚨 Power the energy transition with Machine Learning. Build intelligent systems that predict risk, optimize cash flow, and enable large-scale clean-energy growth. Join a global solar & renewable-energy organization using machine learning, AI, and advanced analytics to transform credit risk, collections, forecasting, and energy-finance operations across utility-scale solar, EPC projects, PPAs, and global energy portfolios. 📅 Application Window: December – January 📩 Now Accepting Résumés: sophiahrexpert@outlook.com 🌍 Global Opportunities: United States | United Kingdom | Germany | Canada | Netherlands | South Africa | United Arab Emirates | Saudi Arabia | Australia | India | Singapore | France | Remote & Hybrid 💼 Career Levels: Entry-Level | Mid-Level | Senior | Management | Executive 💰 Compensation Range: $80,000 – $450,000+ per annum (role, region & experience dependent) 🔆 MACHINE LEARNING & AI DIVISIONS HIRING Energy ML Platforms | AI-Driven Credit Risk & Fraud Detection Predictive Collections & Cash-Flow Forecasting Energy Trading & PPA Analytics Order-to-Cash (O2C) Automation & ML Optimization Renewable Project Finance Analytics Digital Finance, GBS & Shared Services AI 🔻 IN-DEMAND ROLES – MACHINE LEARNING & AI (30+) • Machine Learning Engineer – Energy Finance • Senior Machine Learning Engineer – Renewables • AI Engineer – Credit Risk & Collections • Applied Scientist – Energy & Financial ML • Data Scientist – Renewable Energy Analytics • Senior Data Scientist – Predictive Risk Modeling • Credit Risk Modeling Scientist (ML) • Collections Optimization Scientist (ML) • Cash-Flow Forecasting ML Specialist • Fraud & Anomaly Detection Engineer – Energy • Energy Trading & PPA ML Analyst • Optimization Engineer – Working Capital (ML) • MLOps Engineer – Energy Platforms • ML Platform Engineer – Renewable Energy • AI Product Manager – Energy Finance • AI Solutions Architect – Clean Energy • Quantitative Analyst – Energy ML • Decision Science Lead – Renewable Finance • AI Transformation Lead – Energy Operations • Global Head of ML – Energy Finance • Director of AI & Advanced Analytics – Renewables • AI Governance & Model Risk Manager • Responsible AI & Compliance Lead • SAP / Oracle AI Integration Consultant 🧠 KEY ML TECHNOLOGIES Python | SQL | PyTorch | TensorFlow | Scikit-learn XGBoost | Time-Series Forecasting NLP for Contracts & Disputes Anomaly Detection | Credit Scoring Models MLOps | Model Governance | Cloud ML (AWS, Azure, GCP) ⚡ ALSO HIRING • AI & ML Consultants (Contract / Interim – C2C & W2) • Renewable-Energy Data Scientists • Finance AI Transformation Advisors • MLOps & Model Governance Specialists 📧 To Apply: Send your CV or résumé to sophiahrexpert@outlook.com 🕒 Early applications receive priority review. 💬 Tag ML engineers, data scientists, AI leaders, and clean-energy innovators who should see this opportunity.",
-            "activity_urn": "urn:li:activity:7411710531860078592",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7411710531860078592/",
-            "emails": [
-                "sophiahrexpert@outlook.com"
-            ],
-            "search_query": "India Python Machine Learning Engineer W2 Role",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-21T08:21:29",
-            "match_validation": {
-                "match_status": "VALID",
-                "match_score": 100,
-                "industry_match": true,
-                "location_match": true,
-                "intent_match": true,
-                "role_match": true,
-                "reason": "The post matches the requested recruitment search 'Python machine learning engineers for W2 roles in India'.",
-                "matched_evidence": [
-                    "data",
-                    "engineer",
-                    "engineers",
-                    "learning",
-                    "machine",
-                    "hiring",
-                    "we are hiring",
-                    "c2c"
-                ],
-                "validator_engine": "DETERMINISTIC"
-            },
-            "match_status": "VALID",
-            "match_score": 100
-        }
-    },
-    {
-        "input_number": 9,
-        "date_status": "old",
-        "date_filter_reason": "11 months old; maximum allowed is 6.",
-        "post": {
-            "author": "Praveen Kota •",
-            "profile_url": "https://www.linkedin.com/in/praveen-kota-a98b2185/",
+            "author": "Animesh Das •",
+            "profile_url": "https://www.linkedin.com/in/animesh-das-a9450a149/",
             "group_name": "",
-            "date": "11mo •",
-            "content": "Hi People, Please find below requirements and if anyone is interested please share your resume to pkota@pentafourgroup.com 🌟 PCB Apps LLC | On-the-Job Training (OJT) Program 🚀 Building Future Talent. Creating Long-Term Careers. At PCB Apps LLC, we believe in nurturing potential and transforming it into expertise. We are excited to invite enthusiastic and driven trainees to join our On-the-Job Training (OJT) Program, designed to develop skilled professionals for future full-time opportunities. 🔹 Open Trainee Positions at PCB Apps LLC: 1️⃣ AI / Data Science Trainees • Work on real-world AI, Machine Learning & Data Analytics projects • Preferred: Basic knowledge of Python, R, or data visualization tools 2️⃣ Networking Engineer Trainees • Hands-on exposure to network configuration, troubleshooting & security • Preferred: Understanding of TCP/IP, Routers, Switches & Firewalls 3️⃣ JD Edwards / Oracle Fusion Trainees • Learn enterprise-grade ERP systems, Financial Modules & Integrations • Preferred: Familiarity with Oracle technologies 4️⃣ Microsoft Dynamics 365 (D365) Trainees • Gain practical experience in CRM & ERP solutions • Preferred: Basic knowledge of Microsoft Business Applications 5️⃣ US IT Recruiter Trainees • Work on US W2 hiring and manage India-based recruitment operations • Preferred: Strong communication skills & understanding of US hiring practices ✨ Why Join PCB Apps LLC? ✔ Structured training with real-time projects ✔ Mentorship from experienced industry professionals ✔ Clear pathway to full-time employment upon successful completion 📍 Location: Hyderabad, India (Global exposure for select roles) 🔁 Tag aspiring professionals, fresh graduates & career starters who are ready to grow with PCB Apps LLC! Atul Bhalerao Suresh Perugu Prashanthi Nallam #AI #Datascientist #AIDatascientist #networkengineer #D365 #JDE #hydjobs #fresherjobs #indiajobs",
+            "date": "10mo •",
+            "content": "Handicraft • Home Décor • Furniture Exports I represent AP Export Hub, working with Indian handicraft, home décor, and furniture products crafted by skilled artisans and small manufacturing units across India. What we focus on is straightforward: quality that meets international buyer standards, clear export documentation, and reliable communication from inquiry to shipment. Our product range includes – Handcrafted home décor items – Wooden & metal handicrafts – Furniture & utility décor for retail and hospitality projects – Custom designs as per buyer requirements We actively work with buyers and sourcing partners for the USA and UAE markets, supporting both trial orders and long-term sourcing relationships. If you are: ✔ an importer ✔ a wholesaler/retailer ✔ a sourcing agent ✔ or a brand looking for reliable Indian suppliers Let’s connect. 📦 Export-ready | FOB / CIF support 🌍 Market focus: USA & UAE 📞 WhatsApp: +91 99338 74322 📧 Email: info.apexporthub@yahoo.com Feel free to check my profile or message directly for product details and discussions.",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "pkota@pentafourgroup.com"
+                "info.apexporthub@yahoo.com"
             ],
-            "search_query": "India Python Machine Learning Engineer W2 Role",
+            "search_query": "Home decor importers in the USA",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-21T08:21:30",
+            "extracted_at": "2026-12-21T13:14:14",
             "match_validation": {
                 "match_status": "VALID",
-                "match_score": 100,
+                "match_score": 95,
                 "industry_match": true,
                 "location_match": true,
                 "intent_match": true,
                 "role_match": true,
-                "reason": "The post matches the requested recruitment search 'Python machine learning engineers for W2 roles in India'.",
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
                 "matched_evidence": [
-                    "data",
-                    "engineer",
-                    "learning",
-                    "machine",
-                    "python",
-                    "hiring",
-                    "full-time",
-                    "w2"
+                    "decor",
+                    "home",
+                    "suppliers",
+                    "buyer",
+                    "buyers",
+                    "sourcing"
                 ],
                 "validator_engine": "DETERMINISTIC"
             },
             "match_status": "VALID",
-            "match_score": 100
+            "match_score": 95
         }
     },
     {
-        "input_number": 10,
+        "input_number": 13,
         "date_status": "old",
-        "date_filter_reason": "11 months old; maximum allowed is 6.",
+        "date_filter_reason": "7 months old; maximum allowed is 6.",
         "post": {
-            "author": "Atul Bhalerao •",
-            "profile_url": "https://www.linkedin.com/in/atul-bhalerao-461130277/",
+            "author": "Alex Pham •",
+            "profile_url": "https://www.linkedin.com/in/alexhandicraft/",
             "group_name": "",
-            "date": "11mo •",
-            "content": "🌟 PCB Apps LLC | On-the-Job Training (OJT) Program 🚀 Building Future Talent. Creating Long-Term Careers. At PCB Apps LLC, we believe in nurturing potential and transforming it into expertise. We are excited to invite enthusiastic and driven trainees to join our On-the-Job Training (OJT) Program, designed to develop skilled professionals for future full-time opportunities. 🔹 Open Trainee Positions at PCB Apps LLC: 1️⃣ AI / Data Science Trainees • Work on real-world AI, Machine Learning & Data Analytics projects • Preferred: Basic knowledge of Python, R, or data visualization tools 2️⃣ Networking Engineer Trainees • Hands-on exposure to network configuration, troubleshooting & security • Preferred: Understanding of TCP/IP, Routers, Switches & Firewalls 3️⃣ JD Edwards / Oracle Fusion Trainees • Learn enterprise-grade ERP systems, Financial Modules & Integrations • Preferred: Familiarity with Oracle technologies 4️⃣ Microsoft Dynamics 365 (D365) Trainees • Gain practical experience in CRM & ERP solutions • Preferred: Basic knowledge of Microsoft Business Applications 5️⃣ US IT Recruiter Trainees • Work on US W2 hiring and manage India-based recruitment operations • Preferred: Strong communication skills & understanding of US hiring practices ✨ Why Join PCB Apps LLC? ✔ Structured training with real-time projects ✔ Mentorship from experienced industry professionals ✔ Clear pathway to full-time employment upon successful completion 📍 Location: Hyderabad, India (Global exposure for select roles) 📩 Apply Now: kedwin@pentafourgroup.com 🔁 Tag aspiring professionals, fresh graduates & career starters who are ready to grow with PCB Apps LLC! #PCBAppsLLC #OJTProgram #FutureTalent #FreshersHiring #CareerGrowth #AIJobs #DataScienceCareers #NetworkingJobs #JDEdwards #OracleFusion #D365 #USITRecruiter #HyderabadJobs @Fresh Graduates @Job Seekers @IT Professionals @Recruiters @Hiring Managers",
+            "date": "7mo •",
+            "content": "🌿 Water Hyacinth vs. Seagrass — Stop Guessing. Choose What Actually Sells in Europe. If you're importing natural home decor, you already know this: 👉 Choosing the wrong material = slow stock turnover 👉 Choosing the right one = repeat orders + higher margins So let’s make this simple and practical 👇 🌾 Water Hyacinth = “Emotional Selling Product” Why EU buyers LOVE it: Creates a warm, cozy, “handmade story” → easier to sell at higher price Thick texture → looks premium on shelves & online photos Perfect for lifestyle branding (boho / eco / organic living) 💡 Reality in EU retail: Products made from water hyacinth often sell emotionally, not functionally 👉 Customers don’t just buy a basket 👉 They buy a feeling of natural living ✔ Best for: Boutique brands Concept stores High-margin positioning 🌱 Seagrass = “Safe & Scalable Product” Why EU buyers TRUST it: Clean, uniform look → easy to standardize & scale Strong structure → fewer complaints, easier logistics Fits perfectly with Scandinavian & minimalist trends 💡 Reality in EU retail: Seagrass products are easy to reorder, easy to expand SKU 👉 Less storytelling 👉 More consistency & volume ✔ Best for: Retail chains Wholesalers Large volume orders ⚖️ The Real Buying Decision (What Most Suppliers Won’t Tell You) 👉 If your goal is HIGH MARGIN → choose Water Hyacinth 👉 If your goal is HIGH VOLUME → choose Seagrass 👉 If you want both → smart buyers combine them: Hyacinth → hero products (to attract customers) Seagrass → core products (to scale revenue) 🚨 Common Mistake EU Buyers Make Many importers choose based on price per unit… ❌ That’s wrong. ✔ What really matters: Sell-through speed Customer perception Brand positioning 👉 A €2 cheaper product that doesn’t sell = loss 👉 A slightly higher cost product that sells faster = profit 🤝 How COLIFA Helps You Sell Faster (Not Just Buy Cheaper) At COLIFA, we don’t just manufacture. We help you: ✔ Choose the right material for your target market ✔ Adjust designs for EU trends ✔ Balance margin vs. volume strategy ✔ Avoid slow-moving inventory 📩 If you're planning your next collection, let’s talk. We can suggest best-selling combinations for your market (EU/US). #ImportFromVietnam #HomeDecorSupplier #EUWholesale #SustainableHomeDecor #WaterHyacinth #Seagrass #EcoFriendlyProducts #HandmadeVietnam #B2BHomeDecor #InteriorTrendsEU #ScandinavianStyle #BohoHome #WholesaleHomeDecor #NaturalMaterials #BasketSupplier #RetailBuyers #HomeDecorBusiness #SourcingAgent #PrivateLabelHomeDecor",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home decor wholesalers and suppliers in Europe",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:14:35",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "suppliers",
+                    "buyers",
+                    "importers",
+                    "wholesalers"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 14,
+        "date_status": "old",
+        "date_filter_reason": "1 year(s) old.",
+        "post": {
+            "author": "Brandi Z. •",
+            "profile_url": "https://www.linkedin.com/in/braviecase/",
+            "group_name": "",
+            "date": "1yr •",
+            "content": "📍 How to Stand Out in the Home Décor Market？ 🔝 For many importers, wholesalers, and distributors in Europe and North America, the challenge is no longer finding products — it’s finding products that are different, reliable, and profitable. *Price competition is stronger than ever. *Designs are becoming more similar. *Margins are under pressure. 🤝 But this also creates an opportunity: When products look the same, value becomes the real differentiator. In the article, I shared our perspective on how suppliers and buyers can work together to create value through: 🌟 fresh, unique designs 🌟 handcrafted quality 🌟 transparent and reliable supply 🌟 product stories that connect with consumers ↪️ If you’re exploring new collections or planning for the next buying season, I hope the insights are helpful. 👉 Full article in the link above. Happy to exchange ideas with industry partners. #CoatHook #CoatRack #WallHooks #HomeOrganization #Manufacturing #Factory #Supplier #Hardware #HomeDecor #BuildingMaterials #B2B #Wholesale #Importer #Distributor #Sourcing #SupplyChain #GlobalSourcing",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home decor wholesalers and suppliers in Europe",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:14:36",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "suppliers",
+                    "buyers",
+                    "sourcing",
+                    "importer"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 19,
+        "date_status": "old",
+        "date_filter_reason": "10 months old; maximum allowed is 6.",
+        "post": {
+            "author": "RAJNISH BHASKAR •",
+            "profile_url": "https://www.linkedin.com/in/rajnish-bhaskar-316107147/",
+            "group_name": "",
+            "date": "10mo • Edited •",
+            "content": "#RajnishBhaskar #Manufacturer #Exporters #HomeDecor #CFBR Web - https://lnkd.in/g2HaG2CY Global Manufacturing & Sourcing Partner | Kitchen Utensils & Home Decor I bridge the gap between authentic Indian craftsmanship and global retail shelves. With manufacturing bases in India and strategic operations in Brazil and the Philippines, I provide a direct, transparent link from the factory floor to your port. Our Core Expertise: ✔ Direct Manufacturing: High-quality wooden and metal handicrafts directly from Saharanpur, India. ✔ Product Sourcing & Development: Tailoring unique collections and new designs to meet global market trends. ✔ Quality Control & Compliance: Ensuring every product meets export-grade standards and sustainable material guidelines. ✔ Vendor Management: Leveraging deep roots in India’s handicraft clusters to ensure reliable supply chains. Global Logistics & Support: We understand that communication is key to international trade. We offer multilingual support to ensure zero gaps in your procurement process. 🌍 Languages: English, Português, Spanish, Tagalog, Hindi, Urdu, Punjabi, and Arabic. Let’s Build a Partnership: Whether you are looking for modest trial orders or bulk manufacturing, I am open to collaborating with: • Importers & Wholesalers • Global Retail Chains • E-commerce Brands • Private Label Buyers Contact our Global Offices: 📩 rajubhaskar088@gmail.com 🌐 https://lnkd.in/g2HaG2CY 📍 India (Manufacturing) | 📍 Brazil (South America) | 📍 Philippines (Asia - Opening Soon 🔆Handle by °°°Vansh Bhaskar°°°🙋 👉 LinkedIn - Pinterest - Instagram - X - YouTube - WhatsApp 👈",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "kedwin@pentafourgroup.com"
+                "rajubhaskar088@gmail.com"
             ],
-            "search_query": "India Python Machine Learning Engineer W2 Role",
+            "search_query": "Home decor importers and wholesalers in Asia",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-21T08:21:30",
+            "extracted_at": "2026-12-21T13:15:15",
             "match_validation": {
                 "match_status": "VALID",
-                "match_score": 100,
+                "match_score": 95,
                 "industry_match": true,
                 "location_match": true,
                 "intent_match": true,
                 "role_match": true,
-                "reason": "The post matches the requested recruitment search 'Python machine learning engineers for W2 roles in India'.",
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
                 "matched_evidence": [
-                    "data",
-                    "engineer",
-                    "learning",
-                    "machine",
-                    "python",
-                    "hiring",
-                    "full-time",
-                    "w2"
+                    "decor",
+                    "home",
+                    "buyers",
+                    "procurement",
+                    "sourcing"
                 ],
                 "validator_engine": "DETERMINISTIC"
             },
             "match_status": "VALID",
-            "match_score": 100
+            "match_score": 95
         }
     },
     {
-        "input_number": 11,
+        "input_number": 22,
         "date_status": "old",
-        "date_filter_reason": "8 months old; maximum allowed is 6.",
+        "date_filter_reason": "10 months old; maximum allowed is 6.",
         "post": {
-            "author": "Dibya Ranjan Sahoo •",
-            "profile_url": "https://www.linkedin.com/in/dibya-ranjan-sahoo-923823184/",
+            "author": "RAJNISH BHASKAR •",
+            "profile_url": "https://www.linkedin.com/in/rajnish-bhaskar-316107147/",
             "group_name": "",
-            "date": "8mo •",
-            "content": "Position : Senior Machine Learning Engineer Location : Roseland, NJ (Onsite Local candidate Only) Type :Contract W2 VISA-GC & USC Only Role Overview Responsible for designing and deploying scalable machine learning models and systems to solve complex business problems across product platforms. Work closely with cross-functional teams to build production-ready ML solutions that improve business outcomes and customer experience. Key Responsibilities Design and implement scalable machine learning models and systems for business applications. Collaborate with data scientists, software engineers, and product managers to translate business requirements into ML solutions. Build and maintain high-performance ML pipelines using PyTorch, TensorFlow, scikit-learn, and cloud ML platforms. Evaluate and improve model performance through data analysis, A/B testing, and statistical validation. Integrate ML models into production environments with robust deployment, monitoring, and maintenance processes. Implement MLOps practices including model versioning, automated testing, CI/CD, and model governance. Architect distributed ML systems capable of handling large-scale data processing and real-time inference. Document technical design decisions, ML best practices, and performance metrics for stakeholders. Provide technical leadership and mentor junior engineers and data scientists. Stay updated with the latest advancements in Machine Learning, AI, and ML system architecture. Education Bachelor’s degree in Computer Science, Computer Engineering, Information Technology, or related field + 6 years of experience, OR Master’s degree + 4 years of relevant experience. Required Experience & Skills 4-5+ years of experience with: Machine learning libraries: scikit-learn, Pandas, NumPy, Matplotlib Python programming for data science and ML development AWS services: SageMaker, Lambda, Glue, EC2, CloudWatch Data processing tools: Pandas, PyArrow, Hugging Face Datasets NLP frameworks: PyTorch, TensorFlow, Hugging Face Transformers Deep Learning & ML algorithms: supervised and unsupervised learning Neural networks: feedforward, convolutional (CNN), recurrent (RNN) Computer Vision: image classification, object detection, segmentation Natural Language Processing: text preprocessing, sentiment analysis, NER Large Language Models: BERT, GPT, T5; fine-tuning and transfer learning Recommender systems and time-series forecasting ETL processes and data pipeline development Cloud storage systems: AWS S3, Google Cloud Storage Data modeling and schema design With Warm Regards, Dibyaranjan Sahoo | Team Lead enfycon Inc. USA | INDIA | UAE A: 3921 Long Prairie Road, building 5, Flower Mound, TX - 75028 D: +1 220-212-1380 dibya@enfycon.com| www.enfycon.com",
+            "date": "10mo • Edited •",
+            "content": "#RajnishBhaskar #Manufacturer #Exporters #KitchenEssentials #KitchenUtensils #CFBR Web - https://lnkd.in/g2HaG2CY Global Manufacturing & Sourcing Partner | Kitchen Utensils & Home Decor I bridge the gap between authentic Indian craftsmanship and global retail shelves. With manufacturing bases in India and strategic operations in Brazil and the Philippines, I provide a direct, transparent link from the factory floor to your port. Our Core Expertise: ✔ Direct Manufacturing: High-quality wooden and metal handicrafts directly from Saharanpur, India. ✔ Product Sourcing & Development: Tailoring unique collections and new designs to meet global market trends. ✔ Quality Control & Compliance: Ensuring every product meets export-grade standards and sustainable material guidelines. ✔ Vendor Management: Leveraging deep roots in India’s handicraft clusters to ensure reliable supply chains. Global Logistics & Support: We understand that communication is key to international trade. We offer multilingual support to ensure zero gaps in your procurement process. 🌍 Languages: English, Português, Spanish, Tagalog, Hindi, Urdu, Punjabi, and Arabic. Let’s Build a Partnership: Whether you are looking for modest trial orders or bulk manufacturing, I am open to collaborating with: • Importers & Wholesalers • Global Retail Chains • E-commerce Brands • Private Label Buyers Contact our Global Offices: 📩 rajubhaskar088@gmail.com 🌐 https://lnkd.in/g2HaG2CY 📍 India (Manufacturing) | 📍 Brazil (South America) | 📍 Philippines (Asia - Opening Soon 🔆Handle by °°°Vansh Bhaskar°°°🙋 👉 LinkedIn - Pinterest - Instagram - X - YouTube - WhatsApp 👈",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "dibya@enfycon.com"
+                "rajubhaskar088@gmail.com"
             ],
-            "search_query": "India Python Machine Learning Engineer W2 Role",
+            "search_query": "Home decor importers and wholesalers in Asia",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-21T08:21:32",
+            "extracted_at": "2026-12-21T13:15:16",
             "match_validation": {
                 "match_status": "VALID",
-                "match_score": 100,
+                "match_score": 95,
                 "industry_match": true,
                 "location_match": true,
                 "intent_match": true,
                 "role_match": true,
-                "reason": "The post matches the requested recruitment search 'Python machine learning engineers for W2 roles in India'.",
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
                 "matched_evidence": [
-                    "data",
-                    "engineer",
-                    "engineers",
-                    "learning",
-                    "machine",
-                    "w2",
-                    "architect",
-                    "W2"
+                    "decor",
+                    "home",
+                    "buyers",
+                    "procurement",
+                    "sourcing"
                 ],
                 "validator_engine": "DETERMINISTIC"
             },
             "match_status": "VALID",
-            "match_score": 100
+            "match_score": 95
         }
     },
     {
-        "input_number": 12,
+        "input_number": 23,
+        "date_status": "old",
+        "date_filter_reason": "10 months old; maximum allowed is 6.",
+        "post": {
+            "author": "RAJNISH BHASKAR •",
+            "profile_url": "https://www.linkedin.com/in/rajnish-bhaskar-316107147/",
+            "group_name": "",
+            "date": "10mo • Edited •",
+            "content": "#GlobalTrade #RajnishBhaskar #Manufacturer #Exporters #HomeDecor Deco Marché The TJX Companies, Inc. #CFBR Collaborated with ANSARI HANDICRAFTS Web - ansarihandicraftsre.com Web - https://lnkd.in/g2HaG2CY Global Manufacturing & Sourcing Partner | Kitchen Utensils & Home Decor I bridge the gap between authentic Indian craftsmanship and global retail shelves. With manufacturing bases in India and strategic operations in Brazil and the Philippines, I provide a direct, transparent link from the factory floor to your port. Our Core Expertise: ✔ Direct Manufacturing: High-quality wooden and metal handicrafts directly from Saharanpur, India. ✔ Product Sourcing & Development: Tailoring unique collections and new designs to meet global market trends. ✔ Quality Control & Compliance: Ensuring every product meets export-grade standards and sustainable material guidelines. ✔ Vendor Management: Leveraging deep roots in India’s handicraft clusters to ensure reliable supply chains. Global Logistics & Support: We understand that communication is key to international trade. We offer multilingual support to ensure zero gaps in your procurement process. 🌍 Languages: English, Português, Spanish, Tagalog, Hindi, Urdu, Punjabi, and Arabic. Let’s Build a Partnership: Whether you are looking for modest trial orders or bulk manufacturing, I am open to collaborating with: • Importers & Wholesalers • Global Retail Chains • E-commerce Brands • Private Label Buyers Contact our Global Offices: 📩 rajubhaskar088@gmail.com 🌐 https://lnkd.in/g2HaG2CY 📍 India (Manufacturing) | 📍 Brazil (South America) | 📍 Philippines (Asia - Opening Soon Social Media Handle by °°°Vansh Bhaskar°°°🙋 👉 LinkedIn - Pinterest - Instagram - X - YouTube - WhatsApp 👈",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "rajubhaskar088@gmail.com"
+            ],
+            "search_query": "Home decor importers and wholesalers in Asia",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:15:16",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "buyers",
+                    "procurement",
+                    "sourcing"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 24,
         "date_status": "old",
         "date_filter_reason": "11 months old; maximum allowed is 6.",
         "post": {
-            "author": "",
-            "profile_url": null,
-            "group_name": "🦾 Machine Learning, Artificial Intelligence, Deep Learning, Computer Vision, Robotics, Gen AI, GPT",
+            "author": "RAJNISH BHASKAR •",
+            "profile_url": "https://www.linkedin.com/in/rajnish-bhaskar-316107147/",
+            "group_name": "",
             "date": "11mo • Edited •",
-            "content": "🌞🌍 WE ARE HIRING – MACHINE LEARNING & AI PROFESSIONALS (SOLAR & RENEWABLE ENERGY) 🚨🚨🚨 Power the energy transition with Machine Learning. Build intelligent systems that predict risk, optimize cash flow, and enable large-scale clean-energy growth. Join a global solar & renewable-energy organization using machine learning, AI, and advanced analytics to transform credit risk, collections, forecasting, and energy-finance operations across utility-scale solar, EPC projects, PPAs, and global energy portfolios. 📅 Application Window: December – January 📩 Now Accepting Résumés: siemens.hiring@outlook.com 🌍 Global Opportunities: United States | United Kingdom | Germany | Canada | Netherlands | South Africa | United Arab Emirates | Saudi Arabia | Australia | India | Singapore | France | Remote & Hybrid 💼 Career Levels: Entry-Level | Mid-Level | Senior | Management | Executive 💰 Compensation Range: $80,000 – $450,000+ per annum (role, region & experience dependent) 🔆 MACHINE LEARNING & AI DIVISIONS HIRING Energy ML Platforms | AI-Driven Credit Risk & Fraud Detection Predictive Collections & Cash-Flow Forecasting Energy Trading & PPA Analytics Order-to-Cash (O2C) Automation & ML Optimization Renewable Project Finance Analytics Digital Finance, GBS & Shared Services AI 🔻 IN-DEMAND ROLES – MACHINE LEARNING & AI (30+) • Machine Learning Engineer – Energy Finance • Senior Machine Learning Engineer – Renewables • AI Engineer – Credit Risk & Collections • Applied Scientist – Energy & Financial ML • Data Scientist – Renewable Energy Analytics • Senior Data Scientist – Predictive Risk Modeling • Credit Risk Modeling Scientist (ML) • Collections Optimization Scientist (ML) • Cash-Flow Forecasting ML Specialist • Fraud & Anomaly Detection Engineer – Energy • Energy Trading & PPA ML Analyst • Optimization Engineer – Working Capital (ML) • MLOps Engineer – Energy Platforms • ML Platform Engineer – Renewable Energy • AI Product Manager – Energy Finance • AI Solutions Architect – Clean Energy • Quantitative Analyst – Energy ML • Decision Science Lead – Renewable Finance • AI Transformation Lead – Energy Operations • Global Head of ML – Energy Finance • Director of AI & Advanced Analytics – Renewables • AI Governance & Model Risk Manager • Responsible AI & Compliance Lead • SAP / Oracle AI Integration Consultant 🧠 KEY ML TECHNOLOGIES Python | SQL | PyTorch | TensorFlow | Scikit-learn XGBoost | Time-Series Forecasting NLP for Contracts & Disputes Anomaly Detection | Credit Scoring Models MLOps | Model Governance | Cloud ML (AWS, Azure, GCP) ⚡ ALSO HIRING • AI & ML Consultants (Contract / Interim – C2C & W2) • Renewable-Energy Data Scientists • Finance AI Transformation Advisors • MLOps & Model Governance Specialists 📧 To Apply: Send your CV or résumé to siemens.hiring@outlook.com 🕒 Early applications receive priority review. 💬 Tag ML engineers, data scientists, AI leaders, and clean-energy innovators who should see this opportunity.",
-            "activity_urn": "urn:li:activity:7411071199851577344",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7411071199851577344/",
+            "content": "Ready ✅ #GlobalTrade #GlobalSuppliers #Manufacturer #Exporters #KitchenEssentials #KitchenUtensils #CFBR #RajnishBhaskar #India Global Manufacturing & Sourcing Partner | Kitchen Utensils & Home Decor I bridge the gap between authentic Indian craftsmanship and global retail shelves. With manufacturing bases in India and strategic operations in Brazil and the Philippines, I provide a direct, transparent link from the factory floor to your port. Our Core Expertise: ✔ Direct Manufacturing: High-quality wooden and metal handicrafts directly from Saharanpur, India. ✔ Product Sourcing & Development: Tailoring unique collections and new designs to meet global market trends. ✔ Quality Control & Compliance: Ensuring every product meets export-grade standards and sustainable material guidelines. ✔ Vendor Management: Leveraging deep roots in India’s handicraft clusters to ensure reliable supply chains. Global Logistics & Support: We understand that communication is key to international trade. We offer multilingual support to ensure zero gaps in your procurement process. 🌍 Languages: English, Português, Spanish, Tagalog, Hindi, Urdu, Punjabi, and Arabic. Let’s Build a Partnership: Whether you are looking for modest trial orders or bulk manufacturing, I am open to collaborating with: • Importers & Wholesalers • Global Retail Chains • E-commerce Brands • Private Label Buyers Contact our Global Offices: 📩 rajubhaskar088@gmail.com 🌐 https://lnkd.in/g2HaG2CY 📍 India (Manufacturing) | 📍 Brazil (South America) | 📍 Philippines (Asia - Opening Soon 🔆Handle by °°°Vansh Bhaskar°°°🙋 The TJX Companies, Inc. Ozeol",
+            "activity_urn": null,
+            "post_url": null,
             "emails": [
-                "siemens.hiring@outlook.com"
+                "rajubhaskar088@gmail.com"
             ],
-            "search_query": "W2 Role for Python Machine Learning Engineer in India",
+            "search_query": "Home decor importers and wholesalers in Asia",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-21T08:21:48",
+            "extracted_at": "2026-12-21T13:15:17",
             "match_validation": {
                 "match_status": "VALID",
-                "match_score": 100,
+                "match_score": 95,
                 "industry_match": true,
                 "location_match": true,
                 "intent_match": true,
                 "role_match": true,
-                "reason": "The post matches the requested recruitment search 'Python machine learning engineers for W2 roles in India'.",
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
                 "matched_evidence": [
-                    "data",
-                    "engineer",
-                    "engineers",
-                    "learning",
-                    "machine",
-                    "hiring",
-                    "we are hiring",
-                    "c2c"
+                    "decor",
+                    "home",
+                    "buyers",
+                    "procurement",
+                    "sourcing"
                 ],
                 "validator_engine": "DETERMINISTIC"
             },
             "match_status": "VALID",
-            "match_score": 100
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 27,
+        "date_status": "old",
+        "date_filter_reason": "7 months old; maximum allowed is 6.",
+        "post": {
+            "author": "",
+            "profile_url": null,
+            "group_name": "",
+            "date": "7mo • Edited •",
+            "content": "Still sourcing everything from China in 2026 - is that a real choice? Look at what's changed: 25% US tariffs on Chinese home decor. Labour costs in China have tripled in 10 years. Indian handmade products are selling in Europe at 5x their factory price. The numbers tell a different story now. These aren't passing trends. They're structural shifts, and the buyers responding strategically are finding India isn't just a backup. For certain categories, it's an upgrade. Block-printed home textile from Jaipur. Brass decor from Moradabad. A hand-knotted rug from Bhadohi. These are not cheaper versions of Chinese products. They are different products - and buyers in Europe and the US are paying premium prices for them. That's the opportunity most importers are still missing. Not because the products aren't good enough. Not because India can't deliver. But because nobody has shown them the full picture yet. We did exactly that in our latest blog. If you're an importer rethinking your sourcing mix, this article is worth your time. #indiasourcing #procurement #import #sourcing #sourcingfromindia #supplychain #tariff #homedecor #Export #exim #azoonis #buyingagency #indiaexport #indiaimport #textile #rugs #furnishings #Tariff #ChinaPlusOne #DeRisking #SupplyChainDiversity #Sourcing2026 #HomeDecor #Handicrafts #ArtisanalProducts #HandmadeInIndia #BrassDecor #BlockPrint #Importer #Buyer #RetailBuyer #ProductSourcing #SourcingAgent #BuyingAgent",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Buyers of home decor products from China",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:15:35",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "buyer",
+                    "buyers",
+                    "procurement"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 29,
+        "date_status": "old",
+        "date_filter_reason": "8 months old; maximum allowed is 6.",
+        "post": {
+            "author": "Emma Zhou •",
+            "profile_url": "https://www.linkedin.com/in/emmazhou-homedecor/",
+            "group_name": "",
+            "date": "8mo •",
+            "content": "\"What China’s glass export tax rebate change really means for buyers\" Policy changes often look technical at first. But in real sourcing work, they rarely stay technical for long. They usually show up later in quotations, shipment timing, packaging decisions, and supplier behavior. In this new issue of Home Decor &Furnishings Outlook, I break down why this is not simply a “glass product” story, but a code-based sourcing issue that buyers need to review more carefully. The article looks at three practical points: 📌why HS code accuracy matters more than product naming. 📌why many glass categories now follow a staged 13% → 9% → 0 logic. 📌what buyers should review now before discussions narrow to price alone. For importers, wholesalers, retailers, and home brands sourcing glass home decor from China, this is not just a tax update. It is a supply chain signal. If you work with glass home decor sourcing, this is a good time to review the details behind your current and upcoming items more carefully. #HomeDecor #HomeFurnishings #GlassDecor #GlobalSourcing #SupplyChain #ChinaExports #ImportExport #BuyerInsights #SourcingStrategy #HomeDecorBusiness",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Buyers of home decor products from China",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:15:36",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "buyers",
+                    "sourcing",
+                    "importers"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 31,
+        "date_status": "old",
+        "date_filter_reason": "10 months old; maximum allowed is 6.",
+        "post": {
+            "author": "Rishabh Sharma •",
+            "profile_url": "https://www.linkedin.com/in/rishabh-sharma-2a516015a/",
+            "group_name": "",
+            "date": "10mo •",
+            "content": "I’m excited to formally introduce my company Rigur Decor Private Limited, a sourcing and décor solutions company focused on building reliable, sustainable supply chains for global markets. Rigur Decor was founded with the vision of connecting international buyers, brands, and hospitality projects with trusted manufacturers and artisan partners across India. We specialize in sourcing, product development, and vendor management for décor and lifestyle categories, with a strong emphasis on ethical practices, quality assurance, and export readiness. ⭐ We support brands and businesses with: - Strategic vendor #sourcing and onboarding - #Sustainable and ethical procurement - #ProductDevelopment and #Sampling coordination - Quality control and compliance for international standards - #Export-oriented supply chain support 🎯 Our sourcing capabilities span multiple décor categories, including home décor, tabletop, soft furnishings, handcrafted products, and project-based décor solutions for retail and hospitality environments. Rigur Decor is built for businesses looking to scale responsibly, whether you’re launching a new product line, diversifying suppliers, or sourcing from India for global distribution. I look forward to connecting with buyers, designers, retailers, hospitality professionals, and sourcing partners. Please feel free to reach out if there’s an opportunity to collaborate or if Rigur Decor can support your sourcing needs. Here’s to building meaningful partnerships and sustainable growth 🌍🌱 #RigurDecor #GlobalSourcing #SustainableSourcing #InternationalTrade #EthicalManufacturing #SupplyChain #HomeDecor #DesignIndustry #Entrepreneurship",
+            "activity_urn": "urn:li:activity:7420099291370835968",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7420099291370835968/",
+            "emails": [],
+            "search_query": "Home decor suppliers with international distribution capabilities",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:15:53",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "suppliers",
+                    "buyers",
+                    "procurement",
+                    "sourcing"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 37,
+        "date_status": "old",
+        "date_filter_reason": "11 months old; maximum allowed is 6.",
+        "post": {
+            "author": "Rakesh Singh •",
+            "profile_url": "https://www.linkedin.com/in/rakeshsinghomsarva/",
+            "group_name": "",
+            "date": "11mo •",
+            "content": "Now Open for New Retail & Wholesale Partnerships – EU & UK We are OM SARVA INTERNATIONAL PVT. LTD., an Indian manufacturer & exporter of handcrafted bags, home décor, and accessories, supplying retailers across Europe, the UK, and the USA. We are currently looking to collaborate with: • Retailers & Boutiques • Wholesalers & Importers • Concept stores & Home décor buyers What we offer: ✔ Handmade & sustainable products ✔ Fast sample development (1 week) ✔ Production lead time (4–6 weeks) ✔ Flexible MOQs ✔ EU & UK export experience If you are looking for a reliable sourcing partner for upcoming collections (Winter reorders / Spring–Summer 2026), we’d be delighted to connect. 📩 Please feel free to comment or message us directly. — Rakesh Singh Managing Director OM SARVA INTERNATIONAL PVT. LTD. Email: info@omsarvainternational.com Website: https://lnkd.in/gh2DuFMB Phone / WhatsApp: +91 9891545452 | +91 9891535354 | +91 9891545458",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "info@omsarvainternational.com"
+            ],
+            "search_query": "Home Decor retailers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:16:14",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "buyers",
+                    "sourcing",
+                    "importers"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 38,
+        "date_status": "old",
+        "date_filter_reason": "9 months old; maximum allowed is 6.",
+        "post": {
+            "author": "Akanksha Garg •",
+            "profile_url": "https://www.linkedin.com/in/akankshagargik/",
+            "group_name": "",
+            "date": "9mo •",
+            "content": "Hello Connections, We are actively looking to connect with serious importers, wholesale buyers, retailers, and distributors in the UAE & Saudi Arabia for our premium range of Indian Handicrafts, Metal Home Décor & Wooden Products. 🌟 Our Specialization: ✨ Metal Home Décor & Tableware ✨ Planters, Vases & Decorative Bowls ✨ Candle Holders & Hurricanes ✨ Decorative Trays & Baskets ✨ Metal Furniture & Accent Pieces ✨ Retail & Private Label Décor Products We offer: ✔ Authentic Indian craftsmanship ✔ Competitive export pricing ✔ Reliable quality control ✔ On-time production & shipment ✔ Customization & bulk supply If you are sourcing unique handcrafted décor products for your retail store, brand, hotel projects, or distribution network — let’s connect and explore a long-term partnership. We believe in building business relationships based on trust, quality & commitment. 📩 Feel free to message me directly or email us for our latest catalog. I K HANDICRAFT Since 2012 | Moradabad, India 📧 INFO@IKHANDICRAFT.com #IndianHandicrafts #HomeDecor #MetalDecor #WoodenDecor #TabletopDecor #ImportExport #UAEbusiness #SaudiBusiness #Wholesale #RetailBuyers #InteriorDesign #HospitalitySuppliers #Moradabad #GlobalTrade #ExportBusiness",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "info@ikhandicraft.com"
+            ],
+            "search_query": "Home Decor retailers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:16:14",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "buyers",
+                    "sourcing",
+                    "importers"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
+        }
+    },
+    {
+        "input_number": 42,
+        "date_status": "old",
+        "date_filter_reason": "9 months old; maximum allowed is 6.",
+        "post": {
+            "author": "Arjun Maniktala •",
+            "profile_url": "https://www.linkedin.com/in/arjun-maniktala-bb97b3165/",
+            "group_name": "",
+            "date": "9mo •",
+            "content": "Building timeless home décor, crafted in India for the world. I’m Arjun, Founder at Bharat Kraaft — we manufacture and export premium handcrafted home décor in metal, wood, glass & marble. From tabletop accents to lighting and statement pieces, we help global brands build collections that stand out. If you’re a home décor importer, retailer, online brand, or hospitality buyer looking for a reliable sourcing partner with strong design + quality control — let’s connect. DM me or comment “CATALOG” and I’ll share our latest collection. #BharatKraaft #HomeDecorSourcing #HandcraftedInIndia #GlobalSourcing #HomeDecorBrand #WholesaleHomeDecor #HospitalitySuppliers #RetailBuyers #InteriorDecor #ExportFromIndia #TradeFair #FounderStory #ihgf #ihgfdelhifair #ambiente #epch",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Home Decor retailers",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T13:16:15",
+            "match_validation": {
+                "match_status": "VALID",
+                "match_score": 95,
+                "industry_match": true,
+                "location_match": true,
+                "intent_match": true,
+                "role_match": true,
+                "reason": "The post matches the requested B2B search 'Home Decor Importers, Wholesalers & Suppliers'.",
+                "matched_evidence": [
+                    "decor",
+                    "home",
+                    "buyer",
+                    "sourcing",
+                    "importer"
+                ],
+                "validator_engine": "DETERMINISTIC"
+            },
+            "match_status": "VALID",
+            "match_score": 95
         }
     }
 ]

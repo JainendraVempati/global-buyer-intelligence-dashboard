@@ -18,6 +18,7 @@ import json
 import logging
 import re
 import sqlite3
+from urllib.parse import urlparse, urlunparse
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -98,7 +99,13 @@ def extract_email_list(value: Any) -> list[str]:
 
 def normalize_url(value: Any) -> str | None:
     value = clean_text(value)
-    return value.rstrip("/") if value else None
+    if not value:
+        return None
+    parsed = urlparse(value)
+    if parsed.scheme and parsed.netloc:
+        cleaned = parsed._replace(query="", fragment="")
+        return urlunparse(cleaned).rstrip("/")
+    return value.rstrip("/")
 
 
 def make_source_key(post: dict[str, Any]) -> str:

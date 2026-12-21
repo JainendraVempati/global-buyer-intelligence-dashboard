@@ -263,8 +263,39 @@ def normalize_employment_types(post):
     post["employment_types_normalized"] = normalized
 
 
-def filter_recruitment_post(post):
-    """Apply recruitment-specific normalization and recruiter validation."""
+_RECRUITMENT_GENERIC_WORDS = frozenset({
+    "find", "looking", "for", "and", "the", "in", "of", "to", "with", "on", "at", "by",
+    "jobs", "job", "roles", "role", "positions", "position", "openings", "opening",
+    "opportunities", "opportunity", "developer", "developers", "dev", "engineer",
+    "engineers", "engineering", "programmer", "programmers", "architect", "architects",
+    "consultant", "consultants", "specialist", "specialists", "analyst", "analysts",
+    "manager", "managers", "lead", "senior", "junior", "mid", "staff", "principal",
+    "full", "stack", "fullstack", "backend", "frontend", "software", "web",
+    "remote", "hybrid", "onsite", "contract", "fulltime", "permanent", "c2c", "w2", "c2h",
+})
+
+
+def _recruitment_specific_keywords(search_context: dict | None) -> list[str]:
+    if not isinstance(search_context, dict):
+        return []
+    parts = [
+        str(search_context.get("original_query") or ""),
+        " ".join(str(x) for x in (search_context.get("required_skills") or [])),
+        " ".join(str(x) for x in (search_context.get("target_roles") or [])),
+    ]
+    combined = " ".join(parts).lower()
+    loc_words = {w for aliases in COUNTRY_ALIASES.values() for a in aliases for w in re.findall(r"[a-z0-9]+", a)}
+    tokens: list[str] = []
+    for tok in re.findall(r"[a-z0-9+#]{2,}", combined):
+        if tok in _RECRUITMENT_GENERIC_WORDS or tok in loc_words:
+            continue
+        if (len(tok) >= 3 or tok in {"ml", "ai", "qa", "go", "c#", "c++"}) and tok not in tokens:
+            tokens.append(tok)
+    return tokens
+
+
+def filter_recruitment_post(post, search_context: dict | None = None):
+    """Apply recruitment-specific normalization, query-context filtering, and recruiter validation."""
     post["search_mode"] = MODE_RECRUITMENT
     normalize_employment_types(post)
 
@@ -277,6 +308,40 @@ def filter_recruitment_post(post):
         post["relevance_status"] = "GENERAL_RECRUITMENT"
     else:
         post["relevance_status"] = "IRRELEVANT"
+
+    # Enforce strict location & skill/domain alignment when search_context is provided
+    if search_context and post.get("relevance_status") == "RELEVANT_JOB":
+        req_country = _requested_country(search_context)
+        if req_country:
+            loc_parts = [
+                str(post.get("country") or ""),
+                " ".join(post.get("location") or []) if isinstance(post.get("location"), list) else str(post.get("location") or ""),
+                str(post.get("original_content") or post.get("content") or "")[:600],
+            ]
+            post_country = _canonical_country(" ".join(loc_parts))
+            if not post_country or post_country != req_country:
+                post["qualification_status"] = "REJECTED_LOCATION"
+                post["qualification_reason"] = f"Job location ({post_country or 'unverified'}) does not match requested country ({req_country.upper()})."
+                post["relevance_status"] = "REJECTED_LOCATION"
+                post["is_job_requirement"] = False
+                post["post_category"] = "IRRELEVANT"
+
+        if post.get("relevance_status") == "RELEVANT_JOB":
+            spec_kws = _recruitment_specific_keywords(search_context)
+            if spec_kws:
+                rec_blob = " ".join([
+                    str(post.get("job_title") or ""),
+                    " ".join(post.get("related_titles") or []) if isinstance(post.get("related_titles"), list) else str(post.get("related_titles") or ""),
+                    " ".join(post.get("required_skills") or []) if isinstance(post.get("required_skills"), list) else str(post.get("required_skills") or ""),
+                    str(post.get("summary") or ""),
+                    str(post.get("original_content") or post.get("content") or "")[:1200],
+                ]).lower()
+                if not any(re.search(rf"\b{re.escape(kw)}\b", rec_blob) if kw.isalnum() else kw in rec_blob for kw in spec_kws):
+                    post["qualification_status"] = "REJECTED_ROLE"
+                    post["qualification_reason"] = f"Job does not match requested skills/domain ({', '.join(spec_kws[:4])})."
+                    post["relevance_status"] = "REJECTED_ROLE"
+                    post["is_job_requirement"] = False
+                    post["post_category"] = "IRRELEVANT"
 
     has_recruiter_contact = any([
         bool(post.get("recruiter_email")),
@@ -337,6 +402,48 @@ COUNTRY_ALIASES = {
     "china": {"china", "chinese", "qingdao", "shanghai", "shenzhen", "guangzhou", "ningbo", "beijing", "foshan"},
     "uae": {"uae", "united arab emirates", "dubai", "abu dhabi", "sharjah"},
     "australia": {"australia", "australian", "sydney", "melbourne", "brisbane"},
+    "japan": {"japan", "japanese", "tokyo", "osaka", "yokohama", "kyoto", "nagoya", "fukuoka", "sapporo"},
+    "germany": {"germany", "german", "berlin", "munich", "frankfurt", "hamburg", "stuttgart", "cologne"},
+    "france": {"france", "french", "paris", "lyon", "marseille", "toulouse"},
+    "singapore": {"singapore", "singaporean"},
+    "netherlands": {"netherlands", "dutch", "amsterdam", "rotterdam", "utrecht", "eindhoven"},
+    "ireland": {"ireland", "irish", "dublin", "cork", "galway"},
+    "switzerland": {"switzerland", "swiss", "zurich", "geneva", "basel"},
+    "sweden": {"sweden", "swedish", "stockholm", "gothenburg"},
+    "poland": {"poland", "polish", "warsaw", "krakow", "wroclaw"},
+    "spain": {"spain", "spanish", "madrid", "barcelona"},
+    "italy": {"italy", "italian", "milan", "rome"},
+    "south korea": {"south korea", "korean", "seoul", "busan"},
+    "brazil": {"brazil", "brazilian", "sao paulo", "rio de janeiro"},
+    "mexico": {"mexico", "mexican", "mexico city", "guadalajara", "monterrey"},
+    "new zealand": {"new zealand", "auckland", "wellington"},
+    "saudi arabia": {"saudi arabia", "riyadh", "jeddah"},
+    "qatar": {"qatar", "doha"},
+    "philippines": {"philippines", "manila", "cebu"},
+    "malaysia": {"malaysia", "kuala lumpur"},
+    "indonesia": {"indonesia", "jakarta"},
+    "vietnam": {"vietnam", "ho chi minh", "hanoi"},
+}
+
+# Standard world countries so any country name (beyond the alias/city table above) is recognized dynamically
+_WORLD_COUNTRIES = {
+    "afghanistan", "albania", "algeria", "andorra", "angola", "argentina", "armenia",
+    "austria", "azerbaijan", "bahrain", "bangladesh", "belarus", "belgium", "belize",
+    "benin", "bhutan", "bolivia", "bosnia", "botswana", "brunei", "bulgaria",
+    "cambodia", "cameroon", "chile", "colombia", "costa rica", "croatia", "cuba",
+    "cyprus", "czech republic", "czechia", "denmark", "dominican republic", "ecuador",
+    "egypt", "el salvador", "estonia", "ethiopia", "fiji", "finland", "georgia",
+    "ghana", "greece", "guatemala", "haiti", "honduras", "hong kong", "hungary",
+    "iceland", "iran", "iraq", "israel", "jamaica", "jordan", "kazakhstan", "kenya",
+    "kuwait", "kyrgyzstan", "laos", "latvia", "lebanon", "libya", "lithuania",
+    "luxembourg", "madagascar", "malawi", "maldives", "mali", "malta", "mauritius",
+    "moldova", "monaco", "mongolia", "montenegro", "morocco", "mozambique", "myanmar",
+    "namibia", "nepal", "nicaragua", "niger", "nigeria", "north macedonia", "norway",
+    "oman", "pakistan", "palestine", "panama", "paraguay", "peru", "portugal",
+    "puerto rico", "romania", "russia", "rwanda", "senegal", "serbia", "slovakia",
+    "slovenia", "somalia", "south africa", "sri lanka", "sudan", "syria", "taiwan",
+    "tajikistan", "tanzania", "thailand", "tunisia", "turkey", "turkiye", "turkmenistan",
+    "uganda", "ukraine", "uruguay", "uzbekistan", "venezuela", "yemen", "zambia", "zimbabwe",
 }
 
 
@@ -347,7 +454,10 @@ def _canonical_country(text: str | None) -> str | None:
     for canon, aliases in COUNTRY_ALIASES.items():
         if any(re.search(rf"\b{re.escape(alias)}\b", low) for alias in aliases):
             return canon
-    return low
+    for country in _WORLD_COUNTRIES:
+        if re.search(rf"\b{re.escape(country)}\b", low):
+            return country
+    return None
 
 
 def _requested_country(search_context: dict | None) -> str | None:
@@ -357,7 +467,12 @@ def _requested_country(search_context: dict | None) -> str | None:
     if isinstance(loc, dict):
         raw = loc.get("country") or loc.get("raw_text")
         if raw:
-            return _canonical_country(str(raw))
+            canon = _canonical_country(str(raw))
+            if canon:
+                return canon
+            # Fall back to the AI-extracted country/location string itself
+            if loc.get("country"):
+                return str(loc["country"]).strip().lower()
     orig = search_context.get("original_query") or ""
     return _canonical_country(str(orig))
 
@@ -977,7 +1092,7 @@ def run_filtering(search_mode: str | None = None, search_context: dict | None = 
                     "post_url": post.get("post_url"),
                 })
         else:
-            filter_recruitment_post(post)
+            filter_recruitment_post(post, search_context=active_context)
 
         if date_result == "KEEP":
             eligible_posts.append(post)

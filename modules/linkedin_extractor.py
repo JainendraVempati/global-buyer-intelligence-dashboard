@@ -24,7 +24,7 @@ OUTPUT_FILE = DATA_DIR / "linkedin_posts.json"
 PROGRESS_FILE = DATA_DIR / "linkedin_extraction_progress.json"
 DEBUG_DIR = DATA_DIR / "linkedin_debug"
 
-SCROLL_ROUNDS = 3
+SCROLL_ROUNDS = 6
 SCROLL_WAIT_MS = 2500
 MAX_RETRIES = 2
 PAGE_LOAD_TIMEOUT = 120000
@@ -631,6 +631,8 @@ async def wait_for_posts(page):
 # ============================================================
 
 async def scroll_for_posts(page):
+    prev_count = 0
+    stagnant_rounds = 0
     for round_number in range(1, SCROLL_ROUNDS + 1):
         await page.evaluate("""
         () => {
@@ -641,12 +643,28 @@ async def scroll_for_posts(page):
         }
         """)
 
+        # Click "Show more results" if LinkedIn pauses infinite scroll behind a button
+        try:
+            show_more = page.locator("button:has-text('Show more results'), button:has-text('See more results')").first
+            if await show_more.count() > 0 and await show_more.is_visible():
+                await show_more.click()
+                await page.wait_for_timeout(1500)
+        except Exception:
+            pass
+
         await page.wait_for_timeout(SCROLL_WAIT_MS)
 
         locator = await detect_post_containers(page)
         count = await locator.count() if locator else 0
 
         print(f"Scroll {round_number}: {count} detected containers")
+        if count <= prev_count:
+            stagnant_rounds += 1
+            if round_number >= 4 and stagnant_rounds >= 2:
+                break
+        else:
+            stagnant_rounds = 0
+        prev_count = count
 
 
 # ============================================================

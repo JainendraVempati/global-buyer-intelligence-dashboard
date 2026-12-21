@@ -35,6 +35,9 @@ _B2B_BUYER_TERMS = (
     "buyer", "buyers", "importer", "importers", "retailer", "retailers", "wholesaler",
     "wholesalers", "distributor", "distributors", "purchasing", "procurement", "sourcing",
     "looking for suppliers", "seeking suppliers", "retail store", "store owner",
+    "boutique", "showroom", "interior design", "interior designer", "home furnishing",
+    "stockist", "dealer", "dealers", "merchandising", "category manager",
+    "buying", "import", "retail", "shop", "ecommerce", "e-commerce",
 )
 
 _B2B_SELLER_TERMS = (
@@ -199,7 +202,7 @@ def validate_b2b_match(
             "validator_engine": "DETERMINISTIC",
         }
 
-    if intent_match and location_match and not location_conflict and score >= 70:
+    if intent_match and location_match and not location_conflict and score >= 62:
         return {
             "match_status": "VALID",
             "match_score": min(score, 100),

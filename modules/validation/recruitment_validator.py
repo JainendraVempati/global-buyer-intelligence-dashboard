@@ -30,7 +30,39 @@ _LOCATION_ALIASES: dict[str, set[str]] = {
     },
     "uae": {"uae", "united arab emirates", "dubai", "abu dhabi", "sharjah"},
     "australia": {"australia", "australian", "sydney", "melbourne", "brisbane"},
+    "japan": {"japan", "japanese", "tokyo", "osaka", "yokohama", "kyoto", "nagoya", "fukuoka", "sapporo"},
+    "germany": {"germany", "german", "berlin", "munich", "frankfurt", "hamburg", "stuttgart", "cologne"},
+    "france": {"france", "french", "paris", "lyon", "marseille", "toulouse"},
+    "singapore": {"singapore", "singaporean"},
+    "netherlands": {"netherlands", "dutch", "amsterdam", "rotterdam", "utrecht", "eindhoven"},
+    "ireland": {"ireland", "irish", "dublin", "cork", "galway"},
+    "switzerland": {"switzerland", "swiss", "zurich", "geneva", "basel"},
+    "sweden": {"sweden", "swedish", "stockholm", "gothenburg"},
+    "poland": {"poland", "polish", "warsaw", "krakow", "wroclaw"},
+    "spain": {"spain", "spanish", "madrid", "barcelona"},
+    "italy": {"italy", "italian", "milan", "rome"},
+    "china": {"china", "chinese", "beijing", "shanghai", "shenzhen", "guangzhou"},
+    "south korea": {"south korea", "korean", "seoul", "busan"},
+    "brazil": {"brazil", "brazilian", "sao paulo", "rio de janeiro"},
+    "mexico": {"mexico", "mexican", "mexico city", "guadalajara", "monterrey"},
+    "new zealand": {"new zealand", "auckland", "wellington"},
+    "saudi arabia": {"saudi arabia", "riyadh", "jeddah"},
+    "qatar": {"qatar", "doha"},
+    "philippines": {"philippines", "manila", "cebu"},
+    "malaysia": {"malaysia", "kuala lumpur"},
+    "indonesia": {"indonesia", "jakarta"},
+    "vietnam": {"vietnam", "ho chi minh", "hanoi"},
 }
+
+_GENERIC_ROLE_WORDS = frozenset({
+    "developer", "developers", "dev", "engineer", "engineers", "engineering",
+    "programmer", "programmers", "architect", "architects", "consultant", "consultants",
+    "specialist", "specialists", "analyst", "analysts", "manager", "managers",
+    "lead", "senior", "junior", "mid", "staff", "principal", "associate",
+    "full", "stack", "fullstack", "backend", "frontend", "software", "web",
+    "application", "applications", "systems", "system", "technical", "tech",
+    "it", "intern", "internship", "trainee", "fresher",
+})
 
 _STOP_WORDS = frozenset({
     "find", "looking", "for", "and", "the", "with", "from", "that", "this", "are",
@@ -102,11 +134,16 @@ def _has_term(text: str, term: str) -> bool:
     return bool(re.search(rf"\b{re.escape(norm_term)}\b", text))
 
 
+from modules.filtering import _WORLD_COUNTRIES
+
 def _canonical_locations(text: str) -> set[str]:
     found: set[str] = set()
     for canon, aliases in _LOCATION_ALIASES.items():
         if any(_has_term(text, alias) for alias in aliases):
             found.add(canon)
+    for country in _WORLD_COUNTRIES:
+        if _has_term(text, country):
+            found.add(country)
     return found
 
 
@@ -222,15 +259,19 @@ def validate_recruitment_match(
     evidence: list[str] = []
 
     # 1. Domain / skill / industry match
-    matched_core = sorted(t for t in core_terms if _has_term(text, t))
-    matched_synonyms = sorted(t for t in expanded_terms if t not in matched_core and _has_term(text, t))
+    specific_terms = {t for t in core_terms if t not in _GENERIC_ROLE_WORDS}
+    check_terms = specific_terms if specific_terms else core_terms
+    expanded_specific = _expand_terms(check_terms) if specific_terms else expanded_terms
+
+    matched_core = sorted(t for t in check_terms if _has_term(text, t))
+    matched_synonyms = sorted(t for t in expanded_specific if t not in matched_core and _has_term(text, t))
     if matched_core:
         industry_match = True
         evidence.extend(matched_core[:5])
     elif matched_synonyms:
         industry_match = True
         evidence.extend(matched_synonyms[:4])
-    elif not core_terms:
+    elif not check_terms:
         industry_match = True
     else:
         industry_match = False
@@ -280,8 +321,9 @@ def validate_recruitment_match(
         location_match = False
         location_conflict = True
     else:
-        # Location not mentioned explicitly -> neutral, do not hard-reject solely for omission
-        location_match = True
+        # Requested country was specified, but post omitted any recognizable location:
+        # do NOT mark location_match=True (cannot be auto-VALID; requires review/rejection).
+        location_match = False
         location_conflict = False
 
     # 5. Scoring & status decision

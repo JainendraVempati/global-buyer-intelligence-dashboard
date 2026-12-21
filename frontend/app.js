@@ -918,7 +918,17 @@ function updatePipeline(s) {
       const target = s.last_result.search_mode === "B2B_LEAD_GENERATION" ? "leads" : "jobs";
       openBtn.style.display = "inline-flex";
       openBtn.textContent = target === "leads" ? "View Business Leads →" : "View Job Requirements →";
-      openBtn.onclick = () => nav(target);
+      openBtn.onclick = () => {
+        const origQuery = s.last_result.original_query || "";
+        if (target === "leads") {
+          if ($("#leadSearch")) $("#leadSearch").value = origQuery;
+          if ($("#leadLocation")) $("#leadLocation").value = "";
+        } else {
+          if ($("#jobSearch")) $("#jobSearch").value = origQuery;
+          if ($("#jobLocation")) $("#jobLocation").value = "";
+        }
+        nav(target);
+      };
     } else {
       openBtn.style.display = "none";
     }

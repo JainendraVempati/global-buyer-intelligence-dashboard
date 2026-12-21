@@ -92,7 +92,7 @@ def test_search_history_and_personalized_filtering_isolated(two_user_clients, mo
     assert len(c1.get("/api/search-history").json()["items"]) == 1
     assert len(c2.get("/api/search-history").json()["items"]) == 0
 
-    # User 1 selects j1 and views j2; j1 hides by default for User 1, j2 stays visible
+    # User 1 selects j1 and views j2; both remain visible until an email is actually SENT
     assert (
         c1.post(f"/api/jobs/{j1}/activity", headers={"X-CSRF-Token": csrf1}, json={"status": "SELECTED"}).status_code
         == 200
@@ -103,7 +103,7 @@ def test_search_history_and_personalized_filtering_isolated(two_user_clients, mo
     )
 
     u1_jobs = c1.get("/api/jobs").json()
-    assert [j["id"] for j in u1_jobs] == [j2]
+    assert {j["id"] for j in u1_jobs} == {j1, j2}
     assert len(c1.get("/api/jobs?include_processed=true").json()) == 2
 
     # User 2 still sees both j1 and j2
@@ -129,12 +129,12 @@ def test_search_history_and_personalized_filtering_isolated(two_user_clients, mo
     assert act1["summary"]["completed"] == 0
     assert act2["summary"]["total"] == 0
 
-    # When User 1 drafts & completes (sends) Python Developer (j2), it is hidden from User 1's future searches
+    # When User 1 drafts Python Developer (j2), it stays visible; once SENT, it is hidden from User 1's future searches
     assert (
         c1.post(f"/api/jobs/{j2}/activity", headers={"X-CSRF-Token": csrf1}, json={"status": "DRAFTED"}).status_code
         == 200
     )
-    assert c1.get("/api/jobs?q=Python").json() == []
+    assert [j["id"] for j in c1.get("/api/jobs?q=Python").json()] == [j2]
     assert [j["id"] for j in c2.get("/api/jobs?q=Python").json()] == [j2]
 
     assert (
@@ -148,3 +148,54 @@ def test_search_history_and_personalized_filtering_isolated(two_user_clients, mo
     assert act1_after["summary"]["sent"] == 1
     assert act1_after["summary"]["completed"] == 1
     assert c2.get("/api/activity").json()["summary"]["total"] == 0
+
+
+def test_api_jobs_strict_query_and_country_filtering(two_user_clients):
+    c1, _, j1, j2, _, _ = two_user_clients
+    # j1 is Java in USA, j2 is Python in India (from fixture) or let's insert an India Python job & Japan Python job
+    with recruitiq_app.db_conn() as conn:
+        with conn:
+            conn.execute(
+                """INSERT INTO job_requirements (source_key, job_title, required_skills, location, country, created_at)
+                VALUES ('url:india_py', 'Python Full Stack Developer', '["Python", "Django"]', '["Bengaluru, India"]', 'India', '2026-12-20T00:00:00Z')"""
+            )
+            conn.execute(
+                """INSERT INTO job_requirements (source_key, job_title, required_skills, location, country, created_at)
+                VALUES ('url:japan_py', 'Python Full Stack Developer', '["Python", "FastAPI"]', '["Tokyo, Japan"]', 'Japan', '2026-12-20T00:00:00Z')"""
+            )
+            conn.execute(
+                """INSERT INTO job_requirements (source_key, job_title, required_skills, location, country, created_at)
+                VALUES ('url:india_java', 'Java Full Stack Developer', '["Java", "Spring"]', '["Pune, India"]', 'India', '2026-12-20T00:00:00Z')"""
+            )
+
+    res = c1.get("/api/jobs?q=Python Full Stack Developers in India").json()
+    titles_countries = [(r["job_title"], r["country"]) for r in res]
+    assert titles_countries == [("Python Full Stack Developer", "India")]
+
+
+def test_normalize_url_strips_tracking_query_params():
+    u1 = database_manager.make_source_key({"post_url": "https://www.linkedin.com/posts/abc-123/?utm_source=share&rcm=xyz"})
+    u2 = database_manager.make_source_key({"post_url": "https://www.linkedin.com/posts/abc-123"})
+    assert u1 == u2
+
+
+def test_api_leads_accented_query_and_role_words(two_user_clients):
+    c1, _, _, _, _, _ = two_user_clients
+    with recruitiq_app.db_conn() as conn:
+        with conn:
+            conn.execute(
+                """INSERT INTO business_leads (
+                    source_key, business_name, business_category, business_type,
+                    business_role, lead_classification, qualification_status,
+                    products, location, country, created_at
+                ) VALUES (
+                    'url:usa_decor', 'Avenue Home Living', 'Home Decor', 'Retailer',
+                    'BUYER', 'RETAILER', 'QUALIFIED',
+                    '["Accent Furniture", "Lighting"]', '["Chicago, USA"]', 'USA', '2026-12-20T00:00:00Z'
+                )"""
+            )
+    res = c1.get(
+        "/api/leads?q=Home%20D%C3%A9cor%20Retailers%2C%20Wholesalers%2C%20Importers%20and%20Purchasing%20Managers%20in%20USA"
+    ).json()
+    names = [item["business_name"] for item in res["items"]]
+    assert "Avenue Home Living" in names

@@ -3,9 +3,11 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import sqlite3
 import threading
 import traceback
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -27,10 +29,11 @@ from modules.ai_manager import (
 )
 from modules.auth.auth_dependencies import get_auth_db, get_current_user, require_csrf
 from modules.database_manager import migrate_schema, record_user_search
-from modules.filtering import parse_linkedin_age
+from modules.filtering import COUNTRY_ALIASES, _canonical_country, parse_linkedin_age
 from modules.services.activity_service import (
     filter_jobs_for_user,
     filter_leads_for_user,
+    filter_posts_for_user,
     get_user_dashboard_metrics,
 )
 from routers.auth_routes import router as auth_router
@@ -366,6 +369,133 @@ def dashboard(current_user: dict[str, Any] = Depends(get_current_user)):
     }
 
 
+_SEARCH_STOP_WORDS = frozenset({
+    "in", "for", "and", "the", "of", "to", "with", "on", "at", "by", "or", "a", "an",
+    "find", "looking", "seeking", "show", "me", "all", "get", "jobs", "job", "roles", "role",
+    "positions", "position", "openings", "opening", "opportunities", "opportunity",
+})
+_GENERIC_JOB_TOKENS = frozenset({
+    "developer", "developers", "dev", "engineer", "engineers", "engineering",
+    "programmer", "programmers", "architect", "architects", "consultant", "consultants",
+    "specialist", "specialists", "analyst", "analysts", "manager", "managers",
+    "lead", "senior", "junior", "mid", "staff", "principal", "associate",
+    "full", "stack", "fullstack", "backend", "frontend", "software", "web",
+})
+_LOC_ALIAS_WORDS = frozenset(
+    w for aliases in COUNTRY_ALIASES.values() for a in aliases for w in re.findall(r"[a-z0-9]+", a.lower())
+)
+
+
+def _fold_accents(text: str) -> str:
+    return "".join(
+        ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch)
+    )
+
+
+def _parse_query_filters(q: str, location: str = "") -> tuple[str | None, list[str], list[str]]:
+    """Return (requested_country, specific_terms, all_terms) from q and location."""
+    q_folded = _fold_accents(q)
+    loc_folded = _fold_accents(location)
+    req_country = _canonical_country(loc_folded) if loc_folded.strip() else None
+    if not req_country and q_folded.strip():
+        req_country = _canonical_country(q_folded)
+
+    all_terms: list[str] = []
+    for tok in re.findall(r"[a-z0-9+#]{2,}", q_folded.lower()):
+        if tok in _SEARCH_STOP_WORDS:
+            continue
+        if req_country and tok in COUNTRY_ALIASES.get(req_country, set()):
+            continue
+        if tok not in all_terms:
+            all_terms.append(tok)
+
+    specific_terms = [t for t in all_terms if t not in _GENERIC_JOB_TOKENS and t not in _LOC_ALIAS_WORDS]
+    return req_country, specific_terms, all_terms
+
+
+def _term_in_blob(term: str, blob: str) -> bool:
+    candidates = [term]
+    if len(term) > 3 and term.endswith("s"):
+        candidates.append(term[:-1])
+    for cand in candidates:
+        if cand.isalnum():
+            if re.search(rf"\b{re.escape(cand)}\b", blob):
+                return True
+        elif cand in blob:
+            return True
+    return False
+
+
+def _job_matches_query(item: dict[str, Any], req_country: str | None, specific_terms: list[str], all_terms: list[str]) -> bool:
+    if req_country:
+        loc_blob = _fold_accents(" ".join([
+            str(item.get("country") or ""),
+            " ".join(item.get("location") or []),
+        ])).strip()
+        item_country = _canonical_country(loc_blob)
+        if not item_country or item_country != req_country:
+            return False
+
+    search_terms = specific_terms if specific_terms else all_terms
+    if not search_terms:
+        return True
+
+    blob = _fold_accents(" ".join([
+        str(item.get("job_title") or ""),
+        " ".join(item.get("related_titles") or []),
+        " ".join(item.get("required_skills") or []),
+        str(item.get("company_name") or ""),
+        str(item.get("vendor_name") or ""),
+        str(item.get("summary") or ""),
+        " ".join(item.get("location") or []),
+        str(item.get("country") or ""),
+    ])).lower()
+
+    return all(_term_in_blob(term, blob) for term in search_terms)
+
+
+def _lead_matches_query(item: dict[str, Any], req_country: str | None, specific_terms: list[str], all_terms: list[str]) -> bool:
+    if req_country:
+        loc_blob = _fold_accents(" ".join([
+            str(item.get("country") or ""),
+            " ".join(item.get("location") or []),
+        ])).strip()
+        item_country = _canonical_country(loc_blob)
+        if not item_country or item_country != req_country:
+            return False
+
+    buyer_role_words = {
+        "buyer", "buyers", "importer", "importers", "retailer", "retailers",
+        "wholesaler", "wholesalers", "wholesale", "distributor", "distributors",
+        "purchasing", "procurement", "sourcing", "manager", "managers",
+        "decision", "maker", "makers", "owner", "owners", "store", "stores",
+        "lead", "leads", "b2b", "company", "companies", "business", "businesses",
+        "partner", "partners", "seller", "sellers", "supplier", "suppliers",
+    }
+    non_role_terms = [t for t in (specific_terms or all_terms) if t not in buyer_role_words]
+    if any(t in buyer_role_words for t in all_terms) and not any(t in {"seller", "sellers", "supplier", "suppliers"} for t in all_terms):
+        cls_val = str(item.get("lead_classification") or "").upper()
+        if cls_val in {"EXPORTER", "MANUFACTURER"}:
+            return False
+
+    if not non_role_terms:
+        return True
+
+    blob = _fold_accents(" ".join([
+        str(item.get("business_name") or ""),
+        str(item.get("business_category") or ""),
+        str(item.get("business_type") or ""),
+        " ".join(item.get("products") or []),
+        " ".join(item.get("location") or []),
+        str(item.get("country") or ""),
+        str(item.get("summary") or ""),
+        str(item.get("primary_contact_name") or ""),
+        " ".join(item.get("contact_email") or []),
+    ])).lower()
+
+    return all(_term_in_blob(t, blob) for t in non_role_terms)
+
+
 @app.get("/api/jobs")
 def jobs(
     q: str = "",
@@ -395,22 +525,22 @@ def jobs(
       FROM job_requirements j
       WHERE 1=1
     """
-    params: list[Any] = []
-    if q:
-        like = f"%{q}%"
-        sql += (
-            " AND (j.job_title LIKE ? OR j.location LIKE ? OR j.required_skills LIKE ? "
-            "OR j.company_name LIKE ? OR j.vendor_name LIKE ? OR j.summary LIKE ?)"
-        )
-        params += [like, like, like, like, like, like]
-    if location:
-        loc_like = f"%{location}%"
-        sql += " AND (j.location LIKE ? OR j.country LIKE ?)"
-        params += [loc_like, loc_like]
-
     sql += " ORDER BY j.id DESC"
-    raw_items = rows(sql, params)
+    raw_items = rows(sql, [])
     items = [decode_job(r) for r in raw_items]
+
+    req_country, specific_terms, all_terms = _parse_query_filters(q, location)
+    if req_country or all_terms:
+        items = [
+            item for item in items
+            if _job_matches_query(item, req_country, specific_terms, all_terms)
+        ]
+    elif location.strip():
+        loc_low = location.strip().lower()
+        items = [
+            item for item in items
+            if loc_low in (str(item.get("country") or "") + " " + " ".join(item.get("location") or [])).lower()
+        ]
 
     # Clean email preview for cards
     for item in items:
@@ -522,16 +652,6 @@ def leads(
       WHERE {QUALIFIED_LEAD_FILTER}
     """
     params: list[Any] = []
-    if q:
-        like = f"%{q}%"
-        sql += (
-            " AND (b.business_name LIKE ? OR b.business_category LIKE ? OR b.business_type LIKE ? "
-            "OR b.products LIKE ? OR b.location LIKE ? OR b.summary LIKE ? "
-            "OR EXISTS (SELECT 1 FROM business_contacts c "
-            "JOIN business_lead_contacts blc ON blc.contact_id=c.id "
-            "WHERE blc.business_lead_id=b.id AND (c.contact_name LIKE ? OR c.contact_email LIKE ?)))"
-        )
-        params += [like, like, like, like, like, like, like, like]
     if role.strip().upper() != "ALL":
         sql += " AND UPPER(COALESCE(b.business_role, 'UNKNOWN')) = ?"
         params.append(role.strip().upper())
@@ -563,10 +683,6 @@ def leads(
     if conf_filter and conf_filter != "ALL":
         sql += " AND UPPER(COALESCE(b.confidence, '')) = ?"
         params.append(conf_filter)
-    if location:
-        loc_like = f"%{location}%"
-        sql += " AND (b.location LIKE ? OR b.country LIKE ? OR b.target_market LIKE ?)"
-        params += [loc_like, loc_like, loc_like]
     if category:
         cat_like = f"%{category}%"
         sql += " AND (b.business_category LIKE ? OR b.business_type LIKE ? OR b.products LIKE ?)"
@@ -574,6 +690,18 @@ def leads(
 
     sql += " ORDER BY b.id DESC"
     items = [decode_lead(r) for r in rows(sql, params)]
+    req_country, specific_terms, all_terms = _parse_query_filters(q, location)
+    if req_country or all_terms:
+        items = [
+            item for item in items
+            if _lead_matches_query(item, req_country, specific_terms, all_terms)
+        ]
+    elif location.strip():
+        loc_low = location.strip().lower()
+        items = [
+            item for item in items
+            if loc_low in (str(item.get("country") or "") + " " + " ".join(item.get("location") or [])).lower()
+        ]
     with db_conn() as conn:
         items = filter_leads_for_user(
             conn,
@@ -732,6 +860,8 @@ def posts(category: str = "all", search_mode: str = "all", q: str = "", current_
     items = rows(sql, params)
     for item in items:
         item["source_email_addresses"] = as_list(item.get("source_email_addresses"))
+    with db_conn() as conn:
+        items = filter_posts_for_user(conn, current_user["user_id"], items)
     return items
 
 
@@ -829,7 +959,12 @@ def run_pipeline(
                 "Match validation",
             )
 
-            valid_posts = val_result["valid_posts"]
+            valid_posts = list(val_result["valid_posts"])
+            if search_mode == MODE_B2B and len(valid_posts) < 15:
+                for rev_post in val_result.get("review_posts") or []:
+                    mv = rev_post.get("match_validation") or {}
+                    if mv.get("industry_match") and mv.get("location_match"):
+                        valid_posts.append(rev_post)
             if valid_posts:
                 log(
                     f"Gemini is classifying and structuring {len(valid_posts)} validated posts in {search_mode} mode.",
@@ -864,6 +999,7 @@ def run_pipeline(
 
         result = {
             "search_mode": search_mode,
+            "original_query": query,
             "posts_collected": posts_collected,
             "analysis": analysis,
             "match_validation": validation_summary,

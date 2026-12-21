@@ -2,19 +2,21 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from typing import Any
 
 from modules.database_manager import (
+    normalize_url,
     upsert_user_job_activity,
     upsert_user_lead_activity,
 )
 from modules.database_migrations import ACTIVITY_STATUSES
 
 DEFAULT_HIDDEN_STATUSES = frozenset(
-    {"SELECTED", "DRAFTED", "APPROVED", "SENT", "REPLIED", "FOLLOWUP", "DISMISSED"}
+    {"SENT", "REPLIED", "FOLLOWUP", "DISMISSED"}
 )
-VISIBLE_BY_DEFAULT_STATUSES = frozenset({"VIEWED", "SAVED"})
+VISIBLE_BY_DEFAULT_STATUSES = frozenset({"VIEWED", "SAVED", "SELECTED", "DRAFTED", "APPROVED"})
 
 
 def get_user_job_status_map(conn: sqlite3.Connection, user_id: int) -> dict[int, str]:
@@ -33,13 +35,78 @@ def get_user_lead_status_map(conn: sqlite3.Connection, user_id: int) -> dict[int
     return {int(r["business_lead_id"]): str(r["status"]).upper() for r in rows}
 
 
+def _get_user_suppressed_emails(conn: sqlite3.Connection, user_id: int) -> set[str]:
+    rows = conn.execute(
+        """SELECT suppressed_email FROM email_suppression
+        WHERE user_id = ? AND suppressed_email IS NOT NULL""",
+        (user_id,),
+    ).fetchall()
+    return {str(r["suppressed_email"]).strip().lower() for r in rows if str(r["suppressed_email"]).strip()}
+
+
+def _parse_email_field(raw: Any) -> list[str]:
+    if not raw:
+        return []
+    if isinstance(raw, list):
+        return [str(x).strip().lower() for x in raw if str(x).strip()]
+    if isinstance(raw, str):
+        s = raw.strip()
+        if s.startswith("["):
+            try:
+                parsed = json.loads(s)
+                if isinstance(parsed, list):
+                    return [str(x).strip().lower() for x in parsed if str(x).strip()]
+            except Exception:
+                pass
+        return [s.lower()] if "@" in s else []
+    return []
+
+
 def get_user_suppressed_job_ids(conn: sqlite3.Connection, user_id: int) -> set[int]:
     rows = conn.execute(
         """SELECT job_id FROM email_suppression
         WHERE user_id = ? AND job_id IS NOT NULL AND scope = 'JOB'""",
         (user_id,),
     ).fetchall()
-    return {int(r["job_id"]) for r in rows}
+    suppressed = {int(r["job_id"]) for r in rows}
+
+    # Also suppress any job_id whose status is SENT/REPLIED/FOLLOWUP/DISMISSED
+    sent_rows = conn.execute(
+        """SELECT job_id FROM user_job_activity
+        WHERE user_id = ? AND status IN ('SENT', 'REPLIED', 'FOLLOWUP', 'DISMISSED')""",
+        (user_id,),
+    ).fetchall()
+    suppressed.update(int(r["job_id"]) for r in sent_rows)
+
+    # Also suppress any job_id sharing a suppressed recruiter email
+    suppressed_emails = _get_user_suppressed_emails(conn, user_id)
+    if suppressed_emails:
+        rec_rows = conn.execute(
+            """SELECT jrc.job_id, r.recruiter_email
+            FROM job_recruiter_contacts jrc
+            JOIN recruiters r ON r.id = jrc.recruiter_id"""
+        ).fetchall()
+        for rr in rec_rows:
+            if any(em in suppressed_emails for em in _parse_email_field(rr["recruiter_email"])):
+                suppressed.add(int(rr["job_id"]))
+
+    # Also suppress any job_id sharing the exact same normalized post_url as an already-sent job
+    if suppressed:
+        placeholders = ",".join("?" for _ in suppressed)
+        url_rows = conn.execute(
+            f"SELECT post_url FROM post_sources WHERE job_id IN ({placeholders}) AND post_url IS NOT NULL",
+            tuple(suppressed),
+        ).fetchall()
+        sent_urls = {normalize_url(r["post_url"]) for r in url_rows if normalize_url(r["post_url"])}
+        if sent_urls:
+            all_job_urls = conn.execute(
+                "SELECT job_id, post_url FROM post_sources WHERE job_id IS NOT NULL AND post_url IS NOT NULL"
+            ).fetchall()
+            for r in all_job_urls:
+                if normalize_url(r["post_url"]) in sent_urls:
+                    suppressed.add(int(r["job_id"]))
+
+    return suppressed
 
 
 def get_user_suppressed_lead_ids(conn: sqlite3.Connection, user_id: int) -> set[int]:
@@ -48,7 +115,66 @@ def get_user_suppressed_lead_ids(conn: sqlite3.Connection, user_id: int) -> set[
         WHERE user_id = ? AND business_lead_id IS NOT NULL AND scope = 'COMPANY'""",
         (user_id,),
     ).fetchall()
-    return {int(r["business_lead_id"]) for r in rows}
+    suppressed = {int(r["business_lead_id"]) for r in rows}
+
+    sent_rows = conn.execute(
+        """SELECT business_lead_id FROM user_lead_activity
+        WHERE user_id = ? AND status IN ('SENT', 'REPLIED', 'FOLLOWUP', 'DISMISSED')""",
+        (user_id,),
+    ).fetchall()
+    suppressed.update(int(r["business_lead_id"]) for r in sent_rows)
+
+    suppressed_emails = _get_user_suppressed_emails(conn, user_id)
+    if suppressed_emails:
+        contact_rows = conn.execute(
+            """SELECT blc.business_lead_id, c.contact_email
+            FROM business_lead_contacts blc
+            JOIN business_contacts c ON c.id = blc.contact_id"""
+        ).fetchall()
+        for cr in contact_rows:
+            if any(em in suppressed_emails for em in _parse_email_field(cr["contact_email"])):
+                suppressed.add(int(cr["business_lead_id"]))
+
+    if suppressed:
+        placeholders = ",".join("?" for _ in suppressed)
+        url_rows = conn.execute(
+            f"SELECT post_url FROM post_sources WHERE business_lead_id IN ({placeholders}) AND post_url IS NOT NULL",
+            tuple(suppressed),
+        ).fetchall()
+        sent_urls = {normalize_url(r["post_url"]) for r in url_rows if normalize_url(r["post_url"])}
+        if sent_urls:
+            all_lead_urls = conn.execute(
+                "SELECT business_lead_id, post_url FROM post_sources WHERE business_lead_id IS NOT NULL AND post_url IS NOT NULL"
+            ).fetchall()
+            for r in all_lead_urls:
+                if normalize_url(r["post_url"]) in sent_urls:
+                    suppressed.add(int(r["business_lead_id"]))
+
+    return suppressed
+
+
+def filter_posts_for_user(
+    conn: sqlite3.Connection,
+    user_id: int,
+    posts: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Exclude posts whose linked job, lead, or email has already been sent/suppressed for this user."""
+    suppressed_jobs = get_user_suppressed_job_ids(conn, user_id)
+    suppressed_leads = get_user_suppressed_lead_ids(conn, user_id)
+    suppressed_emails = _get_user_suppressed_emails(conn, user_id)
+    filtered: list[dict[str, Any]] = []
+    for p in posts:
+        jid = p.get("job_id")
+        lid = p.get("business_lead_id")
+        if jid is not None and int(jid) in suppressed_jobs:
+            continue
+        if lid is not None and int(lid) in suppressed_leads:
+            continue
+        post_emails = _parse_email_field(p.get("source_email_addresses"))
+        if suppressed_emails and any(em in suppressed_emails for em in post_emails):
+            continue
+        filtered.append(p)
+    return filtered
 
 
 def filter_jobs_for_user(

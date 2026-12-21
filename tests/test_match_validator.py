@@ -234,3 +234,47 @@ def test_location_word_does_not_satisfy_skill_match():
     res = validate_post_match(post, "Find Java C2C developers in Texas", search_mode="RECRUITMENT")
     assert res["industry_match"] is False
     assert res["match_status"] == MATCH_INVALID
+
+
+def test_python_full_stack_india_strict_skill_and_location():
+    query = "Python Full Stack Developers in India"
+
+    valid_india = validate_post_match(
+        {"content": "We are hiring a Python Full Stack Developer in Bengaluru, India. Share resume."},
+        query,
+        search_mode="RECRUITMENT",
+    )
+    assert valid_india["match_status"] == MATCH_VALID
+    assert valid_india["industry_match"] is True
+    assert valid_india["location_match"] is True
+
+    japan_post = validate_post_match(
+        {"content": "Hiring Python Full Stack Developer in Tokyo, Japan. Send resume."},
+        query,
+        search_mode="RECRUITMENT",
+    )
+    assert japan_post["match_status"] == MATCH_INVALID
+    assert japan_post["location_match"] is False
+
+    java_india_post = validate_post_match(
+        {"content": "Urgent hiring: Java Full Stack Developer in Hyderabad, India. Send resume."},
+        query,
+        search_mode="RECRUITMENT",
+    )
+    assert java_india_post["match_status"] == MATCH_INVALID
+    assert java_india_post["industry_match"] is False
+
+
+def test_b2b_buyers_home_decor_matches_broad_buyer_signals():
+    query = "buyers home decor"
+    boutique_post = validate_post_match(
+        {
+            "author": "Aria Living",
+            "content": "Our home decor showroom and interior design boutique is sourcing new accent furniture and lighting collections.",
+        },
+        query,
+        search_mode="B2B_LEAD_GENERATION",
+    )
+    assert boutique_post["match_status"] == MATCH_VALID
+    assert boutique_post["industry_match"] is True
+    assert boutique_post["intent_match"] is True

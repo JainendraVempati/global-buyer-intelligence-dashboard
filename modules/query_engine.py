@@ -295,6 +295,58 @@ def enforce_b2b_query_coverage(result: dict, user_query: str) -> dict:
     return result
 
 
+def enforce_recruitment_query_coverage(result: dict, user_query: str) -> dict:
+    """
+    Ensure RECRUITMENT search_queries stay anchored to the user's requested
+    location/country and primary skills/roles so LinkedIn searches don't drift
+    into unrelated countries or tech stacks.
+    """
+    if not isinstance(result, dict) or result.get("search_mode") != "RECRUITMENT":
+        return result
+
+    loc = result.get("location") or {}
+    geo = ""
+    if isinstance(loc, dict):
+        geo = (loc.get("country") or loc.get("raw_text") or "").strip()
+        if not geo and loc.get("regions"):
+            geo = str(loc["regions"][0]).strip()
+
+    raw_queries = clean_string_list(result.get("search_queries"))
+    if not raw_queries:
+        return result
+
+    # Primary skill/role anchor tokens
+    anchor_terms: list[str] = []
+    for item in (result.get("required_skills") or []) + (result.get("target_roles") or []):
+        tok = str(item).strip()
+        if tok and tok.lower() not in {t.lower() for t in anchor_terms}:
+            anchor_terms.append(tok)
+
+    geo_low = geo.lower()
+    enforced: list[str] = []
+    seen: set[str] = set()
+    for q in raw_queries:
+        q_clean = " ".join(q.split()).strip()
+        if not q_clean:
+            continue
+        q_low = q_clean.lower()
+        if geo and geo_low not in q_low:
+            # Also check common aliases like US/USA/UK
+            alias_hit = (
+                (geo_low in {"united states", "usa", "us"} and any(a in q_low for a in ("usa", "united states", " us ")))
+                or (geo_low in {"united kingdom", "uk"} and any(a in q_low for a in ("uk", "united kingdom")))
+            )
+            if not alias_hit:
+                q_clean = f"{q_clean} {geo}"
+        key = q_clean.casefold()
+        if key not in seen:
+            seen.add(key)
+            enforced.append(q_clean)
+
+    result["search_queries"] = enforced
+    return result
+
+
 def analyze_query(user_query):
 
     if not user_query or not user_query.strip():
@@ -417,11 +469,15 @@ Consider relevant combinations of:
 - Genuine related roles.
 - Required skills.
 - Employment arrangement.
-- Geography.
+- Geography / country / region (REQUIRED in EVERY generated query when provided by the user).
+- Primary skill / technology (REQUIRED in EVERY generated query when explicitly provided by the user, e.g. if user asks for Python, every query must include Python).
 - Recruiter requirement terminology.
 - Opportunity terminology.
 
-Generate multiple distinct and useful queries when possible.
+CRITICAL RECRUITMENT PRECISION RULES:
+- Never drop the requested country/location from any generated search query when the user specified one.
+- Never drop the primary requested language/skill/role (e.g. Python) or substitute a different stack (e.g. Java).
+- Generate multiple distinct and useful queries when possible.
 
 Do not generate repetitive queries by replacing one skill
 at a time.
@@ -631,6 +687,7 @@ Return JSON only. No Markdown or explanations.
             result = validate_result(result)
 
         result = enforce_b2b_query_coverage(result, user_query)
+        result = enforce_recruitment_query_coverage(result, user_query)
 
         # Final validation.
         if not result["search_queries"]:
