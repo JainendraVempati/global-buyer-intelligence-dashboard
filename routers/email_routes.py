@@ -6,11 +6,12 @@ import base64
 import binascii
 import secrets
 import sqlite3
+import time
 from typing import Any
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel
 
 from modules.auth.auth_dependencies import get_auth_db, get_current_user, require_csrf
@@ -44,9 +45,21 @@ from modules.email.outreach_service import (
     sync_gmail_replies,
     update_draft,
 )
+from modules.services.resume_customizer import (
+    customize_resume_for_draft,
+    remove_customized_resume_from_draft,
+)
 
 router = APIRouter(prefix="/api/email", tags=["email"])
-_OAUTH_STATES: dict[str, int] = {}
+_OAUTH_STATES: dict[str, tuple[int, float]] = {}
+_OAUTH_STATE_TTL_SECONDS = 900  # 15 minutes
+
+
+def _prune_oauth_states() -> None:
+    now = time.monotonic()
+    expired = [k for k, (_, exp) in _OAUTH_STATES.items() if exp <= now]
+    for k in expired:
+        _OAUTH_STATES.pop(k, None)
 
 
 class GenerateDraftsRequest(BaseModel):
@@ -251,6 +264,75 @@ def api_delete_draft_attachment(
     return {"success": True}
 
 
+@router.post("/drafts/{draft_id}/customize-resume")
+def api_customize_resume_for_draft(
+    draft_id: int,
+    current_user: dict[str, Any] = Depends(require_csrf),
+    conn: sqlite3.Connection = Depends(get_auth_db),
+):
+    try:
+        with conn:
+            result = customize_resume_for_draft(
+                conn,
+                user_id=current_user["user_id"],
+                draft_id=draft_id,
+            )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"success": True, **result}
+
+
+@router.delete("/drafts/{draft_id}/customized-resume")
+def api_remove_customized_resume_for_draft(
+    draft_id: int,
+    current_user: dict[str, Any] = Depends(require_csrf),
+    conn: sqlite3.Connection = Depends(get_auth_db),
+):
+    try:
+        with conn:
+            removed = remove_customized_resume_from_draft(
+                conn,
+                user_id=current_user["user_id"],
+                draft_id=draft_id,
+            )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"success": True, "removed": removed}
+
+
+@router.get("/drafts/{draft_id}/customized-resume/view")
+def api_view_customized_resume(
+    draft_id: int,
+    current_user: dict[str, Any] = Depends(get_current_user),
+    conn: sqlite3.Connection = Depends(get_auth_db),
+):
+    row = conn.execute(
+        """SELECT a.filename, a.content_type, a.storage_path
+        FROM email_drafts d
+        JOIN email_draft_attachments a
+          ON a.attachment_id = d.customized_resume_attachment_id
+         AND a.user_id = d.user_id
+        WHERE d.draft_id = ? AND d.user_id = ?""",
+        (draft_id, current_user["user_id"]),
+    ).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="No customized resume is attached to this draft.")
+    from pathlib import Path
+
+    file_path = Path(row["storage_path"])
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="Customized resume file not found on disk.")
+    return FileResponse(
+        path=file_path,
+        media_type=row["content_type"] or "application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{row["filename"]}"'},
+    )
+
+
 @router.get("/notifications")
 def api_email_notifications(
     current_user: dict[str, Any] = Depends(get_current_user),
@@ -325,16 +407,23 @@ def api_send_draft(
             status_code=502,
             detail=f"Gmail API error ({status}). Please try again or reconnect your Gmail account.",
         ) from exc
+    except httpx.RequestError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Unable to reach Gmail API: {exc}",
+        ) from exc
     return {"success": True, **result}
 
 
 @router.get("/accounts/connect")
 def api_connect_gmail(current_user: dict[str, Any] = Depends(get_current_user)):
+    _prune_oauth_states()
     state = secrets.token_urlsafe(24)
-    _OAUTH_STATES[state] = current_user["user_id"]
+    _OAUTH_STATES[state] = (current_user["user_id"], time.monotonic() + _OAUTH_STATE_TTL_SECONDS)
     try:
         auth_url = build_google_auth_url(state)
     except GmailConfigError as exc:
+        _OAUTH_STATES.pop(state, None)
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {"auth_url": auth_url, "state": state}
 
@@ -349,9 +438,11 @@ def api_gmail_callback(
 ):
     if error or not code or not state:
         return RedirectResponse(url="/?gmail=error")
-    expected_user = _OAUTH_STATES.pop(state, None)
+    _prune_oauth_states()
+    entry = _OAUTH_STATES.pop(state, None)
+    expected_user = entry[0] if entry else None
     if expected_user != current_user["user_id"]:
-        raise HTTPException(status_code=400, detail="Invalid OAuth state.")
+        raise HTTPException(status_code=400, detail="Invalid or expired OAuth state.")
     try:
         tokens = exchange_code_for_tokens(code)
     except GmailConfigError as exc:

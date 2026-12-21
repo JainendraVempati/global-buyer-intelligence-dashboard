@@ -1726,6 +1726,8 @@ async function openDraftModal(draftId, accounts) {
     return;
   }
   const isSent = d.status === "SENT";
+  const isRecruitmentJob = d.activity_type === "JOB";
+  let customizedAttachmentId = d.customized_resume_attachment_id || null;
   const attachments = d.attachments || [];
   $("#modalEyebrow").textContent = isSent ? "COMPLETED EMAIL (SENT)" : "EMAIL DRAFT REVIEW";
   $("#modalTitle").textContent = d.subject || "Draft";
@@ -1756,12 +1758,32 @@ async function openDraftModal(draftId, accounts) {
         <div id="draftAttachmentsList">${renderDraftAttachmentsHtml(attachments, isSent)}</div>
       </div>
 
+      ${isRecruitmentJob && !isSent ? `
+      <div class="draft-attachments-box" id="customizeResumeBox" style="margin-top:12px;border-color:#c7d7fe;background:#f5f8ff">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink)">
+            <input type="checkbox" id="customizeResumeToggle" ${customizedAttachmentId ? "checked" : ""}>
+            <span>Customize your resume according to the job requirements</span>
+          </label>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button type="button" class="attach-btn" id="viewCustomizedResumeBtn" ${customizedAttachmentId ? "" : "hidden"}>👁 View Customized Resume ↗</button>
+            <button type="button" class="attach-btn" id="recustomizeResumeBtn" ${customizedAttachmentId ? "" : "hidden"}>↻ Re-customize</button>
+          </div>
+        </div>
+        <div id="customizeResumeStatus" style="margin-top:6px;font-size:12px;color:var(--muted)">
+          ${customizedAttachmentId
+            ? "✓ Tailored resume is attached and will be sent with this email."
+            : "Uses your current resume from My Resume, tailors it to this job's requirements, and attaches it to this email."}
+        </div>
+      </div>` : ""}
+
       <div class="profile-actions">
         ${isSent
           ? `<span class="badge">✓ Activity completed · Sent ${esc(d.sent_at || "")}</span>`
           : `<button type="submit" class="secondary-btn">Save Changes</button>
-             <button type="button" class="primary-btn" id="approveDraftBtn">Approve Draft</button>
-             ${d.status === "APPROVED"
+             ${d.draft_stage === "REJECTED" ? `<span class="badge">REJECTED</span>` : `<button type="button" class="btn-danger" id="rejectDraftBtn">Reject</button>`}
+             <button type="button" class="primary-btn" id="approveDraftBtn">${d.draft_stage === "REJECTED" ? "Re-approve Draft" : "Approve Draft"}</button>
+             ${d.status === "APPROVED" && d.draft_stage !== "REJECTED"
                ? accountOptions
                  ? `<select id="sendAccountSelect">${accountOptions}</select><button type="button" class="primary-btn" id="sendDraftBtn">Send via Gmail</button>`
                  : `<span class="muted-inline" style="font-size:12px">Connect a Gmail account in Email Center to send this approved draft.</span>`
@@ -1780,8 +1802,75 @@ async function openDraftModal(draftId, accounts) {
     if (headSpan) headSpan.textContent = `Attachments (${items.length})`;
     const container = $("#draftAttachmentsList");
     if (container) container.innerHTML = renderDraftAttachmentsHtml(items, false);
+    if (customizedAttachmentId && !items.some((a) => Number(a.attachment_id) === Number(customizedAttachmentId))) {
+      customizedAttachmentId = null;
+      syncCustomizeResumeUi(false, "Customized resume removed. Check the box to generate and attach a tailored resume.");
+    }
     bindAttachmentRemoveButtons();
   }
+
+  function syncCustomizeResumeUi(attached, statusText) {
+    const toggle = $("#customizeResumeToggle");
+    const viewBtn = $("#viewCustomizedResumeBtn");
+    const recustBtn = $("#recustomizeResumeBtn");
+    const statusEl = $("#customizeResumeStatus");
+    if (toggle) toggle.checked = Boolean(attached);
+    if (viewBtn) viewBtn.hidden = !attached;
+    if (recustBtn) recustBtn.hidden = !attached;
+    if (statusEl && statusText) statusEl.textContent = statusText;
+  }
+
+  async function runCustomizeResume() {
+    const toggle = $("#customizeResumeToggle");
+    const viewBtn = $("#viewCustomizedResumeBtn");
+    const recustBtn = $("#recustomizeResumeBtn");
+    if (toggle) toggle.disabled = true;
+    if (viewBtn) viewBtn.disabled = true;
+    if (recustBtn) recustBtn.disabled = true;
+    syncCustomizeResumeUi(Boolean(customizedAttachmentId), "Customizing your resume for this job requirement…");
+    try {
+      const res = await api(`/api/email/drafts/${draftId}/customize-resume`, { method: "POST" });
+      customizedAttachmentId = res.attachment?.attachment_id || null;
+      syncCustomizeResumeUi(
+        Boolean(customizedAttachmentId),
+        `✓ Tailored resume attached (${res.attachment?.filename || "customized.pdf"}) via ${res.ai_model || "AI"}.`
+      );
+      toast("✓ Customized resume attached to draft!");
+      await refreshAttachmentList();
+    } catch (err) {
+      syncCustomizeResumeUi(
+        Boolean(customizedAttachmentId),
+        err.message || "Could not customize resume."
+      );
+      toast(err.message || "Could not customize resume.");
+    } finally {
+      if (toggle) toggle.disabled = false;
+      if (viewBtn) viewBtn.disabled = false;
+      if (recustBtn) recustBtn.disabled = false;
+    }
+  }
+
+  $("#customizeResumeToggle")?.addEventListener("change", async (e) => {
+    if (e.target.checked) {
+      await runCustomizeResume();
+    } else {
+      try {
+        await api(`/api/email/drafts/${draftId}/customized-resume`, { method: "DELETE" });
+        customizedAttachmentId = null;
+        syncCustomizeResumeUi(false, "Customized resume detached. Check the box anytime to re-attach.");
+        toast("Customized resume detached.");
+        await refreshAttachmentList();
+      } catch (err) {
+        e.target.checked = true;
+        toast(err.message || "Could not detach customized resume.");
+      }
+    }
+  });
+
+  $("#recustomizeResumeBtn")?.addEventListener("click", runCustomizeResume);
+  $("#viewCustomizedResumeBtn")?.addEventListener("click", () => {
+    window.open(`/api/email/drafts/${draftId}/customized-resume/view`, "_blank", "noopener");
+  });
 
   function bindAttachmentRemoveButtons() {
     $$(".attachment-remove").forEach((btn) => {
@@ -1861,7 +1950,24 @@ async function openDraftModal(draftId, accounts) {
     }
   };
 
+  $("#rejectDraftBtn")?.addEventListener("click", async () => {
+    const btn = $("#rejectDraftBtn");
+    if (btn) btn.disabled = true;
+    try {
+      await api(`/api/email/drafts/${draftId}/reject`, { method: "POST" });
+      toast("Draft marked as rejected.");
+      openDraftModal(draftId, accounts);
+      loadEmailCenter();
+      loadDashboard();
+    } catch (err) {
+      toast(err.message || "Could not reject draft.");
+      if (btn) btn.disabled = false;
+    }
+  });
+
   $("#approveDraftBtn")?.addEventListener("click", async () => {
+    const btn = $("#approveDraftBtn");
+    if (btn) btn.disabled = true;
     try {
       // Save any pending edits before approving so nothing is lost
       await api(`/api/email/drafts/${draftId}`, {
@@ -1880,10 +1986,13 @@ async function openDraftModal(draftId, accounts) {
       loadDashboard();
     } catch (err) {
       toast(err.message || "Could not approve draft.");
+      if (btn) btn.disabled = false;
     }
   });
 
   $("#sendDraftBtn")?.addEventListener("click", async () => {
+    const btn = $("#sendDraftBtn");
+    if (btn) btn.disabled = true;
     try {
       const accountId = Number($("#sendAccountSelect").value);
       await api(`/api/email/drafts/${draftId}/send`, {
@@ -1898,6 +2007,7 @@ async function openDraftModal(draftId, accounts) {
       loadNotifications();
     } catch (err) {
       toast(err.message || "Failed to send email.");
+      if (btn) btn.disabled = false;
     }
   });
 }

@@ -128,7 +128,11 @@
 
         <div class="section-head">
           <div><h3>Workspace overview</h3><p>Live counts from your SQLite database</p></div>
-          <span class="updated" id="lastUpdated">Updating…</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <a class="secondary-btn" href="/api/analytics/report" target="_blank" rel="noopener" style="text-decoration:none">◐ Dark Analytics Report ↗</a>
+            <a class="secondary-btn" href="/api/analytics/report?download=1" style="text-decoration:none">↓ Download HTML</a>
+            <span class="updated" id="lastUpdated">Updating…</span>
+          </div>
         </div>
 
         <div class="stats-grid five-col">

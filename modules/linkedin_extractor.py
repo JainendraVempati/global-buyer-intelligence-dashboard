@@ -349,7 +349,7 @@ async def extract_card_data(card):
                 })();
 
                 const match = decoded.match(
-                    /https?:\/\/www\.linkedin\.com\/feed\/update\/[^"'?\s]+/i
+                    /https?:\/\/(?:www\.)?linkedin\.com\/feed\/update\/[^"'?\s]+/i
                 );
 
                 if (match) {
@@ -357,8 +357,9 @@ async def extract_card_data(card):
                     break;
                 }
 
-                if (/\/feed\/update\//i.test(decoded)) {
-                    postUrl = decoded.split('?')[0];
+                const relMatch = decoded.match(/(\/feed\/update\/[^"'?\s]+)/i);
+                if (relMatch) {
+                    postUrl = 'https://www.linkedin.com' + relMatch[1].split('?')[0];
                     break;
                 }
             }
@@ -380,15 +381,18 @@ async def extract_card_data(card):
 
         if (!dateText) {
             const datePattern =
-                /\b\d+\s*(?:s|sec|secs|m|min|mins|h|hr|hrs|d|w|wk|mo|yr)\b/i;
+                /^(?:•\s*)?(?:\d+\s*(?:s|sec|secs|m|min|mins|h|hr|hrs|d|w|wk|mo|yr)|just now|yesterday|today)\b/i;
 
             const dateCandidates = Array.from(
-                card.querySelectorAll('p, span, time')
+                card.querySelectorAll('time, span[aria-hidden="true"], p, span')
             );
 
             for (const element of dateCandidates) {
                 // Do not mistake text inside the post body for a date.
-                if (element.closest('[data-testid="expandable-text-box"]')) {
+                if (
+                    element.closest('[data-testid="expandable-text-box"]') ||
+                    element.closest('[data-view-name="feed-commentary"]')
+                ) {
                     continue;
                 }
 
@@ -396,7 +400,7 @@ async def extract_card_data(card):
 
                 if (
                     text.length > 0 &&
-                    text.length < 35 &&
+                    text.length < 30 &&
                     datePattern.test(text)
                 ) {
                     dateText = text;
@@ -458,7 +462,8 @@ async def expand_post_content(card):
     """Click the LinkedIn '... more' control when it is available."""
     selectors = [
         '[data-testid="expandable-text-button"]',
-        'button[aria-label*="more" i]',
+        'button[aria-label*="see more" i]',
+        'button[aria-label*="show more" i]',
         'button:has-text("…more")',
         'button:has-text("...more")'
     ]
@@ -569,7 +574,7 @@ async def save_debug_snapshot(page, query, attempt):
 # FIND POST CONTAINERS
 # ============================================================
 
-async def detect_post_containers(page):
+async def detect_post_containers(page, preferred_selector=None, verbose=True):
     """
     Prefer the newer LinkedIn listitem structure, then fall back
     to older layouts. The first selector matches the DOM structure
@@ -585,6 +590,8 @@ async def detect_post_containers(page):
         '.feed-shared-update-v2',
         '.occludable-update'
     ]
+    if preferred_selector and preferred_selector in selectors:
+        selectors = [preferred_selector] + [s for s in selectors if s != preferred_selector]
 
     for selector in selectors:
         try:
@@ -592,8 +599,9 @@ async def detect_post_containers(page):
             count = await locator.count()
 
             if count > 0:
-                print(f"Detected selector: {selector}")
-                print(f"Detected containers: {count}")
+                if verbose:
+                    print(f"Detected selector: {selector}")
+                    print(f"Detected containers: {count}")
                 return locator
 
         except Exception:
@@ -645,6 +653,24 @@ async def scroll_for_posts(page):
 # EXTRACT POSTS FROM ONE SEARCH
 # ============================================================
 
+async def ensure_authenticated(page, target_url):
+    """If LinkedIn redirected to login/authwall, wait for manual sign-in and reload target_url."""
+    cur = (page.url or "").lower()
+    if any(token in cur for token in ("/login", "/authwall", "/checkpoint", "/uas/login")):
+        print("\nLinkedIn requires sign-in. Please log in manually in the browser window...")
+        await page.wait_for_url(
+            lambda url: "linkedin.com" in str(url).lower()
+            and not any(t in str(url).lower() for t in ("/login", "/authwall", "/checkpoint", "/uas/login")),
+            timeout=300000,
+        )
+        await page.goto(
+            target_url,
+            wait_until="domcontentloaded",
+            timeout=PAGE_LOAD_TIMEOUT,
+        )
+        await page.wait_for_timeout(4000)
+
+
 async def extract_from_search(page, query):
     print(f"\nSearching: {query}")
 
@@ -664,6 +690,7 @@ async def extract_from_search(page, query):
             )
 
             await page.wait_for_timeout(5000)
+            await ensure_authenticated(page, search_url)
 
             print("Waiting for post containers...")
             locator = await wait_for_posts(page)
@@ -687,9 +714,12 @@ async def extract_from_search(page, query):
                 try:
                     # Re-fetch the locator because expanding a card
                     # may alter the page DOM.
-                    current_locator = await detect_post_containers(page)
+                    current_locator = await detect_post_containers(page, verbose=False)
 
                     if not current_locator:
+                        break
+                    live_count = await current_locator.count()
+                    if index >= live_count:
                         break
 
                     card = current_locator.nth(index)
@@ -748,18 +778,20 @@ async def extract_posts(search_queries):
     duplicates_skipped = 0
 
     async with async_playwright() as playwright:
-        context = await playwright.chromium.launch_persistent_context(
-            user_data_dir=str(PROFILE_DIR),
-            executable_path=CHROME_PATH,
-            headless=False,
-            viewport={
+        launch_kwargs = {
+            "user_data_dir": str(PROFILE_DIR),
+            "headless": False,
+            "viewport": {
                 "width": 1440,
                 "height": 1000
             },
-            args=[
+            "args": [
                 "--disable-blink-features=AutomationControlled"
             ]
-        )
+        }
+        if Path(CHROME_PATH).exists():
+            launch_kwargs["executable_path"] = CHROME_PATH
+        context = await playwright.chromium.launch_persistent_context(**launch_kwargs)
 
         page = context.pages[0] if context.pages else await context.new_page()
 

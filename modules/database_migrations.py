@@ -671,6 +671,15 @@ def _migration_007_user_resumes(conn: sqlite3.Connection) -> None:
     )
 
 
+def _migration_008_customized_resume_drafts(conn: sqlite3.Connection) -> None:
+    """Track customized resume attachment IDs on recruitment email drafts."""
+    draft_cols = _table_columns(conn, "email_drafts")
+    if "customized_resume_attachment_id" not in draft_cols:
+        conn.execute(
+            "ALTER TABLE email_drafts ADD COLUMN customized_resume_attachment_id INTEGER"
+        )
+
+
 MIGRATIONS: tuple[tuple[int, str, Callable[[sqlite3.Connection], None]], ...] = (
     (1, "shared_core_schema", _migration_001_shared_core_schema),
     (2, "multi_user_preparation", _migration_002_multi_user_tables),
@@ -679,6 +688,7 @@ MIGRATIONS: tuple[tuple[int, str, Callable[[sqlite3.Connection], None]], ...] = 
     (5, "match_validation_results", _migration_005_match_validation),
     (6, "email_draft_attachments", _migration_006_email_draft_attachments),
     (7, "user_resumes", _migration_007_user_resumes),
+    (8, "customized_resume_drafts", _migration_008_customized_resume_drafts),
 )
 
 

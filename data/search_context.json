@@ -1,7 +1,7 @@
 {
     "search_mode": "RECRUITMENT",
     "workflow_mode": "W2_RECRUITMENT",
-    "search_intent": "Python machine learning engineers for W2 roles in Texas and California",
+    "search_intent": "Python machine learning engineers for W2 roles in India",
     "industry": null,
     "target_roles": [
         "Python Machine Learning Engineer"
@@ -19,12 +19,9 @@
     ],
     "contract_type": [],
     "location": {
-        "country": "United States",
-        "regions": [
-            "Texas",
-            "California"
-        ],
-        "raw_text": "Texas and California"
+        "country": "India",
+        "regions": [],
+        "raw_text": "India"
     },
     "experience_requirement": null,
     "work_authorization": null,
@@ -34,14 +31,14 @@
         "suggested": []
     },
     "search_queries": [
-        "Python Machine Learning Engineer W2 Texas",
-        "Python Machine Learning Engineer W2 California",
-        "W2 Python Machine Learning Engineer Texas",
-        "W2 Python Machine Learning Engineer California"
+        "Python Machine Learning Engineer W2 India",
+        "W2 Python Machine Learning Engineer India",
+        "India Python Machine Learning Engineer W2 Role",
+        "W2 Role for Python Machine Learning Engineer in India"
     ],
     "exclusion_signals": [],
     "search_time_window": null,
     "needs_clarification": false,
     "clarification_reason": null,
-    "original_query": "Python machine learning engineers for W2 roles in Texas and California"
+    "original_query": "Python machine learning engineers for W2 roles in India"
 }

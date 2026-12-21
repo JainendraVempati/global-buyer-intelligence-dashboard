@@ -265,10 +265,10 @@ def add_draft_attachment(
         raise ValueError("Total attachments exceed the 25 MB per-email limit.")
 
     safe_name = _sanitize_filename(filename)
-    resolved_ct = (content_type or "").strip()
+    resolved_ct = (content_type or "").split(";", 1)[0].strip()
     if not resolved_ct or "/" not in resolved_ct:
         guessed, _ = mimetypes.guess_type(safe_name)
-        resolved_ct = guessed or "application/octet-stream"
+        resolved_ct = (guessed or "application/octet-stream").split(";", 1)[0].strip()
 
     kind = (attachment_kind or "FILE").strip().upper()
     if kind not in {"IMAGE", "FILE"}:
@@ -319,6 +319,12 @@ def delete_draft_attachment(
     if not row:
         return False
 
+    conn.execute(
+        """UPDATE email_drafts
+        SET customized_resume_attachment_id = NULL, updated_at = CURRENT_TIMESTAMP
+        WHERE draft_id = ? AND user_id = ? AND customized_resume_attachment_id = ?""",
+        (draft_id, user_id, attachment_id),
+    )
     conn.execute(
         "DELETE FROM email_draft_attachments WHERE attachment_id = ? AND draft_id = ? AND user_id = ?",
         (attachment_id, draft_id, user_id),
@@ -431,7 +437,9 @@ def reject_draft(conn: sqlite3.Connection, user_id: int, draft_id: int) -> dict[
         raise ValueError("Cannot reject a draft that has already been sent.")
     conn.execute(
         """UPDATE email_drafts SET
+            status = 'DRAFT',
             draft_stage = 'REJECTED',
+            approved_at = NULL,
             updated_at = CURRENT_TIMESTAMP
         WHERE draft_id = ? AND user_id = ?""",
         (draft_id, user_id),
@@ -557,6 +565,8 @@ def send_approved_draft(
 
     if draft["status"] != "APPROVED":
         raise ValueError("Draft must be explicitly approved before sending.")
+    if draft.get("draft_stage") == "REJECTED":
+        raise ValueError("Rejected draft cannot be sent until reviewed and re-approved.")
 
     recipient = (draft.get("recipient_email") or "").strip()
     if not _is_valid_email(recipient):
@@ -587,6 +597,15 @@ def send_approved_draft(
         (user_id, draft_id, idem_key),
     )
 
+    followup_row = conn.execute(
+        """SELECT f.followup_id, o.provider_thread_id
+        FROM followup_tracking f
+        JOIN outreach_tracking o ON o.outreach_id = f.outreach_id
+        WHERE f.user_id = ? AND f.draft_id = ?
+        ORDER BY f.followup_id DESC LIMIT 1""",
+        (user_id, draft_id),
+    ).fetchone()
+
     attachment_payloads = _load_draft_attachment_payloads(conn, user_id, draft_id)
     send_kwargs: dict[str, Any] = {
         "sender_email": account["email_address"],
@@ -594,6 +613,8 @@ def send_approved_draft(
         "subject": draft["subject"] or "",
         "body": draft["body"] or "",
     }
+    if followup_row and followup_row["provider_thread_id"]:
+        send_kwargs["thread_id"] = followup_row["provider_thread_id"]
     if attachment_payloads:
         send_kwargs["attachments"] = attachment_payloads
 
@@ -672,13 +693,21 @@ def send_approved_draft(
                 (user_id, lead_row["business_lead_id"], recipient.lower()),
             )
 
-    # Schedule initial Day-4 follow-up (requires user approval before sending)
-    scheduled_at = (datetime.now(timezone.utc) + timedelta(days=4)).strftime("%Y-%m-%d %H:%M:%S")
-    conn.execute(
-        """INSERT INTO followup_tracking (user_id, outreach_id, followup_number, scheduled_at, status)
-        VALUES (?, ?, 1, ?, 'PENDING')""",
-        (user_id, outreach_id, scheduled_at),
-    )
+    if followup_row:
+        conn.execute(
+            """UPDATE followup_tracking
+            SET status = 'SENT', sent_at = CURRENT_TIMESTAMP
+            WHERE followup_id = ? AND user_id = ?""",
+            (followup_row["followup_id"], user_id),
+        )
+    else:
+        # Schedule initial Day-4 follow-up (requires user approval before sending)
+        scheduled_at = (datetime.now(timezone.utc) + timedelta(days=4)).strftime("%Y-%m-%d %H:%M:%S")
+        conn.execute(
+            """INSERT INTO followup_tracking (user_id, outreach_id, followup_number, scheduled_at, status)
+            VALUES (?, ?, 1, ?, 'PENDING')""",
+            (user_id, outreach_id, scheduled_at),
+        )
 
     outreach = conn.execute(
         "SELECT * FROM outreach_tracking WHERE outreach_id = ?",
@@ -1027,6 +1056,10 @@ def approve_followup(conn: sqlite3.Connection, user_id: int, followup_id: int) -
         raise LookupError("Follow-up not found")
     if row["status"] == "CANCELLED":
         raise ValueError("Cannot approve a cancelled follow-up.")
+    if row["status"] == "SENT":
+        raise ValueError("This follow-up has already been sent.")
+    if row["status"] == "APPROVED":
+        return dict(row)
 
     # Generate follow-up draft if not yet created
     draft_id = row["draft_id"]

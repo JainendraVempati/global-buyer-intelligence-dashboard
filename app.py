@@ -11,8 +11,8 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -25,7 +25,7 @@ from modules.ai_manager import (
     normalize_employment_fields,
     normalize_search_mode,
 )
-from modules.auth.auth_dependencies import get_current_user, require_csrf
+from modules.auth.auth_dependencies import get_auth_db, get_current_user, require_csrf
 from modules.database_manager import migrate_schema, record_user_search
 from modules.filtering import parse_linkedin_age
 from modules.services.activity_service import (
@@ -218,6 +218,21 @@ def health():
         "database_exists": DB.exists(),
         "timestamp": datetime.now().isoformat(),
     }
+
+
+@app.get("/api/analytics/report")
+def analytics_report(
+    download: bool = Query(default=False),
+    current_user: dict[str, Any] = Depends(get_current_user),
+    conn: sqlite3.Connection = Depends(get_auth_db),
+):
+    from modules.services.analytics_service import export_analytics_report
+
+    html_text, _ = export_analytics_report(conn, current_user["user_id"])
+    headers = {}
+    if download:
+        headers["Content-Disposition"] = 'attachment; filename="analytics_report.html"'
+    return HTMLResponse(content=html_text, headers=headers)
 
 
 @app.get("/api/dashboard")
@@ -780,7 +795,8 @@ def run_pipeline(
 
         if run_linkedin:
             if not queries:
-                raise RuntimeError("No search queries were generated.")
+                reason = analysis.get("clarification_reason")
+                raise RuntimeError(reason or "No search queries were generated.")
             log("Opening LinkedIn in a visible browser. Complete sign-in manually if prompted.", "LinkedIn collection")
             extracted = asyncio.run(extract_posts(queries))
             posts_collected = len(extracted or [])

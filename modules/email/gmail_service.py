@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import mimetypes
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import parseaddr
@@ -112,12 +113,18 @@ def send_gmail_message(
     subject: str,
     body: str,
     thread_id: str | None = None,
+    in_reply_to: str | None = None,
+    references: str | None = None,
     attachments: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     msg = EmailMessage()
     msg["To"] = recipient_email
     msg["From"] = sender_email
     msg["Subject"] = subject
+    if in_reply_to:
+        msg["In-Reply-To"] = in_reply_to
+    if references:
+        msg["References"] = references
     msg.set_content(body)
 
     for att in attachments or []:
@@ -125,11 +132,13 @@ def send_gmail_message(
         filename = str(att.get("filename") or "attachment")
         if not data:
             continue
-        content_type = str(att.get("content_type") or "").strip()
+        content_type = str(att.get("content_type") or "").split(";", 1)[0].strip()
         if not content_type or "/" not in content_type:
             guessed, _ = mimetypes.guess_type(filename)
-            content_type = guessed or "application/octet-stream"
-        maintype, subtype = content_type.split("/", 1)
+            content_type = (guessed or "application/octet-stream").split(";", 1)[0].strip()
+        maintype, subtype = (p.strip() for p in content_type.split("/", 1))
+        if not maintype or not subtype:
+            maintype, subtype = "application", "octet-stream"
         msg.add_attachment(
             data,
             maintype=maintype,
@@ -183,10 +192,14 @@ def _extract_plain_text_from_payload(payload: dict[str, Any] | None) -> str:
         text = _extract_plain_text_from_payload(part)
         if text:
             return text
-    if data:
+    if data and mime.startswith("text/"):
         try:
             padded = data + "=" * (-len(data) % 4)
-            return base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8", errors="replace").strip()
+            decoded = base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8", errors="replace").strip()
+            if mime == "text/html":
+                decoded = re.sub(r"<[^>]+>", " ", decoded)
+                decoded = re.sub(r"\s+", " ", decoded).strip()
+            return decoded
         except Exception:
             pass
     return ""

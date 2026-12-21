@@ -1,545 +1,295 @@
 {
-    "total_posts": 36,
+    "total_posts": 20,
     "completed_queries": [
-        "Python Machine Learning Engineer W2 Texas",
-        "Python Machine Learning Engineer W2 California",
-        "W2 Python Machine Learning Engineer Texas",
-        "W2 Python Machine Learning Engineer California"
+        "Python Machine Learning Engineer W2 India",
+        "W2 Python Machine Learning Engineer India",
+        "India Python Machine Learning Engineer W2 Role",
+        "W2 Role for Python Machine Learning Engineer in India"
     ],
     "posts": [
         {
-            "author": "",
-            "profile_url": null,
-            "group_name": "Hiring OPT,CPT, H1B Transfer, EAD, TN & E3 - W2, C2C, 1099, Direct client requirements.",
-            "date": "3d •",
-            "content": "🚀 Open to New Opportunities | Data Engineering | Data Analytics | AI/ML | USA Hello everyone, I am currently exploring full-time opportunities in Data Engineering, Data Analytics, and AI/ML Engineering across the United States. I hold a Master's degree in Business Analytics from the University of North Texas and bring a strong technical background in building data-driven solutions. Technical Skills: ▪️ Python, SQL, PySpark and Apache Spark ▪️ AWS, Azure and Cloud Technologies ▪️ ETL/ELT Pipelines and Data Warehousing ▪️ Machine Learning, Generative AI and MLOps ▪️ Snowflake, Databricks and Docker ▪️ Power BI and Tableau ▪️ Fraud Detection and Predictive Analytics Target Roles: • Data Engineer • Data Analyst • Business Intelligence Engineer • Machine Learning Engineer • AI Engineer • Analytics Engineer 📍 Current Location: Dallas–Fort Worth, Texas 🌎 Open to relocation across the USA 💼 Open to full-time and W2 contract opportunities I would welcome the opportunity to connect with recruiters, hiring managers and professionals whose teams are hiring. If you know of any relevant opportunities or can provide a referral, please feel free to connect or message me directly. I'm happy to share my resume and technical portfolio. Thank you for your time and support! #OpenToWork #Hiring #DataEngineer #DataAnalytics #MachineLearning #AIEngineer #JobSearch #USJobs #DallasJobs #W2Jobs #TechHiring #Recruiters #ImmediateJoiner",
-            "activity_urn": "urn:li:activity:7538989739102797824",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538989739102797824/",
+            "author": "AHSAN GHANI •",
+            "profile_url": "https://www.linkedin.com/in/ahsan-ghani-843434351/",
+            "group_name": "",
+            "date": "5d • Edited •",
+            "content": "🚀 Excited to share my latest project: SalesPredict AI! An end-to-end Data Analytics & Machine Learning Platform that transforms raw datasets into meaningful insights, predictive models, and future forecasts — all in one workspace. Key features include: - Data Upload & Online Dataset Integration - Interactive Data Exploration & Visualization - Automated Data Preprocessing - Machine Learning for Regression & Classification - Single & Bulk Predictions - ARIMA/SARIMA Time Series Forecasting - Stock Market Analytics & Forecasting Tech Stack: Python, Flask, Pandas, Scikit-learn, Statsmodels, Plotly & Vercel. Building SalesPredict AI was a great opportunity to apply my Full Stack AI Engineering skills to a real-world project, from data processing and model development to deployment. 🔗 Live Demo: https://lnkd.in/dx8si2Bg Feedback and suggestions are always welcome! #SalesPredictAI #MachineLearning #DataScience #Python #Flask #ArtificialIntelligence #FullStackAI",
+            "activity_urn": null,
+            "post_url": null,
             "emails": [],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
+            "search_query": "Python Machine Learning Engineer W2 India",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:18"
-        },
-        {
-            "author": "Pankaj Kumar •",
-            "profile_url": "https://www.linkedin.com/in/pankaj-kumar-4165021b2/",
-            "group_name": "",
-            "date": "1mo •",
-            "content": "🚀 We're Hiring: AI/ML Engineer 2 – Intern | Austin, TX We are looking for an enthusiastic and talented entry-level Artificial Intelligence / Machine Learning Engineer for an exciting 12-month contract opportunity supporting the state of texas 📍 Location: Austin, TX (Onsite – 4–5 Days/Week) ⏳ Duration: 12 Months 🕒 Schedule: Monday–Friday, 8 AM–5 PM 💼 Experience: 1–3 Years (Academic/Internship Experience Accepted) W2 only 🔹 Required Skills Python Programming Artificial Intelligence & Machine Learning Fundamentals Object-Oriented Programming (OOP) Git / Version Control SQL & Data Analysis Basic Model Development Software Development & Testing 🔹 Preferred Skills AWS / Azure / GCP Docker & CI/CD REST APIs Airflow / Prefect Microsoft SQL Server Hyland OnBase / Enterprise Content Management 🔹 Candidate Requirements Must currently reside in the Austin, TX area. Must be authorized to work in the United States. Must be comfortable working onsite 4–5 days per week. Must be available for a 12-month contract. Fresh graduates and candidates with relevant academic projects or internship experience are encouraged to apply. 📩 Interested candidates: Please share your updated resume via direct message or email at kumar.p@reetechusa.com Subject: AI/ML Engineer 2 – Intern – Austin, TX #Hiring #AIML #ArtificialIntelligence #MachineLearning #PythonDeveloper #DataScience #PythonJobs #AustinJobs #TexasJobs #DiceJobs #ITJobs #ContractJobs #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "kumar.p@reetechusa.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:19"
+            "extracted_at": "2026-12-21T08:20:53"
         },
         {
             "author": "",
             "profile_url": null,
-            "group_name": "Corp. to Corp. (C2C)",
-            "date": "1mo •",
-            "content": "🚀 Hiring: AI Engineer | Bellevue, WA (Hybrid) We are actively looking for an experienced AI Engineer for an exciting opportunity. 📍 Location: WA and Texas(Hybrid – Onsite/Hybrid Client Requirement) 💼 Experience: 8–10 Years 🎓 Education: Bachelor's / Master's Degree ✈️ Travel: No travel required Must-Have Skills: Strong Python programming experience Generative AI and Large Language Models (LLMs) Machine Learning (ML) Hands-on experience building, testing, and deploying AI solutions Additional Requirements: Ability to work collaboratively with offshore teams. Strong problem-solving and communication skills. Experience working on multiple AI use cases. 📩 Interested candidates, please share your updated resume via DM. tom@ampstek.com #Hiring #AIEngineer #GenerativeAI #LLM #Python #MachineLearning #ArtificialIntelligence #W2Jobs #USJobs #BellevueWA #Tech #USC #W2",
-            "activity_urn": "urn:li:activity:7523403897185501184",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7523403897185501184/",
-            "emails": [
-                "tom@ampstek.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:19"
-        },
-        {
-            "author": "Nagaraju Nalabolu •",
-            "profile_url": "https://www.linkedin.com/in/nagaraju-nalabolu-34152a373/",
             "group_name": "",
-            "date": "1mo •",
-            "content": "🚀 Hiring: Senior AI/ML Engineer (8+ Years) | W2 | Texas We’re looking for an experienced Senior AI/ML Engineer to join our team in Texas. 📌 Key Details: - Role: Senior AI/ML Engineer - Experience: 8+ Years - Employment Type: W2 Only - Location: Texas – Onsite | USA Candidates Only - Visa Type: Any Visa ✅ What We’re Looking For: - Bachelor’s or Master’s degree in Computer Science, Engineering, Data Science, or a related field. - 8+ years of experience in software engineering, machine learning, or AI development. - Strong programming skills in Python and experience with relevant ML libraries. - Hands-on experience with machine learning frameworks such as TensorFlow, PyTorch, or Scikit-learn. - Strong knowledge of machine learning algorithms, deep learning, and statistical modeling. - Experience with data preprocessing, feature engineering, and model evaluation. - Knowledge of Generative AI, Large Language Models (LLMs), and prompt engineering is a plus. - Experience with cloud platforms such as AWS, Azure, or GCP. - Familiarity with MLOps, model deployment, Docker, Kubernetes, and CI/CD pipelines. - Experience building, deploying, monitoring, and optimizing machine learning models. - Strong problem-solving, analytical, and communication skills. 👉 How to Apply: 📩 Send your updated resume to srija@strivenix.com 🇺🇸 USA Candidates Only #Hiring #AIMLEngineer #MachineLearning #DeepLearning #Python #MLOps #PyTorch #TexasJobs #USAJobs #AWS #Azure #GCP",
+            "date": "1d •",
+            "content": "Preparing for an AI/ML interview? Don't start with random questions. Start with these topics. 1️⃣ Python & Data Handling NumPy and Pandas Data cleaning and missing values Lists, dictionaries, sets and tuples 2️⃣ SQL Joins and subqueries Window functions GROUP BY vs ORDER BY 3️⃣ Statistics & Probability Mean, median, variance, standard deviation Normal distribution Hypothesis testing and p-value Bayes' theorem 4️⃣ Machine Learning Fundamentals Supervised vs unsupervised learning Linear and logistic regression Decision trees and random forest Bias-variance tradeoff Overfitting and underfitting 5️⃣ Model Evaluation Accuracy, precision, recall, F1 score Confusion matrix ROC-AUC Cross-validation 6️⃣ Feature Engineering Encoding and scaling Feature selection Handling imbalanced data 7️⃣ Deep Learning Basics Neural networks Activation functions Backpropagation and gradient descent CNN and RNN 8️⃣ Generative AI & LLMs (very hot in 2026) Transformers and attention Prompt engineering RAG (Retrieval-Augmented Generation) Fine-tuning vs prompting AI agents 9️⃣ Real-World Projects Be ready to explain one end-to-end project: the problem, data, model, result and what you'd improve. 📌 Save this post for your next interview prep. #AI #MachineLearning #DataAnalytics #InterviewPreparation #Python #SQL #GenerativeAI #RiseInstitute #Upskilling",
             "activity_urn": null,
             "post_url": null,
-            "emails": [
-                "srija@strivenix.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
+            "emails": [],
+            "search_query": "Python Machine Learning Engineer W2 India",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:20"
+            "extracted_at": "2026-12-21T08:20:54"
         },
         {
-            "author": "Venu M •",
-            "profile_url": "https://www.linkedin.com/in/venu-m-92a6171a3/",
+            "author": "Maria Khan •",
+            "profile_url": "https://www.linkedin.com/in/maria-khan-52b527295/",
             "group_name": "",
-            "date": "1mo •",
-            "content": "🚀 NOW HIRING | AI/ML ENGINEER | NORTH CAROLINA (NC) & TEXAS (TX), USA Driftai Talent is actively looking for talented AI/ML Engineers for exciting opportunities across North Carolina and Texas. Are you passionate about Artificial Intelligence, Machine Learning, and building innovative solutions? We would love to connect with you! 📌 Job Details: Position: AI/ML Engineer Locations: North Carolina (NC) & Texas (TX), USA Employment Type: W2 Only C2C: Not Accepted 💻 Key Skills: Python, Machine Learning & Deep Learning Generative AI & LLMs NLP & Computer Vision TensorFlow / PyTorch AI Model Development & Deployment AWS / Azure / GCP Data Science & Model Optimization 🎯 Who Should Apply? AI/ML professionals looking for exciting opportunities in the US job market. Candidates across the USA are welcome to reach out, subject to location and client requirements. ⚠️ Important: W2 Only No C2C Genuine candidate profiles only 📩 Interested candidates, please share your updated resume at: Venu@Driftaitalent.com 📢 Know someone looking for an AI/ML opportunity? Tag them or share this post with your professional network! #Hiring #AIMLJobs #AIEngineer #MachineLearningEngineer #ArtificialIntelligence #GenerativeAI #LLM #PythonJobs #NorthCarolinaJobs #TexasJobs #USAJobs #W2Jobs #NoC2C #TechJobs #DataScience #DeepLearning #NLP #ComputerVision #CloudAI #USITJobs #DriftaiTalent #CareerOpportunities #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "venu@driftaitalent.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:20"
-        },
-        {
-            "author": "Ravinder V •",
-            "profile_url": "https://www.linkedin.com/in/ravinder-v-0180b6105/",
-            "group_name": "",
-            "date": "6mo •",
-            "content": "Hello Connections! 🚀 Hiring: Machine Learning / Gen AI Engineer - W2 Contract 📍 Location: Westlake, Texas (Hybrid) We are seeking an experienced ML / Gen AI Engineer to join client Workplace Investing AI Delivery Engineering team and help build next-gen AWS-based Generative AI solutions. You will work on cutting-edge GenAI initiatives including RAG pipelines, Prompt Engineering, LLM integration, model deployment, and API development. 🔑 Key Skills Required: Strong Generative AI & Prompt Engineering (must-have #1 skill) 6+ years hands-on Python development Experience building APIs using FastAPI / Flask LLM frameworks: LangGraph / LangChain / LlamaIndex Experience with RAG, fine-tuning, and model deployment Strong SQL & data pipeline experience AWS (SageMaker, EC2, EKS, RDS) Please share your updated resume to ravinder@hclglobal.com #GenAI #MachineLearning #LLM #Python #AWS #W2 #Hiring #FastAPI #AIJobs #TechJobs",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "ravinder@hclglobal.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:20"
-        },
-        {
-            "author": "Rashmita Das •",
-            "profile_url": "https://www.linkedin.com/in/rashmita-das-665b53236/",
-            "group_name": "",
-            "date": "2d •",
-            "content": "🚀 WE’RE HIRING | AI ENGINEER | W2 CONTRACT Ready to build the next generation of AI-powered applications? We're looking for an experienced AI Engineer with 7+ years of experience to join an exciting opportunity in Texas! 📍 Location: Texas 💼 Employment: W2 Contract 🎯 Experience: 7+ Years 📩 Interested or know someone who might be a great fit? Share your updated resume at rashmita@adroitinnovative.com & let's connect for a great opportunity 🔑 Key Skills: Strong Python programming experience Machine Learning & Deep Learning Generative AI, LLMs & Prompt Engineering OpenAI APIs, LangChain & AI Agents RAG architecture and Vector Databases Pinecone, FAISS or Weaviate REST APIs, Microservices & Cloud Platforms (AWS/Azure/GCP) Model deployment, optimization & monitoring What We're Looking For: A hands-on AI Engineer who can design, develop, and deploy scalable AI/ML and GenAI solutions, build LLM-powered applications, and integrate intelligent AI capabilities into real-world systems. #Hiring #AIEngineer #ArtificialIntelligence #GenerativeAI #GenAI #LLM #RAG #Python #LangChain #AIAgents #W2Jobs #TexasJobs #TechCareers #Opentowork #Lookingforchange",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "rashmita@adroitinnovative.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:21"
-        },
-        {
-            "author": "Benjamin Kudari •",
-            "profile_url": "https://www.linkedin.com/in/benjamin-kudari-654ba6157/",
-            "group_name": "",
-            "date": "4mo •",
-            "content": "🚀 We are hiring an AI/ML Engineer for a long-term project in Austin, Texas. This is a 12-month contract position available for local candidates only. 📍 **Location:** Austin, TX (Local Candidates Only) ⏳ **Duration:** 12 Months 💼 **Employment Type:** Contract (C2C / W2) 🔥 **Mandatory Skills:** ✅ Artificial Intelligence (AI) ✅ Machine Learning (ML) ✅ Enterprise Search Tools ✅ AI Agent Development & Testing ✅ AI Governance ✅ Technical Documentation ✅ System Configuration & Deployment 💡 **Responsibilities:** - Build and deploy enterprise search tool components. - Configure, roll out, and document AI inventory solutions. - Support implementation and testing of AI agents. - Develop AI governance processes, technical controls, and documentation. - Collaborate with technical and business teams to deliver enterprise AI solutions. ✔️ **Requirements:** - Experience with AI/ML technologies. - Hands-on experience implementing enterprise AI solutions. - Strong documentation and governance experience. - Excellent analytical and problem-solving skills. - Must be local to Austin, TX. 📩 Interested candidates should share their updated resume along with their current location, work authorization, availability, and expected hourly rate to Benjamin@nextgen-is.com #Hiring #NowHiring #AI #ArtificialIntelligence #MachineLearning #ML #AIEngineer #MLEngineer #GenerativeAI #EnterpriseAI #AIGovernance #AIAgents #EnterpriseSearch #SearchPlatform #DataScience #MLOps #LLM #LargeLanguageModels #DeepLearning #Python #Automation #Cloud #Azure #AWS #TechnicalDocumentation #ContractJobs #TexasJobs #AustinJobs #AustinTX #TechJobs #ITJobs #OpenToWork #HiringNow #CareerOpportunity #JobSearch #Recruitment #TechCareers #USJobs #C2C #W2 #LocalCandidates #Innovation #DigitalTransformation #NextGenInformationServices",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "benjamin@nextgen-is.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:21"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "3mo •",
-            "content": "Senior Data Scientist (Gen AI & Utilities)|| W2 || TX Location: Onsite Corpus Christi, TX Duration 12+ Months Share resumes to pratap@tech-apex.com Job Description: Senior Data Scientist (GenAI & Utilities) Location: Corpus Christi, TX Client is a leading utility provider serving the South Texas region. We are committed to innovating our operational efficiency and customer experience through advanced technology. We are currently building a specialized AI task force to leverage generative AI for operational excellence, including infrastructure maintenance, grid optimization, and enhanced customer support. Position Summary We are seeking a highly skilled and motivated Senior Data Scientist with a strong background in Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) systems. The ideal candidate has direct experience applying AI within the utility, energy, or industrial sector. You will lead the design, development, and deployment of intelligent systems that translate unstructured operational data (technical manuals, maintenance logs, field reports) into actionable insights. Key Responsibilities • Develop RAG Pipelines: Design and optimize Retrieval-Augmented Generation (RAG) models to enhance LLM-driven troubleshooting and field operations. • AI Model Development: Fine-tune and evaluate LLMs (e.g., GPT-4, Llama 3) for task-specific reasoning and accuracy. • Knowledge Integration: Build high-quality Python code to integrate vector databases (e.g., Pinecone, Milvus, Weaviate) to store and retrieve technical utility documents efficiently. • Operational Intelligence: Apply LLM solutions to analyze unstructured utility data, such as asset management logs, SCADA alerts, and maintenance records. • Deployment: Work with software engineers to deploy and scale models in cloud environments (Azure/AWS). • Collaboration: Work cross-functionally with field operations, engineering teams, and stakeholders to understand data needs and deliver solutions. Required Qualifications • Experience: 15 years of professional experience in Data Science/Machine Learning, with at least 1 year focusing specifically on LLMs and Generative AI. • Technical Skills: Advanced proficiency in Python (PyTorch/TensorFlow, LangChain, LlamaIndex) and SQL. • Domain Knowledge: Proven experience in the utility, energy, oil & gas, or heavy industrial sectors. • RAG Expertise: Hands-on experience with vector embeddings, semantic search, and prompt engineering. • Education: Master’s or Ph.D. in Computer Science, Mathematics, Data Science, or a related quantitative field",
-            "activity_urn": "urn:li:activity:7503122133829640192",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7503122133829640192/",
-            "emails": [
-                "pratap@tech-apex.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:21"
-        },
-        {
-            "author": "Thriveni Reddy •",
-            "profile_url": "https://www.linkedin.com/in/thriveni-reddy-a48947264/",
-            "group_name": "",
-            "date": "10mo • Edited •",
-            "content": "🚀 We’re Hiring | AI / ML Engineer | Full-Time (W2) 🚀 Technovera is hiring skilled AI / ML Engineers for Full-Time W2 opportunities. 📍 Location: Texas (Onsite & Hybrid) + Remote across the USA 💼 Employment Type: Full-Time | W2 🔧 Skills: AI, Machine Learning, Python, ML Frameworks 📩 Share your resume: lakshmi@technovera.com #Hiring #AIMLJobs #MachineLearning #OPTJobs #W2Jobs #TexasJobs #RemoteJobs #TechCareers #USAJobs",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "lakshmi@technovera.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:22"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
             "date": "1w •",
-            "content": "NOW HIRING – SENIOR AI/ML ENGINEER / GENERATIVE AI ENGINEER | W2 ONLY Location: Texas Work Arrangement: Remote / Hybrid Job Type: W2 Contract Experience: 12+ Years Pay Rate: Open / Negotiable Based on Experience Employment Type: Strictly W2 – No C2C We are looking for highly experienced Senior AI/ML and Generative AI Engineers with strong expertise in machine learning, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), AI agents, and enterprise-scale AI solutions. Required Skills: 10+ years of overall IT experience with strong hands-on AI/ML or Generative AI experience Strong proficiency in Python and AI/ML frameworks Hands-on experience developing and deploying Machine Learning and Deep Learning models Strong experience with Large Language Models (LLMs) and Generative AI applications Experience with OpenAI, Azure OpenAI, Anthropic Claude, or other LLM platforms Strong hands-on experience with RAG architecture and implementation Experience with LangChain, LangGraph, or LlamaIndex Knowledge of vector databases such as Pinecone, FAISS, ChromaDB, or Weaviate Experience with embeddings, semantic search, and vector similarity techniques Hands-on experience building AI agents and agentic workflows Experience with prompt engineering, context management, and LLM evaluation Strong knowledge of REST APIs, microservices, and backend development Experience deploying AI/ML solutions using AWS, Azure, or GCP Knowledge of model fine-tuning, inference optimization, and model deployment Experience with Docker, Kubernetes, Git, and CI/CD pipelines Preferred Skills: Multi-agent systems and agent orchestration Model Context Protocol (MCP) and tool/function calling Fine-tuning techniques such as LoRA and PEFT Hugging Face Transformers and open-source LLMs MLflow, Kubeflow, and MLOps practices LLMOps, model monitoring, and observability Knowledge graphs and Graph RAG AI security, guardrails, and responsible AI practices Data engineering and large-scale data processing Enterprise AI architecture and production-level deployments Experience leading AI/ML development teams W2 EMPLOYMENT ONLY We are strictly looking for experienced AI/ML and Generative AI professionals interested in W2 employment opportunities. W2 positions only Pay rate is open and negotiable based on experience and skill set Candidates must be willing to work remotely or in a hybrid environment, as applicable, within Texas Interested candidates can DM me or share their updated resumes. kevin@fugetec.com Please include: Updated Resume Current Location Total IT Experience Relevant AI/ML Experience Relevant Generative AI / LLM Experience Visa Status Current Employer Availability / Bench Status Expected W2 Rate LinkedIn Profile #Hiring #SeniorAIEngineer #MachineLearningEngineer #GenerativeAI #GenAI #LLM #RAG #AIEngineer #AIML #LangChain #LangGraph #Python #OpenAI #AzureOpenAI #AIJobs #W2Jobs #W2Only #TexasJobs #USAJobs",
-            "activity_urn": "urn:li:activity:7536166816780394497",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7536166816780394497/",
-            "emails": [
-                "kevin@fugetec.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
+            "content": "Machine Learning with AI E-Commerce Product Return Prediction App Built an end-to-end Machine Learning web app on 12,000 orders (23 features) to predict product returns in real time (93.53% ROC-AUC, 87.21% accuracy), featuring Explainable AI risk drivers, Batch CSV Scoring, and an interactive Analytics Dashboard. 🛠️ Tech Stack: • Frontend: React, Vite, Tailwind CSS • Backend: Python, FastAPI, Uvicorn, Pydantic • ML & Data: Scikit-Learn, XGBoost, Pandas, NumPy, Joblib • Deployment: Vercel Serverless, REST API #MachineLearning #DataScience #FullStack #FastAPI #React #Python #PredictiveAnalytics #AI #MLOps Codebasics Dhaval Patel",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Python Machine Learning Engineer W2 India",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:22"
+            "extracted_at": "2026-12-21T08:20:54"
         },
         {
-            "author": "Yamuna Naidu •",
-            "profile_url": "https://www.linkedin.com/in/yamuna43/",
+            "author": "",
+            "profile_url": null,
+            "group_name": "Data Scientist, Data Analyst, Data Engineer, AI & ML Engineer, Software Engineer, Python Developer",
+            "date": "1w •",
+            "content": "📊 DATA ENGINEERING AND DATA SCIENCE PROFESSIONALS – LET'S CONNECT! Are you an experienced Data Engineer or Data Science professional exploring new career opportunities in the United States? Magnus Technology Solutions works with direct clients and implementation partners to identify suitable project opportunities for qualified professionals. Our Technology Focus: Data Engineering Data Science ETL Development Data Pipelines Python SQL AI / Machine Learning Generative AI Full Stack Development Java Backend .NET QA Automation / SDET Salesforce DevOps ITSS FDE Our Support Process We focus on understanding each candidate's experience before marketing their profile. 1. Profile Understanding: We review your skills, experience, projects and career preferences. 2. Resume Guidance: We provide suggestions to improve the presentation of your technical background. 3. Opportunity Identification: We look for suitable requirements through our direct-client and implementation-partner network. 4. Candidate Consent: We share job details and obtain your approval before submitting your resume. 5. Interview Coordination: We help coordinate interviews and provide preparation guidance. 6. Hiring Support: We assist with communication, offer coordination and onboarding. Employment & Payroll Clarification The direct client or implementation partner will be the employing and payroll entity, depending on the opportunity. You will work on the end-client project. Magnus Technology Solutions does not run payroll. Eligibility: Currently residing in the USA. USC, Green Card, GC EAD or H4 EAD. Interested in Full-Time/W2 opportunities. We do not support C2C, C2H, 1099, third-party vendors, bench sales/marketing or India-based candidates. There is no upfront placement fee for our standard marketing process. Applicable fees and terms will be communicated clearly before you proceed. 📩 Interested candidates can share their updated resumes. nalini@magnustechnol.com | +1 (310) 321-3643 #DataEngineering #DataScience #PythonJobs #ETL #AIJobs #USATechJobs",
+            "activity_urn": "urn:li:activity:7537163073749430272",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7537163073749430272/",
+            "emails": [
+                "nalini@magnustechnol.com"
+            ],
+            "search_query": "Python Machine Learning Engineer W2 India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:20:55"
+        },
+        {
+            "author": "Ashhar Ahmed •",
+            "profile_url": "https://www.linkedin.com/in/ashhar-ahmed-18746b331/",
+            "group_name": "",
+            "date": "1d •",
+            "content": "🚀 Introducing SalaryBand ANN – An AI-Powered Salary Prediction Application I'm excited to share my machine learning project: SalaryBand ANN, an application designed to predict developer salary bands based on professional experience, education, skills, and regional factors. 🔹 Key Technical Highlights: - Built a Feed-Forward Artificial Neural Network (ANN) using Scikit-learn's MLPClassifier. - Implemented feature scaling using StandardScaler and Pipeline. - Compared ANN performance with a Logistic Regression baseline. - Used the 2023 Stack Overflow Annual Developer Survey for data analysis and model development. - Evaluated model performance using accuracy, F1-score, ROC-AUC, log loss, and fairness metrics. - Developed a responsive frontend using HTML, CSS, and Vanilla JavaScript. - Built REST APIs using FastAPI and Pydantic. - Containerized the application using Docker and deployed it through Render. 🔹 Tech Stack: Python | Scikit-learn | NumPy | FastAPI | Pydantic | HTML | CSS | JavaScript | Docker | GitHub | Render This project helped me gain practical experience in the complete machine learning workflow — from data preprocessing and model development to API integration and cloud deployment. I'm particularly interested in exploring the intersection of Artificial Intelligence, Machine Learning, and real-world application development. Looking forward to improving the project further and building more practical AI/ML solutions! Live Working Link:https://lnkd.in/ddnAXCRv #MachineLearning #ArtificialIntelligence #Python #DeepLearning #ANN #FastAPI #ScikitLearn #Docker #WebDevelopment #StudentProjects #LearningByBuilding Sagar Group (SIRT Bhopal) | Sagar Group of Institutions Menali Paul Kalpana Rai",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Python Machine Learning Engineer W2 India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:20:55"
+        },
+        {
+            "author": "Roshan Khodape •",
+            "profile_url": "https://www.linkedin.com/in/roshan-khodape-718a252a6/",
+            "group_name": "",
+            "date": "5d •",
+            "content": "🚀 Excited to Share My Project – ResumeIQ V4 | AI-Powered Resume Analyzer I’m happy to share my latest project, ResumeIQ V4, an AI-powered Resume Analyzer built using Python, Flask, NLP and Machine Learning. 🎯 What does ResumeIQ do? It helps job seekers analyze their resumes against job descriptions and identify areas for improvement. ✨ Key Features: 📄 PDF, DOCX and TXT Resume Upload 🤖 AI-Powered Resume Analysis 🧠 Semantic Similarity using Sentence Transformers 🎯 Required & Preferred Skills Matching 🔍 Missing Skills Identification 📊 Keyword Coverage Analysis 💼 Job Role Recommendations 🔗 LinkedIn & GitHub URL Detection 📥 Professional PDF Analysis Reports 📚 Analysis History 🛠️ Technologies Used: Python | Flask | NLP | Machine Learning | Sentence Transformers | Scikit-learn | SQLite | HTML | CSS | ReportLab 💡 What I Learned: Through this project, I improved my practical knowledge of Python development, Flask, NLP, machine learning integration, database management and building end-to-end web applications. 🔗 GitHub Repository: https://lnkd.in/d-3X2WSg I’m continuously learning and improving my development skills. Feedback and suggestions are welcome! #Python #PythonDeveloper #Flask #MachineLearning #ArtificialIntelligence #NLP #WebDevelopment #GitHub #MCA #Projects #LearningByBuilding",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "Python Machine Learning Engineer W2 India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:20:55"
+        },
+        {
+            "author": "Vaishnavi Dubey •",
+            "profile_url": "https://www.linkedin.com/in/vaishnavi-dubey-06b16741a/",
+            "group_name": "",
+            "date": "1mo •",
+            "content": "🧠 Immediate Hiring | Machine Learning Engineer AVAILABLE FOR CANDIDATES BASED IN USA 🇺🇸 | NOT OPEN TO CANDIDATES LOCATED IN INDIA 🇺🇸 USA | 💼 Full-Time | W2 | C2C | Contract ⏳ Immediate Start | ⚡ Quick Interview Process We’re looking for a skilled Machine Learning Engineer to design, develop, train, and deploy machine learning models to solve real-world business problems. 🔹 Responsibilities: - Develop and implement machine learning models. - Prepare and process structured and unstructured data. - Train, test, and optimize ML algorithms. - Build predictive models and analytical solutions. - Deploy machine learning models into production. - Monitor model performance and accuracy. - Collaborate with data scientists and engineering teams. 🔹 Required Skills: - Python - Machine Learning Algorithms - Scikit-learn - TensorFlow / PyTorch - Pandas / NumPy - SQL - Data Preprocessing - Model Training & Evaluation - Feature Engineering - AWS / Azure / GCP - MLOps Fundamentals 📩 Interested Candidates: Share your updated resume + current visa status at vaishnavidubey565@gmail.com #MachineLearningEngineer #MachineLearning #Python #TensorFlow #PyTorch #DataScience #AI #USAJobs #TechJobs #ImmediateHiring #H1B #OPT #CPT #STEM",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "vaishnavidubey565@gmail.com"
+            ],
+            "search_query": "W2 Python Machine Learning Engineer India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:21:11"
+        },
+        {
+            "author": "Oleh Dubetcky •",
+            "profile_url": "https://www.linkedin.com/in/oleh-dubetcky-5994831b9/",
+            "group_name": "",
+            "date": "2d • Edited •",
+            "content": "🧭 The shortest way into AI starts from the backend, not from maths We compared three months of Ukrainian vacancies for AI engineers, ML engineers and Python backend developers. Behind two similar titles there are two different jobs. 🤖 An AI engineer builds products on top of existing models. Their vacancies most often ask for Python (66%), LLMs (65%), RAG (50%), AI agents (43%) and prompt engineering (37%). Machine learning appears in only one in four, statistics almost never. 🧪 An ML engineer trains models: machine learning in 79% of vacancies, PyTorch in 64%, statistics in one in five. 📈 And employers look for AI engineers 2.5 times as often as for ML engineers. 🔀 What this means for a backend developer. Python, Docker, cloud and CI/CD are already shared ground. What to add is different: • RAG: 7% of backend vacancies, 50% for AI engineers; • AI agents: 4% → 43%; • prompt engineering: 4% → 37%; • LangChain and LangGraph: 3% → 23%. Deep maths and training models from scratch are mostly not asked for. If ML itself is the goal, the road is longer: machine learning, PyTorch and statistics are almost all new for a backend developer. The calculator shows which skills your target role is missing: https://lnkd.in/dW6uHA_F #AI #LLM #AIEngineering #Ukraine #skills",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "W2 Python Machine Learning Engineer India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:21:11"
+        },
+        {
+            "author": "Artenis Alija •",
+            "profile_url": "https://www.linkedin.com/in/artenis-al/",
             "group_name": "",
             "date": "3d •",
-            "content": "🚀 URGENT HIRING – AI/ML ENGINEER 🇺🇸 We are actively looking for a skilled and experienced AI/ML Engineer to work on cutting-edge Artificial Intelligence and Machine Learning solutions in the United States. 📍 Location: Texas, USA 💼 Experience: 4+ Years 🛂 Work Authorization: OPT / STEM OPT 💻 Employment Type: W2 🔹 Required Technical Skills: Strong programming experience in Python. Hands-on experience with Artificial Intelligence (AI) and Machine Learning (ML). Strong knowledge of Deep Learning and Neural Networks. Experience with Generative AI and Large Language Models (LLMs). Hands-on experience with RAG (Retrieval-Augmented Generation). Experience with LangChain, LlamaIndex, and AI Agents. Familiarity with OpenAI APIs, Hugging Face, and Prompt Engineering. Experience with TensorFlow or PyTorch. Knowledge of NLP and AI model development. Experience with Vector Databases such as Pinecone, FAISS, or ChromaDB. Knowledge of AI model deployment and cloud platforms (AWS / Azure / GCP). 🔹 Key Responsibilities: Design, develop, and deploy AI/ML solutions. Build intelligent applications using Generative AI and LLMs. Develop AI-powered agents and automation solutions. Implement RAG pipelines and integrate AI models into applications. Fine-tune and optimize AI/ML models for better performance. Collaborate with engineering teams to build scalable AI solutions. Monitor, evaluate, and continuously improve AI model performance. 📩 How to Apply: Interested candidates, please share your updated resume. 📧 Email: yamuna.n@visyscloudtech.com 💬 Comment \"AI/ML ENGINEER \" below or send me a direct message if you are interested. ♻️ Know someone who might be a good fit? Please share this opportunity with your network! #Hiring #AIEngineer #AIMLEngineer #ArtificialIntelligence #MachineLearning #GenerativeAI #DeepLearning #LLM #RAG #Python #LangChain #LlamaIndex #AIAgents #OpenAI #HuggingFace #PromptEngineering #OPT #STEMOPT #W2Jobs #TexasJobs #USAJobs",
+            "content": "\"Machine learning engineer skills\" is a rising search, often from companies hiring their first ML person. What I'd prioritise: solid software engineering, data pipelines, honest evaluation on unseen data, and experience deploying and monitoring models. Plus the ability to explain trade-offs to non-technical people. The best interview question I know: \"Tell me about a model you shipped and how you knew it kept working.\" Answers to that separate builders from experimenters. I wrote the full guide here: https://lnkd.in/dQEPYvnP What's your best interview question for technical hires? I build custom CRMs, business apps and AI automation for companies that have outgrown spreadsheets and generic tools. #MLEngineer #Hiring #TechHiring #MachineLearning #LearnAI #AIforBusiness #SmallBusiness #CustomCRM #BusinessAutomation #ArtificialIntelligence",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [],
+            "search_query": "W2 Python Machine Learning Engineer India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:21:11"
+        },
+        {
+            "author": "Rishabh Uniyal •",
+            "profile_url": "https://www.linkedin.com/in/rishabh-uniyal-320546420/",
+            "group_name": "",
+            "date": "4d •",
+            "content": "🚀 IMMEDIATE HIRING | MLOps ENGINEER | USA 🇺🇸 USA-BASED CANDIDATES ONLY 📍 Location: USA (Remote / Hybrid / Onsite, project-dependent) 💼 Employment Type: W2 | C2C | Contract ⏳ Duration: Contract / Long-Term Project 📅 Start Date: ASAP We are seeking an MLOps Engineer to build and maintain scalable machine learning infrastructure, automate model deployment, and streamline ML workflows. 🔹 Required Skills - Strong Python programming - Machine learning lifecycle management - ML model deployment and monitoring - Docker and Kubernetes - CI/CD pipeline automation - Cloud platforms (AWS, Azure, or GCP) - Git and Linux 🔹 Preferred Skills - MLflow or Kubeflow - Apache Airflow - Terraform and Infrastructure as Code - Model versioning and experiment tracking - Monitoring and model performance optimization 📩 How to Apply Send your updated resume and current visa status to: rishabhhh68@gmail.com USA-based candidates only. Applications from India, bench sales and third-party recruiters will not be considered. #MLOpsEngineer #MLOps #MachineLearning #Python #Kubernetes #AWS #USAJobs #ITHiring",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "yamuna.n@visyscloudtech.com"
+                "rishabhhh68@gmail.com"
             ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
+            "search_query": "W2 Python Machine Learning Engineer India",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:23"
+            "extracted_at": "2026-12-21T08:21:13"
         },
         {
-            "author": "Avinash P •",
-            "profile_url": "https://www.linkedin.com/in/avinash-p-99834b420/",
+            "author": "Rishabh Uniyal •",
+            "profile_url": "https://www.linkedin.com/in/rishabh-uniyal-320546420/",
+            "group_name": "",
+            "date": "3w •",
+            "content": "📢 NOW HIRING | NLP ENGINEER | USA USA-BASED CANDIDATES ONLY 📍 Location: USA (Remote / Hybrid / Onsite, project-dependent) 📅 Duration: Contract / Long-Term Project 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP Looking for an NLP Engineer with a strong understanding of natural language processing and machine learning. Join a team working on intelligent language-based applications and AI-driven solutions. ✅ Must-Have Skills ✔️ Python Programming ✔️ Natural Language Processing (NLP) ✔️ Machine Learning ✔️ NLTK / spaCy ✔️ Hugging Face Transformers ✔️ Text Classification ✔️ Data Preprocessing ⭐ Good to Have ✔️ Large Language Models (LLMs) ✔️ Prompt Engineering ✔️ PyTorch / TensorFlow ✔️ LangChain ✔️ REST API Integration ✔️ Generative AI Fundamentals 📩 Interested candidates can share: Updated Resume + Current Visa Status 📧 rishabhhh68@gmail.com 🇺🇸 Candidates must be based in the USA. Applications from India, bench sales and third-party recruiters will not be considered. #Hiring #NLPEngineer #NLP #Python #GenerativeAI #MachineLearning #USAJobs #TechHiring",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "rishabhhh68@gmail.com"
+            ],
+            "search_query": "W2 Python Machine Learning Engineer India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:21:13"
+        },
+        {
+            "author": "Rishabh Uniyal •",
+            "profile_url": "https://www.linkedin.com/in/rishabh-uniyal-320546420/",
+            "group_name": "",
+            "date": "1w •",
+            "content": "🚀 WE'RE HIRING | NLP ENGINEER | USA 🇺🇸 USA-BASED CANDIDATES ONLY 📍 Location: USA (Remote / Hybrid / Onsite) 💼 Employment Type: W2 | C2C | Contract ⏳ Duration: Contract / Long-Term Project 📅 Start Date: ASAP We're looking for an NLP Engineer to develop language-processing solutions and build intelligent applications that understand and interpret human language. 🔹 Required Skills - Strong Python programming - Natural Language Processing fundamentals - Experience with NLTK, spaCy, or Hugging Face - Machine learning and deep learning - Text processing and language modeling - Knowledge of Transformers and BERT 🔹 Preferred Skills - Experience with Large Language Models - Text classification and sentiment analysis - NLP model deployment - RAG and vector databases - Cloud platforms such as AWS, Azure, or GCP 📩 Apply Today Send your updated resume and current visa status to: rishabhhh68@gmail.com USA-based candidates only. Applications from India, bench sales and third-party recruiters will not be considered. #NLPEngineer #NLP #Python #LLM #ArtificialIntelligence #MachineLearning #USAJobs",
+            "activity_urn": null,
+            "post_url": null,
+            "emails": [
+                "rishabhhh68@gmail.com"
+            ],
+            "search_query": "W2 Python Machine Learning Engineer India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:21:13"
+        },
+        {
+            "author": "Rishabh Uniyal •",
+            "profile_url": "https://www.linkedin.com/in/rishabh-uniyal-320546420/",
             "group_name": "",
             "date": "2w •",
-            "content": "We're Hiring: AI/ML Engineer! Exciting Full-Time Opportunity! Location: Austin, Texas Job Type: Full-Time (W2) Work Authorization: US Citizens | Green Card | I-485 EAD | H4 EAD 🔹 Skills: Python, Machine Learning, Deep Learning, NLP, Generative AI Interested candidates can share their updated resumes! avinash@invicktus.com +1 630 401 8729 #Hiring #AIML #MachineLearning #GenerativeAI #FullTimeJobs #USJobs #Invicktus",
+            "content": "⚡ NOW HIRING | MLOPS ENGINEER | USA CANDIDATES CURRENTLY BASED IN USA ONLY 📍 Location: USA (Remote / Hybrid / Onsite, project-dependent) 📅 Duration: Contract / Long-Term Project 💼 Employment Type: W2 | C2C | Contract ⚡ Start Date: ASAP Looking for an MLOps Engineer with experience in deploying, automating, and monitoring machine learning workflows. The role involves connecting machine learning development with reliable production infrastructure. ✅ Technical Requirements ✔️ Python Programming ✔️ Machine Learning Deployment ✔️ Docker / Kubernetes ✔️ CI/CD Automation ✔️ MLflow / Kubeflow ✔️ Model Monitoring ✔️ AWS / Azure / GCP ⭐ Additional Skills Preferred ✔️ Apache Airflow ✔️ Jenkins / GitHub Actions ✔️ Terraform ✔️ Linux Administration ✔️ Model Versioning ✔️ Infrastructure Automation 📨 Interested in this opportunity? Share your latest resume and current visa status. 📧 rishabhhh68@gmail.com 🇺🇸 USA-based candidates only. Applications from India, bench sales and third-party recruiters will not be considered. #MLOpsEngineer #MLOps #MachineLearning #Python #Kubernetes #DevOps #CloudJobs #USAJobs",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "avinash@invicktus.com"
+                "rishabhhh68@gmail.com"
             ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
+            "search_query": "W2 Python Machine Learning Engineer India",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:24"
-        },
-        {
-            "author": "Krishnaveni Arepalli •",
-            "profile_url": "https://www.linkedin.com/in/krishnaveni-arepalli-4014a7362/",
-            "group_name": "",
-            "date": "7mo •",
-            "content": "🚀 Hiring: Lead Data Science Engineer (AI/ML & GenAI) 📍 Location: Irving, TX (Onsite) 📅 Duration: 12+ Months Contract 💼 Employment Type: W2 Only 🛂 Visa: Open to all visas except OPT/CPT 🔹 Required Skills: • Strong experience in AI/ML Engineering • Hands-on with Generative AI (GenAI) • Python, Machine Learning, Deep Learning • Experience with LLMs, NLP, AI frameworks • Cloud platforms preferred (AWS/Azure/GCP) • Leadership / Team handling experience 📌 Work Location: Irving, Texas – Day 1 Onsite 📩 Interested candidates can share updated krishnaveni.a@aplombtek.com",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "krishnaveni.a@aplombtek.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:24"
-        },
-        {
-            "author": "Ramineni Eswar Choudary •",
-            "profile_url": "https://www.linkedin.com/in/ramineni-eswar-choudary-8368292ab/",
-            "group_name": "",
-            "date": "1mo •",
-            "content": "🚀 Hiring: Senior AI/ML Engineer (8+ Years) | W2 | Texas We’re looking for an experienced Senior AI/ML Engineer to join our team in Texas. 📌 Key Details: - Role: Senior AI/ML Engineer - Experience: 8+ Years - Employment Type: W2 Only - Location: Texas – Onsite | USA Candidates Only - Visa Type: Any Visa ✅ What We’re Looking For: - Bachelor’s or Master’s degree in Computer Science, Engineering, Data Science, or a related field. - 8+ years of experience in software engineering, machine learning, or AI development. - Strong programming skills in Python and experience with relevant ML libraries. - Hands-on experience with machine learning frameworks such as TensorFlow, PyTorch, or Scikit-learn. - Strong knowledge of machine learning algorithms, deep learning, and statistical modeling. - Experience with data preprocessing, feature engineering, and model evaluation. - Knowledge of Generative AI, Large Language Models (LLMs), and prompt engineering is a plus. - Experience with cloud platforms such as AWS, Azure, or GCP. - Familiarity with MLOps, model deployment, Docker, Kubernetes, and CI/CD pipelines. - Experience building, deploying, monitoring, and optimizing machine learning models. - Strong problem-solving, analytical, and communication skills. 👉 How to Apply: 📩 Send your updated resume to srija@strivenix.com 🇺🇸 USA Candidates Only",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "srija@strivenix.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:25"
-        },
-        {
-            "author": "Hrithik Kumar •",
-            "profile_url": "https://www.linkedin.com/in/hrithik-kumar-329732184/",
-            "group_name": "",
-            "date": "6mo •",
-            "content": "Hello Everyone W2 Role Only local to Texas or New Jersey 🚨 Hiring: Agentic AI / ML Software Engineer 🚨 We are looking for an experienced Agentic AI / ML Software Engineer to join an exciting team working on cutting-edge AI and machine learning solutions. 📍 Preference: Local Candidates 📄 Employment Type: W2 Only 🛂 Visa: USC / GC Only 🔹 Must-Have Skills: ✔ 8+ years of overall IT experience ✔ Hands-on experience with Agentic AI implementations ✔ Strong programming experience in Python or Java ✔ Experience with ML tools and frameworks ✔ Public cloud platform experience (AWS/Azure) ✔ Excellent communication skills 🔹 Nice-to-Have: ⭐ Investment Banking domain experience ⭐ KYC experience ⭐ AWS expertise ⭐ Proven leadership experience with a hands-on approach If you are interested or know someone who would be a great fit, feel free to connect and share your resume at Hrithik@elistaglobal.com #Hiring #AI #MachineLearning #AgenticAI #SoftwareEngineer #Python #Java #AWS #Azure #ML #TechJobs #HiringNow #ArtificialIntelligence",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "hrithik@elistaglobal.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:26"
+            "extracted_at": "2026-12-21T08:21:14"
         },
         {
             "author": "",
             "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "1mo •",
-            "content": "🚀 WE'RE HIRING: AI/ML ENGINEER | VIVEN 🤖 only for W2 📍 Location: Bay Area, California 🎯 Experience: Junior to Mid-Level | 1+ Years 🎓 PREFERRED COLLEGES We especially welcome top-performing candidates from the following institutions: 🎯 Massachusetts Institute of Technology (MIT) 🎯 Stanford University 🎯 University of California, Berkeley 🎯 Santa Clara University 🎯 California State University 🎯 Harvey Mudd College 🎯 San Francisco University Viven is looking for talented AI/ML Engineers passionate about Machine Learning, Generative AI, and Large Language Models (LLMs) to build and deploy innovative AI-powered products. If you're excited about turning cutting-edge AI research into real-world applications, this opportunity is for you! 🔹 Key Responsibilities ✅ Design, train, and deploy ML models in production. ✅ Develop LLM-based systems, AI agents, and fine-tuning pipelines. ✅ Build evaluation frameworks and improve model performance. ✅ Address LLM challenges, including hallucinations and bias. ✅ Optimize models for accuracy, latency, scalability, and reliability. ✅ Collaborate with engineering and product teams to deliver AI solutions. 🔹 Required Skills ✔️ Machine Learning & Deep Learning ✔️ Python ML frameworks: PyTorch, TensorFlow, Keras, and Scikit-learn ✔️ Search, Retrieval, Ranking, or Recommendation Systems ✔️ Generative AI Product Development ✔️ LLM Agents and Fine-Tuning ✔️ Production ML Systems and Model Evaluation ✔️ Startup experience or 0-to-1 product development 🎓 PREFERRED COLLEGES We especially welcome top-performing candidates from the following institutions: 🎯 Massachusetts Institute of Technology (MIT) 🎯 Stanford University 🎯 University of California, Berkeley 🎯 Santa Clara University 🎯 California State University 🎯 Harvey Mudd College 🎯 San Francisco University 🌟 Ideal Candidate: A strong technical problem-solver who combines solid ML fundamentals with practical engineering skills and a passion for building production-ready AI products. 📩 Interested candidates: Please share your updated resume at dev@infowaygroup.com 📢 Know someone who fits? Tag them in the comments or share this opportunity with your network! #Hiring #AIJobs #MachineLearning #AIEngineer #MLJobs #ArtificialIntelligence #GenerativeAI #LLM #LargeLanguageModels #DeepLearning #NLP #NaturalLanguageProcessing #AIAgents #LLMAgents #LLMFineTuning #PyTorch #TensorFlow #ScikitLearn #Keras #MLOps #MachineLearningEngineer #DataScience #AIResearch #AIInnovation #ProductionML #RetrievalAugmentedGeneration #RAG #SearchTechnology #RecommendationSystems #RankingSystems #ModelEvaluation #PromptEngineering #AIDevelopment #TechJobs #EngineeringJobs #SoftwareEngineering #StartupJobs #StartupCareers #DirectHire #BayAreaJobs #CaliforniaJobs #SanFranciscoJobs #SiliconValleyJobs #MIT #StanfordUniversity #UCBerkeley #SantaClaraUniversity #HarveyMuddCollege #TechHiring #Viven",
-            "activity_urn": "urn:li:activity:7520879488256077824",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7520879488256077824/",
+            "group_name": "USA Staffing-Hotlist And Requirement",
+            "date": "8mo •",
+            "content": "Hi, I have great opportunity with our client. Share your updated resume if you would like to apply. Senior AI / ML Engineer Duration: Contract Location: Snoqualmie, WA( Hybrid- only local ) ( Hybrid- only local ) Mandatory Skills: AI/ML, GenAI, Cloud, RAG, ADF Role Summary We are seeking a Senior AI / ML Engineer with strong hands on experience in Artificial Intelligence, Machine Learning, and Generative AI to design and deliver enterprise grade, production ready AI solutions. This is an AI/ML focused role, with data engineering skills as a secondary capability to support scalable and high quality data pipelines. Key Responsibilities • AI / ML & Generative AI (Primary) • Design, build, and deploy AI/ML solutions, including deep learning, NLP, LLMs, and generative AI • Develop and operationalize end to end ML pipelines (feature engineering, training, deployment, monitoring) • Build and optimize LLM based architectures, including prompt engineering and RAG patterns • Lead AI experimentation and prototyping to solve complex business problems • Implement MLOps and CI/CD practices for reliable and scalable AI systems • Establish AI best practices covering governance, security, and observability • Data Engineering & Analytics (Secondary) • Design and maintain scalable data pipelines supporting AI and analytics use cases • Build and manage cloud data platforms using Snowflake • Develop ETL/ELT pipelines using Azure Data Factory (ADF) or equivalent tools • Create dashboards and analytical views using Power BI / Tableau • Ensure data quality, performance, and reliability across pipelines Required Skills • Strong Python skills for AI/ML development and analytics • Hands on experience with machine learning, deep learning, NLP, and LLMs • Experience delivering production grade AI solutions • Experience with Snowflake and cloud data platforms • Experience with ADF or similar ETL/ELT tools • Knowledge of CI/CD, DevOps, and cloud platforms (Azure preferred) • Strong communication skills to translate technical concepts into business value Preferred / Nice to Have • Experience with MLOps, model monitoring, and observability • Familiarity with vector databases, embeddings, and RAG architectures • Experience integrating LLMs with enterprise systems • Exposure to telecom or large scale enterprise data • Experience working in Agile enterprise environments Warm Regards Krishna Svara Software Solutions Hyderabad TS, India || Austin TX, USA krishna@svarasoft.com #AIML #GenAI #Cloud #RAG #ADF #c2c #w2 #llm",
+            "activity_urn": "urn:li:activity:7452043823825727488",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7452043823825727488/",
             "emails": [
-                "dev@infowaygroup.com"
+                "krishna@svarasoft.com"
             ],
-            "search_query": "Python Machine Learning Engineer W2 California",
+            "search_query": "India Python Machine Learning Engineer W2 Role",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:42"
-        },
-        {
-            "author": "Muheeb W. •",
-            "profile_url": "https://www.linkedin.com/in/muheebwani/",
-            "group_name": "",
-            "date": "9mo •",
-            "content": "🔹 Hiring: Junior Machine Learning Engineer We are hiring Junior Machine Learning Engineers to build and support machine learning models for data-driven applications. Candidates with knowledge of Python, TensorFlow, or PyTorch are encouraged to apply. 🪧 Key Responsibilities: • Develop and train ML models using Python • Work with TensorFlow or PyTorch frameworks • Perform data preprocessing and model evaluation • Support deployment and monitoring of ML solutions 📌 Work Mode: Remote / Hybrid 💼 Employment Type: OPT / STEM / H4 EAD / W2 📍 Location: San Francisco, California 🌏 Profile: Candidates relocated to the US (studies/work) 📧 Submit resume to: nextgenlane@gmail.com #JuniorMachineLearning #MachineLearningJobs #SanFranciscoJobs #OPT #STEM #W2Jobs #USJobs #AIJobs #H1BVisaSupport",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "nextgenlane@gmail.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:42"
-        },
-        {
-            "author": "Aditya Bhan Singh •",
-            "profile_url": "https://www.linkedin.com/in/aditya-bhan-singh-7a8b0b205/",
-            "group_name": "",
-            "date": "2w •",
-            "content": "# Hiring: Junior AI/ML Engineer Employment Type: Full-Time (W2) Experience:0–2 Years Location: New York, NY | Georgia | California Job Level: Entry-Level / Junior Job Description We are looking for enthusiastic and motivated Junior AI/ML Engineers to join our growing technology team. This opportunity is ideal for recent graduates and entry-level professionals who want to build their careers in Artificial Intelligence and Machine Learning. Candidates should have a strong foundation in Python programming, machine learning concepts, data analysis, and hands-on knowledge of AI/ML tools and frameworks. Required Skills 1. Python Programming 2. Machine Learning & Deep Learning Fundamentals 3. NumPy, Pandas & Scikit-learn 4. TensorFlow / PyTorch 5. SQL & Data Analysis Candidate Requirements - Bachelor's or Master's degree in Computer Science, IT, Data Science, or a related field. - 0–2 years of experience (fresh graduates are welcome). - Academic projects or internship experience in AI/ML is a plus. - Strong analytical and problem-solving skills. - Good communication and teamwork skills. Work Authorization OPT, STEM OPT, H4 EAD, Green Card, and US Citizens. How to Apply Interested candidates can share their updated resume along with their current location and work authorization details at deepak@steerlingpath.com **Start your career in AI/ML and be part of the next generation of technology innovation!**",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "deepak@steerlingpath.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:43"
-        },
-        {
-            "author": "Sai S •",
-            "profile_url": "https://www.linkedin.com/in/saisrik13/",
-            "group_name": "",
-            "date": "4mo •",
-            "content": "Need someone local to Georgia / California- NO relocation allowed 🚨 We're Hiring: Expert AI/ML Engineer 🚨 📍 Location: Atlanta, GA/ Oakland, CA (Only locals ) 💰 Employment Type: [W2/C2C/Contract/Full-Time] We are looking for an Expert AI/ML Engineer with strong experience in building, deploying, and optimizing enterprise AI/ML solutions in a healthcare environment. If you're passionate about Machine Learning, MLOps, Generative AI, and delivering production-ready AI solutions, we'd love to connect! 🔹 Required Skills: ✅ Python, SQL ✅ Machine Learning: Scikit-learn, TensorFlow, PyTorch, XGBoost ✅ MLOps: MLflow, Azure ML, Dataiku, CI/CD, GitHub Actions ✅ Generative AI: LLMs, RAG, Prompt Engineering, Semantic Search, Text-to-SQL ✅ NLP, Forecasting, Predictive Analytics ✅ Snowflake, Azure SQL, Oracle, Cloud Data Platforms ✅ Model Deployment, Monitoring & Performance Tuning ✅ AI Governance, Responsible AI, Data Privacy & Security 🔹 Responsibilities: Design, develop, train, and deploy scalable ML models. Build production-ready AI/ML solutions with MLOps best practices. Lead AI initiatives involving LLMs, NLP, RAG, and predictive analytics. Mentor engineering teams and establish AI/ML standards. Collaborate with Data Engineering, DevOps, Security, and Business teams. Ensure AI solutions meet governance, compliance, and healthcare regulations. 📩 Interested candidates, please share your updated resume at: sai.s@soyosoft.com #Hiring #AIEngineer #MachineLearning #MLEngineer #ArtificialIntelligence #GenerativeAI #LLM #RAG #PromptEngineering #MLOps #Python #TensorFlow #PyTorch #ScikitLearn #XGBoost #DataScience #AzureML #MLflow #Snowflake #NLP #HealthcareAI #PredictiveAnalytics #DataEngineering #CloudComputing #GitHubActions #ResponsibleAI #DataGovernance #TechJobs #OpenToWork #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "sai.s@soyosoft.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:43"
-        },
-        {
-            "author": "VIPUL Rajpurohit •",
-            "profile_url": "https://www.linkedin.com/in/vipulrajpurohit/",
-            "group_name": "",
-            "date": "2mo •",
-            "content": "🚀 We’re Hiring in the USA! NovaCruitix Staffing Solutions is currently looking for talented IT professionals for multiple opportunities across the United States. 1️⃣ AI/ML Engineer / Data Scientist 📍 Locations: Texas / California / Remote 💼 Employment: Full-Time / W2 / Contract 💰 Compensation: Highly Competitive / Excellent Pay Package Key Skills: - Python -Machine Learning / Deep Learning - Generative AI / LLMs - NLP / Computer Vision - Tensor Flow / PyTorch / Scikit-learn - RAG / LangChain / AI Agents - SQL amp; Data Analysis - AWS / Azure / GCP - Databricks / Snowflake - MLOps / Model Deployment 2️⃣ Cybersecurity Engineer / Security Analyst - Cybersecurity amp; Network Security - SIEM – Splunk / Microsoft Sentinel / QRadar - IAM / Identity amp; Access Management - CrowdStrike / Microsoft Defender - Palo Alto Firewalls - Vulnerability Management - Incident Response amp; Threat Detection - Cloud Security – AWS / Azure - SOC Operations - NIST / Zero Trust / Security Compliance Why Apply? ✅ Excellent compensation package ✅ Full-Time, W2 amp; Contract opportunities ✅ Remote and onsite/hybrid positions available ✅ Opportunities with leading U.S. clients ✅ Career growth and long-term opportunities 📍 Preferred Locations: Texas, California amp; Remote – USA 📩 Interested candidates: Send your updated resume to vipul.rajpurohit@novacruitix.com Please mention your current location, work authorization, years of experience, expected compensation, and preferred role when applying. #Hiring #AIJobs #MachineLearning #AIEngineer #MLEngineer #DataScientist #GenerativeAI #Cybersecurity #CyberSecurityEngineer #SecurityAnalyst #SOCAnalyst #CloudSecurity #TexasJobs #CaliforniaJobs #RemoteJobs #W2Jobs #FullTimeJobs #ITJobs #TechJobs #USAJobs #NovaCruitix",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "vipul.rajpurohit@novacruitix.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:44"
-        },
-        {
-            "author": "Vraj Machhi •",
-            "profile_url": "https://www.linkedin.com/in/vraj-machhi-4a8b68349/",
-            "group_name": "",
-            "date": "1mo •",
-            "content": "🚀 WE’RE HIRING: AI/ML ENGINEER – GENERATIVE AI / LLM 🚀 📍 Location: Bay Area, CA 🏢 Employment Type: Full Time , Candidate to work on W2 💼 Experience: 1+ Years (Junior to Mid-Level) 🎯 Target: Top-of-the-Class Candidates 🔹 Job Overview: We are looking for talented AI/ML Engineers with hands-on experience in Machine Learning, Deep Learning, NLP, and Large Language Models (LLMs). Candidates will work on building, fine-tuning, evaluating, and deploying AI/ML models for real-world production applications. 🔹 Key Responsibilities: Design, train, and deploy ML models for production environments. Develop LLM-based applications, AI agents, and evaluation pipelines. Work on model fine-tuning, performance optimization, and scalability. Improve LLM accuracy and address hallucinations, bias, and other limitations. Collaborate with engineering and product teams on AI-driven solutions. Take AI products from research and prototyping to production deployment. 🔹 Required Skills: 1+ years of experience in Machine Learning / Data Science. Strong knowledge of Python and ML/DL frameworks. Experience with PyTorch, TensorFlow, Keras, or Scikit-learn. Expertise in at least one area: Generative AI / LLM Product Development LLM Fine-Tuning and AI Agents Search, Retrieval, Ranking, or Recommendation Systems Understanding of NLP, model evaluation, and LLM limitations. Experience building and deploying production-ready ML solutions. Startup or 0-to-1 product development experience is a plus. 🎓 Preferred Universities: MIT, Stanford, UC Berkeley, Santa Clara University, Harvey Mudd College, California State University, and San Francisco University. 📩 Interested candidates: Please share your updated resume. 📧 Email: vraj@infowaygroup.com #Hiring #AIJobs #MachineLearning #AIEngineer #MLEngineer #GenerativeAI #LLM #NLP #DeepLearning #Python #PyTorch #TensorFlow #AIAgents #LLMFineTuning #BayAreaJobs #CaliforniaJobs #TechJobs #DirectHire #InfowaySolutions",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "vraj@infowaygroup.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:44"
-        },
-        {
-            "author": "Sai S •",
-            "profile_url": "https://www.linkedin.com/in/saisrik13/",
-            "group_name": "",
-            "date": "4mo •",
-            "content": "Need someone local to Georgia / California- No relocation allowed 🚨 We're Hiring: Expert AI/ML Engineer 🚨 📍 Location: Atlanta, GA/ Oakland, CA (Only locals ) 💰 Employment Type: [W2/C2C/Contract/Full-Time] Experience Level: 15 Years We are looking for an Expert AI/ML Engineer with strong experience in building, deploying, and optimizing enterprise AI/ML solutions in a healthcare environment. If you're passionate about Machine Learning, MLOps, Generative AI, and delivering production-ready AI solutions, we'd love to connect! 🔹 Required Skills: ✅ Python, SQL ✅ Machine Learning: Scikit-learn, TensorFlow, PyTorch, XGBoost ✅ MLOps: MLflow, Azure ML, Dataiku, CI/CD, GitHub Actions ✅ Generative AI: LLMs, RAG, Prompt Engineering, Semantic Search, Text-to-SQL ✅ NLP, Forecasting, Predictive Analytics ✅ Snowflake, Azure SQL, Oracle, Cloud Data Platforms ✅ Model Deployment, Monitoring & Performance Tuning ✅ AI Governance, Responsible AI, Data Privacy & Security 🔹 Responsibilities: Design, develop, train, and deploy scalable ML models. Build production-ready AI/ML solutions with MLOps best practices. Lead AI initiatives involving LLMs, NLP, RAG, and predictive analytics. Mentor engineering teams and establish AI/ML standards. Collaborate with Data Engineering, DevOps, Security, and Business teams. Ensure AI solutions meet governance, compliance, and healthcare regulations. 📩 Interested candidates, please share your updated resume at: sai.s@soyosoft.com #Hiring #AIEngineer #MachineLearning #MLEngineer #ArtificialIntelligence #GenerativeAI #LLM #RAG #PromptEngineering #MLOps #Python #TensorFlow #PyTorch #ScikitLearn #XGBoost #DataScience #AzureML #MLflow #Snowflake #NLP #HealthcareAI #PredictiveAnalytics #DataEngineering #CloudComputing #GitHubActions #ResponsibleAI #DataGovernance #TechJobs #OpenToWork #HiringNow",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "sai.s@soyosoft.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:45"
-        },
-        {
-            "author": "Harshit Srivastava •",
-            "profile_url": "https://www.linkedin.com/in/harshit-srivastava-hr/",
-            "group_name": "",
-            "date": "2mo •",
-            "content": "🚨 AI / ML Engineer | Generative AI | Knowledge Graph | California We’re hiring a Senior / Lead Machine Learning Engineer – Generative AI for a remote opportunity, but candidates must already be located in California. 🔴 MUST HAVE ✅ Currently based in California ✅ Green Card or US Citizen ✅ Knowledge Graph experience ✅ 5+ years of Machine Learning Engineering experience ✅ Strong Python and software engineering skills ✅ Hands-on GenAI / LLM experience ✅ Production model deployment and lifecycle management Key Technical Skills * Generative AI / LLMs * RAG (Retrieval-Augmented Generation) * Knowledge Graphs * Hugging Face * Prompt Engineering * LangChain / Agentic AI * Multi-Agent Systems * Model Serving & Monitoring * AWS / Azure / GCP * Docker / Kubernetes * Terraform / CloudFormation * CI/CD / Git * GPU/TPU infrastructure * AI security & monitoring * GenAI cost optimization Role Focus You’ll work on taking Generative AI solutions from development into reliable production environments, including model deployment, data pipelines, infrastructure, monitoring, agent development, security, scalability and cost optimization. 📍 Location: California 🏠 Work Arrangement: Remote 💼 Employment: W2 Work Authorization: Green Card / US Citizen only 📩 Interested candidates: Send your updated resume to [harshit@bizgrowthagency.com](mailto:harshit@bizgrowthagency.com)** Please include current California location, work authorization, phone number, and availability. 🔁 Referrals are welcome! #Hiring #AIML #MachineLearning #MLEngineer #GenerativeAI #GenAI #LLM #KnowledgeGraph #RAG #AIJobs #MachineLearningJobs #PythonJobs #LangChain #AgenticAI #CaliforniaJobs #RemoteJobs #W2 #USCitizen #GreenCard #TechJobs",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "harshit@bizgrowthagency.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:45"
-        },
-        {
-            "author": "Dev S. •",
-            "profile_url": "https://www.linkedin.com/in/dev-s-a15166346/",
-            "group_name": "",
-            "date": "1mo •",
-            "content": "🚀 We're Hiring: AI/ML Engineer | Direct Hire | W2 Only 📍 Location: Bay Area, CA 💼 Employment Type: Direct Hire – W2 Only 🎯 Experience: 3–5+ Years 🏢 Client: Viven We are looking for a talented AI/ML Engineer to build, optimize, and deploy production-ready machine learning and Generative AI solutions. 🔹 Key Responsibilities: ✅ Design, train, and deploy scalable ML models. ✅ Develop LLM-based applications, AI agents, and fine-tuning solutions. ✅ Build evaluation pipelines for AI systems. ✅ Improve model accuracy, latency, reliability, and scalability. ✅ Address LLM challenges, including hallucinations, bias, and knowledge limitations. ✅ Collaborate with engineering and product teams to deliver AI-powered products. 🔹 Required Skills: • Machine Learning & Deep Learning • Python and ML frameworks such as PyTorch, TensorFlow, Keras, and Scikit-learn • Large Language Models (LLMs) and Generative AI • Search, Retrieval, Ranking, or Recommendation Systems • LLM Fine-Tuning and AI Agent Development • Production ML deployment and evaluation • Experience building AI products from prototype to production 🎓 Preferred Educational Background: MIT, UC Berkeley, Stanford, Santa Clara University, California State University, Harvey Mudd College, or San Francisco University. 📩 Interested candidates: Please share your updated resume at dev@infowaygroup.com 📢 Know someone who would be a great fit? Please share this opportunity with your network! #Hiring #AIJobs #MLJobs #AIEngineer #MachineLearningEngineer #ArtificialIntelligence #MachineLearning #DeepLearning #GenerativeAI #GenAI #LLM #LargeLanguageModels #AIAgents #AgenticAI #LLMFineTuning #NLP #NaturalLanguageProcessing #PyTorch #TensorFlow #Keras #ScikitLearn #PythonJobs #PythonDeveloper #DataScience #DataScientist #MLOps #AIEvaluation #RAG #RetrievalAugmentedGeneration #SearchEngineering #RecommendationSystems #RankingSystems #ModelDeployment #ProductionML #AIResearch #TechJobs #SoftwareEngineering #EngineeringJobs #BayAreaJobs #SanFranciscoJobs #CaliforniaJobs #DirectHire #W2Only #W2Jobs #TechHiring #StartupJobs #Innovation #AITalent #NowHiring #DevShah",
-            "activity_urn": null,
-            "post_url": null,
-            "emails": [
-                "dev@infowaygroup.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:45"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C- US IT Staffing",
-            "date": "6mo •",
-            "content": "#Urgent #Hiring for Role: #GenAI/ #Agentic #AI #Architect Location: #San #Francisco, #CA Experience level : #14 + #Mandatory JD: Minimum 13+ years of experience in machine learning engineering and AI development, including 2+ years in a technical lead or team lead capacity Proven track record of leading ML/AI projects end-to-end and mentoring engineers Demonstrated experience in client-facing or consulting roles, including managing senior stakeholders and serving as a technical advisor Strong stakeholder-management skills: gathering and clarifying requirements, setting expectations, managing scope, and building long-term trust with customers Excellent verbal and written communication, with the ability to present complex technical concepts and trade-offs to non-technical and executive audiences Deep expertise in machine learning algorithms and techniques: supervised/unsupervised learning, deep learning, reinforcement learning, etc. Solid experience in natural language processing (NLP): language models, text generation, sentiment analysis, etc. Proven understanding of generative AI concepts: text/image/audio synthesis, diffusion models, transformers, etc. Expertise in Agentic AI and building production-grade real-world applications using it Hands-on experience with Agentic AI frameworks such as LangGraph, ADK, Autogen, etc. Hands-on experience developing and deploying generative AI applications (text generation, conversational AI, image synthesis, etc.) Strong experience in MLOps and ML model deployment pipelines, including defining standards and best practices for a team Proficiency in Python and ML frameworks such as TensorFlow, PyTorch, etc. Knowledge of cloud platforms (AWS, GCP, Azure) and tools for scalable ML solution deployment Experience with data processing, feature engineering, and model training on large datasets Familiarity with responsible AI practices, AI ethics, model governance, and risk mitigation Strong grasp of software engineering best practices and their application to ML systems Experience driving delivery within an agile development environment Exposure to tools/frameworks for monitoring and analyzing ML model performance and data accuracy Strong problem-solving and analytical abilities #AI #ArtificialIntelligence #GenAI #AgenticAI #GenerativeAI #LLM #RAG #Langgraph #Stakeholder #DeepLearning #MLOPs #AIAgents #PromptEngineering #AIARchitect #AIENgineer #VertexAI #C2C #CorptoCorp #W2 #California #Onsite Please share profiles to rama@dvgts.com",
-            "activity_urn": "urn:li:activity:7470936932911534080",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7470936932911534080/",
-            "emails": [
-                "rama@dvgts.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:46"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "7mo •",
-            "content": "#AI #artificialintelligence #ML #machinelearning #PaloAlto #california #c2c #w2 Drop your profiles at ujjwala.gangwani@ktekresourcing.com Title: AI Engineer Location: Palo Alto, CA Mode: 100% Onsite Type: C2C Experience: 11+ Years Visa Type: H1B, H4EAD, L2 Mandatory Skills: End to End Machine Learning Life Cycle, Model Integration, Python & ML Frameworks Important: Need candidates prior experience with any product domain company #AI #artificialintelligence #ML #machinelearning #PaloAlto #california #c2c #w2 #benchsales #python #modelintegration #crucialrole #closableposition",
-            "activity_urn": "urn:li:activity:7457799384051765248",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7457799384051765248/",
-            "emails": [
-                "ujjwala.gangwani@ktekresourcing.com"
-            ],
-            "search_query": "Python Machine Learning Engineer W2 California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:47"
+            "extracted_at": "2026-12-21T08:21:29"
         },
         {
             "author": "",
             "profile_url": null,
             "group_name": "🦾 Machine Learning, Artificial Intelligence, Deep Learning, Computer Vision, Robotics, Gen AI, GPT",
-            "date": "7mo • Edited •",
-            "content": "#AI #artificialintelligence #ML #machinelearning #PaloAlto #california #c2c #w2 Drop your profiles at ujjwala.gangwani@ktekresourcing.com Title: AI Engineer Location: Palo Alto, CA Mode: 100% Onsite Type: C2C Experience: 11+ Years Visa Type: H1B, H4EAD, L2 Mandatory Skills: End to End Machine Learning Life Cycle, Model Integration, Python & ML Frameworks Important: Need candidates prior experience with any product domain company #AI #artificialintelligence #ML #machinelearning #PaloAlto #california #c2c #w2 #benchsales #python #modelintegration #crucialrole #closableposition",
-            "activity_urn": "urn:li:activity:7457797036827004928",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7457797036827004928/",
+            "date": "11mo •",
+            "content": "🌞🌍 WE ARE HIRING – MACHINE LEARNING & AI PROFESSIONALS (SOLAR & RENEWABLE ENERGY) 🚨🚨🚨 Power the energy transition with Machine Learning. Build intelligent systems that predict risk, optimize cash flow, and enable large-scale clean-energy growth. Join a global solar & renewable-energy organization using machine learning, AI, and advanced analytics to transform credit risk, collections, forecasting, and energy-finance operations across utility-scale solar, EPC projects, PPAs, and global energy portfolios. 📅 Application Window: December – January 📩 Now Accepting Résumés: sophiahrexpert@outlook.com 🌍 Global Opportunities: United States | United Kingdom | Germany | Canada | Netherlands | South Africa | United Arab Emirates | Saudi Arabia | Australia | India | Singapore | France | Remote & Hybrid 💼 Career Levels: Entry-Level | Mid-Level | Senior | Management | Executive 💰 Compensation Range: $80,000 – $450,000+ per annum (role, region & experience dependent) 🔆 MACHINE LEARNING & AI DIVISIONS HIRING Energy ML Platforms | AI-Driven Credit Risk & Fraud Detection Predictive Collections & Cash-Flow Forecasting Energy Trading & PPA Analytics Order-to-Cash (O2C) Automation & ML Optimization Renewable Project Finance Analytics Digital Finance, GBS & Shared Services AI 🔻 IN-DEMAND ROLES – MACHINE LEARNING & AI (30+) • Machine Learning Engineer – Energy Finance • Senior Machine Learning Engineer – Renewables • AI Engineer – Credit Risk & Collections • Applied Scientist – Energy & Financial ML • Data Scientist – Renewable Energy Analytics • Senior Data Scientist – Predictive Risk Modeling • Credit Risk Modeling Scientist (ML) • Collections Optimization Scientist (ML) • Cash-Flow Forecasting ML Specialist • Fraud & Anomaly Detection Engineer – Energy • Energy Trading & PPA ML Analyst • Optimization Engineer – Working Capital (ML) • MLOps Engineer – Energy Platforms • ML Platform Engineer – Renewable Energy • AI Product Manager – Energy Finance • AI Solutions Architect – Clean Energy • Quantitative Analyst – Energy ML • Decision Science Lead – Renewable Finance • AI Transformation Lead – Energy Operations • Global Head of ML – Energy Finance • Director of AI & Advanced Analytics – Renewables • AI Governance & Model Risk Manager • Responsible AI & Compliance Lead • SAP / Oracle AI Integration Consultant 🧠 KEY ML TECHNOLOGIES Python | SQL | PyTorch | TensorFlow | Scikit-learn XGBoost | Time-Series Forecasting NLP for Contracts & Disputes Anomaly Detection | Credit Scoring Models MLOps | Model Governance | Cloud ML (AWS, Azure, GCP) ⚡ ALSO HIRING • AI & ML Consultants (Contract / Interim – C2C & W2) • Renewable-Energy Data Scientists • Finance AI Transformation Advisors • MLOps & Model Governance Specialists 📧 To Apply: Send your CV or résumé to sophiahrexpert@outlook.com 🕒 Early applications receive priority review. 💬 Tag ML engineers, data scientists, AI leaders, and clean-energy innovators who should see this opportunity.",
+            "activity_urn": "urn:li:activity:7411710531860078592",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7411710531860078592/",
             "emails": [
-                "ujjwala.gangwani@ktekresourcing.com"
+                "sophiahrexpert@outlook.com"
             ],
-            "search_query": "Python Machine Learning Engineer W2 California",
+            "search_query": "India Python Machine Learning Engineer W2 Role",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:48"
+            "extracted_at": "2026-12-21T08:21:29"
         },
         {
-            "author": "Rajat Jain •",
-            "profile_url": "https://www.linkedin.com/in/rajat-jain-059941128/",
+            "author": "Praveen Kota •",
+            "profile_url": "https://www.linkedin.com/in/praveen-kota-a98b2185/",
             "group_name": "",
-            "date": "2mo •",
-            "content": "#NewRole #AI #MachineLearning #ML #Evaluation #LLM #RAG #Cupertino #California #Austin #Texas Machine Learning Evaluation Engineer (AI) Open for W2 and C2C arrangements Day 1 Onsite Cupertino, CA / Austin, TX (Client prefers only local folks) Hybrid: 3 days onsite/week (Every Tuesday, Wednesday, Thursday is onsite, and Monday, Friday is Remote) Long term contract Direct Client Opportunity No mid layer/No Implementation partners are Involved Mode of Interview: Mostly 1 round virtual As a ML Evaluation Engineer, you will design and build scalable evaluation systems for LLM, Generative AI, Conversational AI, and Agentic AI product. Minimum Qualifications: 5+ years of exp in ML Engineering, ML Evaluation, Software Engineering, Data Science, Quality Engineering, or a related technical field. Strong programming skills in Python and exp developing production-quality software, ML systems, data pipelines, or evaluation infrastructure. Exp developing or evaluating LLMs, Generative AI, Conversational AI, NLP, recommendation systems, or other ML-driven products. Exp designing automated ML evaluation frameworks, metrics, benchmarks, datasets, or experimentation methodologies. Understanding of modern LLM application architectures, including prompting, embeddings, retrieval-augmented generation (RAG), tool use, and agentic workflows. Exp with model-based evaluation techniques and an understanding of the strengths and limitations of approaches such as LLM-as-a-Judge. Exp with Human-in-the-Loop evaluation, annotation, or data-quality workflows. Exp performing model error analysis, failure analysis, and root-cause investigation. Ability to work effectively across Machine Learning, Engineering, Product, Quality, and Data teams. Excellent written and verbal communication skills, with the ability to translate complex technical findings into clear, actionable recommendations. Preferred Qualifications: Exp building evaluation infrastructure for production-scale LLM or Generative AI applications. Exp evaluating RAG, conversational systems, AI agents, personalization, recommendations, or multimodal AI. Exp building golden datasets, regression suites, automated quality gates, and continuous evaluation pipelines. Exp integrating ML evaluation into CI/CD and production release processes. Exp with prompt evaluation, model comparison, experiment tracking, and AI observability. Exp evaluating multilingual AI experiences across languages, locales, and markets Familiarity with responsible AI evaluation, including robustness, safety, bias, and adversarial testing Exp developing internal ML platforms, developer tooling, or self-service evaluation capabilities used across multiple teams Exp working with large-scale datasets and distributed ML or data-processing infrastructure Interested candidates please send your updated resume at rajat.jain@ptrglobal.com or message me on LinkedIn for more details.",
+            "date": "11mo •",
+            "content": "Hi People, Please find below requirements and if anyone is interested please share your resume to pkota@pentafourgroup.com 🌟 PCB Apps LLC | On-the-Job Training (OJT) Program 🚀 Building Future Talent. Creating Long-Term Careers. At PCB Apps LLC, we believe in nurturing potential and transforming it into expertise. We are excited to invite enthusiastic and driven trainees to join our On-the-Job Training (OJT) Program, designed to develop skilled professionals for future full-time opportunities. 🔹 Open Trainee Positions at PCB Apps LLC: 1️⃣ AI / Data Science Trainees • Work on real-world AI, Machine Learning & Data Analytics projects • Preferred: Basic knowledge of Python, R, or data visualization tools 2️⃣ Networking Engineer Trainees • Hands-on exposure to network configuration, troubleshooting & security • Preferred: Understanding of TCP/IP, Routers, Switches & Firewalls 3️⃣ JD Edwards / Oracle Fusion Trainees • Learn enterprise-grade ERP systems, Financial Modules & Integrations • Preferred: Familiarity with Oracle technologies 4️⃣ Microsoft Dynamics 365 (D365) Trainees • Gain practical experience in CRM & ERP solutions • Preferred: Basic knowledge of Microsoft Business Applications 5️⃣ US IT Recruiter Trainees • Work on US W2 hiring and manage India-based recruitment operations • Preferred: Strong communication skills & understanding of US hiring practices ✨ Why Join PCB Apps LLC? ✔ Structured training with real-time projects ✔ Mentorship from experienced industry professionals ✔ Clear pathway to full-time employment upon successful completion 📍 Location: Hyderabad, India (Global exposure for select roles) 🔁 Tag aspiring professionals, fresh graduates & career starters who are ready to grow with PCB Apps LLC! Atul Bhalerao Suresh Perugu Prashanthi Nallam #AI #Datascientist #AIDatascientist #networkengineer #D365 #JDE #hydjobs #fresherjobs #indiajobs",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "rajat.jain@ptrglobal.com"
+                "pkota@pentafourgroup.com"
             ],
-            "search_query": "Python Machine Learning Engineer W2 California",
+            "search_query": "India Python Machine Learning Engineer W2 Role",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:48"
+            "extracted_at": "2026-12-21T08:21:30"
         },
         {
-            "author": "Takur Arjun •",
-            "profile_url": "https://www.linkedin.com/in/takur-arjun-01029a241/",
+            "author": "Atul Bhalerao •",
+            "profile_url": "https://www.linkedin.com/in/atul-bhalerao-461130277/",
             "group_name": "",
-            "date": "1yr •",
-            "content": "🚀 Hiring: ML Engineer & AI Engineer (Onsite) ON W2 📍 Location: Fremont, CA (Local to CALIFORNIA) 💼 Work Mode: Fully Onsite 🧑‍💻 Experience: 6+ Years 🧪 Interview: Face-to-Face (In-Person) Open Positions (2 Roles) 1️⃣ Machine Learning Engineer – Computer Vision / Robotics Required Experience: Computer Vision (object detection, segmentation, perception models) Robotics and perception engineering Sensor fusion or real-time ML systems Python, PyTorch/TensorFlow Strong ML, math, and statistics background 2️⃣ AI Engineer – GenAI / LLM / Agentic AI Required Experience: Large Language Models (LLMs) LangChain and RAG architecture AI Agents / Agentic AI frameworks GenAI system design and deployment Python and AI/ML frameworks Candidate Evaluation Criteria Relevant education only (Computer Science, AI, ML, Robotics, Data Science) Experience with well-known / reputed companies preferred PhD in AI/ML/Data Science is a strong plus Non-relevant PhDs (medical, clinical, nutrition, etc.) will not be considered Publications, patents, or thesis work in relevant AI/ML domains highly preferred Strong academic background from reputed institutions 📩 DM me or email at [ Arjun@stiersol.com] Ph:+1 (610) 214-2006 (first priority goes who mentioned with their LinkedIn Id) Stier Solutions Inc #MLEngineer #AIEngineer #ComputerVision #RoboticsEngineering #PerceptionEngineer #LLM #GenAI #AgenticAI #RAGArchitecture #LangChain #DeepLearning #FremontJobs #OnsiteJobs #AIHiring #MachineLearningJobs #TechHiring #FaceToFaceInterview",
+            "date": "11mo •",
+            "content": "🌟 PCB Apps LLC | On-the-Job Training (OJT) Program 🚀 Building Future Talent. Creating Long-Term Careers. At PCB Apps LLC, we believe in nurturing potential and transforming it into expertise. We are excited to invite enthusiastic and driven trainees to join our On-the-Job Training (OJT) Program, designed to develop skilled professionals for future full-time opportunities. 🔹 Open Trainee Positions at PCB Apps LLC: 1️⃣ AI / Data Science Trainees • Work on real-world AI, Machine Learning & Data Analytics projects • Preferred: Basic knowledge of Python, R, or data visualization tools 2️⃣ Networking Engineer Trainees • Hands-on exposure to network configuration, troubleshooting & security • Preferred: Understanding of TCP/IP, Routers, Switches & Firewalls 3️⃣ JD Edwards / Oracle Fusion Trainees • Learn enterprise-grade ERP systems, Financial Modules & Integrations • Preferred: Familiarity with Oracle technologies 4️⃣ Microsoft Dynamics 365 (D365) Trainees • Gain practical experience in CRM & ERP solutions • Preferred: Basic knowledge of Microsoft Business Applications 5️⃣ US IT Recruiter Trainees • Work on US W2 hiring and manage India-based recruitment operations • Preferred: Strong communication skills & understanding of US hiring practices ✨ Why Join PCB Apps LLC? ✔ Structured training with real-time projects ✔ Mentorship from experienced industry professionals ✔ Clear pathway to full-time employment upon successful completion 📍 Location: Hyderabad, India (Global exposure for select roles) 📩 Apply Now: kedwin@pentafourgroup.com 🔁 Tag aspiring professionals, fresh graduates & career starters who are ready to grow with PCB Apps LLC! #PCBAppsLLC #OJTProgram #FutureTalent #FreshersHiring #CareerGrowth #AIJobs #DataScienceCareers #NetworkingJobs #JDEdwards #OracleFusion #D365 #USITRecruiter #HyderabadJobs @Fresh Graduates @Job Seekers @IT Professionals @Recruiters @Hiring Managers",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "arjun@stiersol.com"
+                "kedwin@pentafourgroup.com"
             ],
-            "search_query": "Python Machine Learning Engineer W2 California",
+            "search_query": "India Python Machine Learning Engineer W2 Role",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:13:48"
+            "extracted_at": "2026-12-21T08:21:30"
         },
         {
-            "author": "",
-            "profile_url": null,
-            "group_name": "US IT Staffing Recruiters Group - C2C,W2",
-            "date": "3d •",
-            "content": "🚀 Open to New Opportunities | Data Engineering | Data Analytics | AI/ML | USA Hello everyone, I am currently exploring full-time opportunities in Data Engineering, Data Analytics, and AI/ML Engineering across the United States. I hold a Master's degree in Business Analytics from the University of North Texas and bring a strong technical background in building data-driven solutions. Technical Skills: ▪️ Python, SQL, PySpark and Apache Spark ▪️ AWS, Azure and Cloud Technologies ▪️ ETL/ELT Pipelines and Data Warehousing ▪️ Machine Learning, Generative AI and MLOps ▪️ Snowflake, Databricks and Docker ▪️ Power BI and Tableau ▪️ Fraud Detection and Predictive Analytics Target Roles: • Data Engineer • Data Analyst • Business Intelligence Engineer • Machine Learning Engineer • AI Engineer • Analytics Engineer 📍 Current Location: Dallas–Fort Worth, Texas 🌎 Open to relocation across the USA 💼 Open to full-time and W2 contract opportunities I would welcome the opportunity to connect with recruiters, hiring managers and professionals whose teams are hiring. If you know of any relevant opportunities or can provide a referral, please feel free to connect or message me directly. I'm happy to share my resume and technical portfolio. Thank you for your time and support! #OpenToWork #Hiring #DataEngineer #DataAnalytics #MachineLearning #AIEngineer #JobSearch #USJobs #DallasJobs #W2Jobs #TechHiring #Recruiters #ImmediateJoiner",
-            "activity_urn": "urn:li:activity:7538989308356042752",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538989308356042752/",
-            "emails": [],
-            "search_query": "W2 Python Machine Learning Engineer Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:14:03"
-        },
-        {
-            "author": "",
-            "profile_url": null,
+            "author": "Kartik Mungole •",
+            "profile_url": "https://www.linkedin.com/in/kartikmungole/",
             "group_name": "",
-            "date": "6mo •",
-            "content": "We're #hiring a new Machine Learning Engineer (Azure Databricks/Python) @ Plano, TX (Hybrid) || W2 Only - ANY VISA in Plano, Texas. Apply today or share this post with your network.",
+            "date": "4d •",
+            "content": "100 Python & Machine Learning Interview Questions with Answers Learning Machine Learning involves much more than understanding algorithms. You also need a strong foundation in Python, data handling, statistics, model evaluation, and practical implementation. This guide covers: • Python Fundamentals for Machine Learning • NumPy & Pandas • Data Visualization • Statistics & Probability • Data Preprocessing & Feature Engineering • Machine Learning Fundamentals • Regression & Classification Algorithms • Model Evaluation & Cross-Validation • Unsupervised Learning (K-Means, PCA) • Ensemble Learning (Random Forest, XGBoost) • Neural Networks & Deep Learning • NLP, Computer Vision & Time Series • Reinforcement Learning • MLOps & Model Deployment Who can benefit from this guide? • Beginners starting with Python and Machine Learning. • Students preparing for technical interviews. • Python developers exploring AI and Data Science. • Developers looking to strengthen their ML fundamentals. A useful way to practice: Try answering each question yourself before looking at the explanation. It helps identify knowledge gaps and improves your ability to explain technical concepts during interviews. 💾 Save this guide for your next Machine Learning revision. 💬 Which topic do you find most challenging? 1) Statistics & Probability 2) Machine Learning Algorithms 3) Deep Learning 4) Model Evaluation 📌 Follow Kartik Mungole for practical Python, Machine Learning, AI, Backend Engineering, SQL, and Interview Preparation resources. #MachineLearning #Python #DataScience #ArtificialIntelligence #InterviewPreparation",
             "activity_urn": null,
             "post_url": null,
             "emails": [],
-            "search_query": "W2 Python Machine Learning Engineer Texas",
+            "search_query": "India Python Machine Learning Engineer W2 Role",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:14:04"
+            "extracted_at": "2026-12-21T08:21:31"
         },
         {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "5mo •",
-            "content": "Position: AI/ML Engineer Location: Texas (Day 1 on-site) Experience: 7+ years Role: W2 Contract Job Description : Senior AWS AI/ML Engineer with expertise in AWS Bedrock, SageMaker, Generative AI, and Machine Learning to design, develop, and deploy enterprise AI solutions. The ideal candidate should have strong AWS cloud experience, hands-on knowledge of LLMs, RAG architectures, AI agents, and Python-based application development. Required Skills AWS & Cloud • AWS Bedrock, SageMaker, IAM, Lambda, API Gateway, S3, CloudWatch, DynamoDB, RDS • Infrastructure as Code using CloudFormation or Terraform • ECS/EKS experience is a plus Generative AI • Prompt Engineering, Bedrock Agents, Knowledge Bases, Guardrails • Experience with Foundation Models (Claude, Llama, Nova, Mistral, Cohere) • RAG, Embeddings, Semantic Search, AI Agents, MCP, Function Calling Programming • Strong Python programming (required) • C#/.NET, REST APIs, JSON, SQL AI & ML Frameworks • LangChain, LangGraph, LlamaIndex • TensorFlow, PyTorch, Scikit-learn, XGBoost Data & Databases • Pandas, NumPy, ETL pipelines • SQL Server, PostgreSQL, DynamoDB • Vector Databases (Pinecone, OpenSearch, FAISS, ChromaDB) DevOps • Git, GitHub, Docker, CI/CD • Kubernetes (preferred) Preferred Qualifications • Experience building and deploying production-grade AI/ML solutions on AWS. • Strong understanding of cloud architecture, system design, and MLOps best practices. • Excellent problem-solving, communication, documentation, and Agile/Scrum experience. Drop me your updated resume at dev@ngtalenttech.com",
-            "activity_urn": "urn:li:activity:7481349241739784193",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7481349241739784193/",
-            "emails": [
-                "dev@ngtalenttech.com"
-            ],
-            "search_query": "W2 Python Machine Learning Engineer Texas",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:14:08"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "4mo •",
-            "content": "Job Title: ML Ops Engineer Location: Concord, California, United States (Only locals who can go inperson interview) W2 visas only. H1 Transfers Accepted Overview Tachyon Cortex Machine Learning AI team seeking a ML Ops Engineer to drive the full lifecycle of machine learning solutions. Key Responsibilities • Develop and maintain ML pipelines using tools like MLflow, Kubeflow, or Vertex AI. • Automate model training, testing, deployment, and monitoring in cloud environments (e.g., GCP, AWS, Azure). • Implement CI/CD workflows for model lifecycle management, including versioning, monitoring, and retraining. • Monitor model performance using observability tools and ensure compliance with model governance frameworks (MRM, documentation, explainability) • Collaborate with engineering teams to provision containerized environments and support model scoring via low-latency APIs • Leverage AutoML tools (e.g., Vertex AI AutoML, H2O Driverless AI) for low-code/no-code model development, documentation automation, and rapid deployment Qualifications • 10+ Years of professional experience in Software Engineering & 3+ Years in AIML, Machine Learning Model Operations. • Strong proficiency in Java and Python, SQL, and ML libraries (e.g., scikit-learn, XGBoost, TensorFlow, PyTorch). • Experience with cloud platforms and containerization (Docker, Kubernetes). • Familiarity with data engineering tools (e.g., Airflow, Spark) and ML Ops frameworks. • Solid understanding of software engineering principles and DevOps practices. • Ability to communicate complex technical concepts to non-technical stakeholders. Please share suitable profiles on krishnag@ipolarityllc.com IPolarity",
-            "activity_urn": "urn:li:activity:7494036167021989888",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7494036167021989888/",
-            "emails": [
-                "krishnag@ipolarityllc.com"
-            ],
-            "search_query": "W2 Python Machine Learning Engineer California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:14:26"
-        },
-        {
-            "author": "",
-            "profile_url": null,
-            "group_name": "C2C and W2 positions/ Direct clients/ Implementation Partners/All Over USA",
-            "date": "6mo •",
-            "content": "#Urgent #Hiring for Role: #GenAI/ #Agentic #AI #Architect Location: #San #Francisco, #CA Experience level : #14 + #Mandatory JD: Minimum 13+ years of experience in machine learning engineering and AI development, including 2+ years in a technical lead or team lead capacity Proven track record of leading ML/AI projects end-to-end and mentoring engineers Demonstrated experience in client-facing or consulting roles, including managing senior stakeholders and serving as a technical advisor Strong stakeholder-management skills: gathering and clarifying requirements, setting expectations, managing scope, and building long-term trust with customers Excellent verbal and written communication, with the ability to present complex technical concepts and trade-offs to non-technical and executive audiences Deep expertise in machine learning algorithms and techniques: supervised/unsupervised learning, deep learning, reinforcement learning, etc. Solid experience in natural language processing (NLP): language models, text generation, sentiment analysis, etc. Proven understanding of generative AI concepts: text/image/audio synthesis, diffusion models, transformers, etc. Expertise in Agentic AI and building production-grade real-world applications using it Hands-on experience with Agentic AI frameworks such as LangGraph, ADK, Autogen, etc. Hands-on experience developing and deploying generative AI applications (text generation, conversational AI, image synthesis, etc.) Strong experience in MLOps and ML model deployment pipelines, including defining standards and best practices for a team Proficiency in Python and ML frameworks such as TensorFlow, PyTorch, etc. Knowledge of cloud platforms (AWS, GCP, Azure) and tools for scalable ML solution deployment Experience with data processing, feature engineering, and model training on large datasets Familiarity with responsible AI practices, AI ethics, model governance, and risk mitigation Strong grasp of software engineering best practices and their application to ML systems Experience driving delivery within an agile development environment Exposure to tools/frameworks for monitoring and analyzing ML model performance and data accuracy Strong problem-solving and analytical abilities #AI #ArtificialIntelligence #GenAI #AgenticAI #GenerativeAI #LLM #RAG #Langgraph #Stakeholder #DeepLearning #MLOPs #AIAgents #PromptEngineering #AIARchitect #AIENgineer #VertexAI #C2C #CorptoCorp #W2 #California #Onsite Please share profiles to rama@dvgts.com",
-            "activity_urn": "urn:li:activity:7470936893640110080",
-            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7470936893640110080/",
-            "emails": [
-                "rama@dvgts.com"
-            ],
-            "search_query": "W2 Python Machine Learning Engineer California",
-            "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:14:29"
-        },
-        {
-            "author": "Anand (Addy) Sharma •",
-            "profile_url": "https://www.linkedin.com/in/anand-addy-sharma-003434115/",
+            "author": "Dibya Ranjan Sahoo •",
+            "profile_url": "https://www.linkedin.com/in/dibya-ranjan-sahoo-923823184/",
             "group_name": "",
-            "date": "2mo •",
-            "content": "🚀 Hiring: We’re looking for an experienced engineer with a strong background in Computer Vision, Machine Learning, Embedded Software, Android Camera, and Edge AI. Job Title: Embedded CV/ML Engineer / Embedded Software Engineer Location: Sunnyvale, CA – 3 days onsite⏳ Duration: 12 months – high possibility of extension 💰 Pay: $80–$85/hr on W2 + benefits Key Responsibilities: Develop and deploy CV/ML pipelines on resource-constrained edge hardware. Optimize ML workloads for low latency, throughput, memory, and power.Integrate AI algorithms with the #AndroidCamera Framework and multimedia stack.Work with #camera sensor subsystems and NPUs/GPUs/DSPs.Profile and optimize on-device performance and concurrency.Collaborate with hardware and software teams on real-time vision solutions. Must-Have Skills Strong #Python, C, and #C++. Experience with #ComputerVision / #Machine Learning. Experience with #TensorFlowLite, #ONNXRuntime, or #PyTorchEdge. Android platform experience, especially Camera/Multimedia.Knowledge of DSP, camera architecture, or image processing. Experience developing or deploying AI/ML on edge devices. Preferred Android Camera Framework development. Model optimization: quantization, pruning, hardware-specific compilation. Experience with #NPU/GPU/DSP optimization. Real-time, low-latency computer vision applications.Hardware profiling and debugging. 📩 Interested? Please send me your updated resume at Anand.Sharma@Pyramidci.com #Hiring #EmbeddedSoftware #ComputerVision #MachineLearning #EdgeAI #Android #CPlusPlus #Python #EmbeddedSystems #AI #ML #Sunnyvale #California #TechJobs",
+            "date": "8mo •",
+            "content": "Position : Senior Machine Learning Engineer Location : Roseland, NJ (Onsite Local candidate Only) Type :Contract W2 VISA-GC & USC Only Role Overview Responsible for designing and deploying scalable machine learning models and systems to solve complex business problems across product platforms. Work closely with cross-functional teams to build production-ready ML solutions that improve business outcomes and customer experience. Key Responsibilities Design and implement scalable machine learning models and systems for business applications. Collaborate with data scientists, software engineers, and product managers to translate business requirements into ML solutions. Build and maintain high-performance ML pipelines using PyTorch, TensorFlow, scikit-learn, and cloud ML platforms. Evaluate and improve model performance through data analysis, A/B testing, and statistical validation. Integrate ML models into production environments with robust deployment, monitoring, and maintenance processes. Implement MLOps practices including model versioning, automated testing, CI/CD, and model governance. Architect distributed ML systems capable of handling large-scale data processing and real-time inference. Document technical design decisions, ML best practices, and performance metrics for stakeholders. Provide technical leadership and mentor junior engineers and data scientists. Stay updated with the latest advancements in Machine Learning, AI, and ML system architecture. Education Bachelor’s degree in Computer Science, Computer Engineering, Information Technology, or related field + 6 years of experience, OR Master’s degree + 4 years of relevant experience. Required Experience & Skills 4-5+ years of experience with: Machine learning libraries: scikit-learn, Pandas, NumPy, Matplotlib Python programming for data science and ML development AWS services: SageMaker, Lambda, Glue, EC2, CloudWatch Data processing tools: Pandas, PyArrow, Hugging Face Datasets NLP frameworks: PyTorch, TensorFlow, Hugging Face Transformers Deep Learning & ML algorithms: supervised and unsupervised learning Neural networks: feedforward, convolutional (CNN), recurrent (RNN) Computer Vision: image classification, object detection, segmentation Natural Language Processing: text preprocessing, sentiment analysis, NER Large Language Models: BERT, GPT, T5; fine-tuning and transfer learning Recommender systems and time-series forecasting ETL processes and data pipeline development Cloud storage systems: AWS S3, Google Cloud Storage Data modeling and schema design With Warm Regards, Dibyaranjan Sahoo | Team Lead enfycon Inc. USA | INDIA | UAE A: 3921 Long Prairie Road, building 5, Flower Mound, TX - 75028 D: +1 220-212-1380 dibya@enfycon.com| www.enfycon.com",
             "activity_urn": null,
             "post_url": null,
             "emails": [
-                "anand.sharma@pyramidci.com"
+                "dibya@enfycon.com"
             ],
-            "search_query": "W2 Python Machine Learning Engineer California",
+            "search_query": "India Python Machine Learning Engineer W2 Role",
             "source": "LinkedIn",
-            "extracted_at": "2026-12-20T00:14:30"
+            "extracted_at": "2026-12-21T08:21:32"
+        },
+        {
+            "author": "",
+            "profile_url": null,
+            "group_name": "🦾 Machine Learning, Artificial Intelligence, Deep Learning, Computer Vision, Robotics, Gen AI, GPT",
+            "date": "11mo • Edited •",
+            "content": "🌞🌍 WE ARE HIRING – MACHINE LEARNING & AI PROFESSIONALS (SOLAR & RENEWABLE ENERGY) 🚨🚨🚨 Power the energy transition with Machine Learning. Build intelligent systems that predict risk, optimize cash flow, and enable large-scale clean-energy growth. Join a global solar & renewable-energy organization using machine learning, AI, and advanced analytics to transform credit risk, collections, forecasting, and energy-finance operations across utility-scale solar, EPC projects, PPAs, and global energy portfolios. 📅 Application Window: December – January 📩 Now Accepting Résumés: siemens.hiring@outlook.com 🌍 Global Opportunities: United States | United Kingdom | Germany | Canada | Netherlands | South Africa | United Arab Emirates | Saudi Arabia | Australia | India | Singapore | France | Remote & Hybrid 💼 Career Levels: Entry-Level | Mid-Level | Senior | Management | Executive 💰 Compensation Range: $80,000 – $450,000+ per annum (role, region & experience dependent) 🔆 MACHINE LEARNING & AI DIVISIONS HIRING Energy ML Platforms | AI-Driven Credit Risk & Fraud Detection Predictive Collections & Cash-Flow Forecasting Energy Trading & PPA Analytics Order-to-Cash (O2C) Automation & ML Optimization Renewable Project Finance Analytics Digital Finance, GBS & Shared Services AI 🔻 IN-DEMAND ROLES – MACHINE LEARNING & AI (30+) • Machine Learning Engineer – Energy Finance • Senior Machine Learning Engineer – Renewables • AI Engineer – Credit Risk & Collections • Applied Scientist – Energy & Financial ML • Data Scientist – Renewable Energy Analytics • Senior Data Scientist – Predictive Risk Modeling • Credit Risk Modeling Scientist (ML) • Collections Optimization Scientist (ML) • Cash-Flow Forecasting ML Specialist • Fraud & Anomaly Detection Engineer – Energy • Energy Trading & PPA ML Analyst • Optimization Engineer – Working Capital (ML) • MLOps Engineer – Energy Platforms • ML Platform Engineer – Renewable Energy • AI Product Manager – Energy Finance • AI Solutions Architect – Clean Energy • Quantitative Analyst – Energy ML • Decision Science Lead – Renewable Finance • AI Transformation Lead – Energy Operations • Global Head of ML – Energy Finance • Director of AI & Advanced Analytics – Renewables • AI Governance & Model Risk Manager • Responsible AI & Compliance Lead • SAP / Oracle AI Integration Consultant 🧠 KEY ML TECHNOLOGIES Python | SQL | PyTorch | TensorFlow | Scikit-learn XGBoost | Time-Series Forecasting NLP for Contracts & Disputes Anomaly Detection | Credit Scoring Models MLOps | Model Governance | Cloud ML (AWS, Azure, GCP) ⚡ ALSO HIRING • AI & ML Consultants (Contract / Interim – C2C & W2) • Renewable-Energy Data Scientists • Finance AI Transformation Advisors • MLOps & Model Governance Specialists 📧 To Apply: Send your CV or résumé to siemens.hiring@outlook.com 🕒 Early applications receive priority review. 💬 Tag ML engineers, data scientists, AI leaders, and clean-energy innovators who should see this opportunity.",
+            "activity_urn": "urn:li:activity:7411071199851577344",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7411071199851577344/",
+            "emails": [
+                "siemens.hiring@outlook.com"
+            ],
+            "search_query": "W2 Role for Python Machine Learning Engineer in India",
+            "source": "LinkedIn",
+            "extracted_at": "2026-12-21T08:21:48"
         }
     ]
 }

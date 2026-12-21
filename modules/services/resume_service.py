@@ -539,6 +539,9 @@ def save_and_parse_resume(
         except OSError:
             pass
 
+    from modules.services.resume_customizer import invalidate_unsent_customized_resumes
+    invalidate_unsent_customized_resumes(conn, user_id)
+
     parse = parser_fn or parse_resume_with_openrouter
     try:
         extracted, model_name = parse(raw_text)
@@ -596,6 +599,8 @@ def delete_user_resume(conn: sqlite3.Connection, user_id: int) -> bool:
     row = conn.execute("SELECT storage_path FROM user_resumes WHERE user_id = ?", (user_id,)).fetchone()
     if not row:
         return False
+    from modules.services.resume_customizer import invalidate_unsent_customized_resumes
+    invalidate_unsent_customized_resumes(conn, user_id)
     conn.execute("DELETE FROM user_resumes WHERE user_id = ?", (user_id,))
     try:
         p = Path(row["storage_path"])

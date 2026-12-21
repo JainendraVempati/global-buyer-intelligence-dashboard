@@ -224,3 +224,13 @@ def test_validation_api_and_auth_guards(tmp_path, monkeypatch):
     assert client.get("/api/validation/summary").status_code == 200
     assert client.get("/api/validation").status_code == 200
     assert client.get("/api/pipeline/status").status_code == 200
+
+
+def test_location_word_does_not_satisfy_skill_match():
+    post = {
+        "content": "Hiring Senior Accountant in Austin, Texas. Full-time W2 role. Send resume to hr@acct.com",
+        "author": "HR Team",
+    }
+    res = validate_post_match(post, "Find Java C2C developers in Texas", search_mode="RECRUITMENT")
+    assert res["industry_match"] is False
+    assert res["match_status"] == MATCH_INVALID

@@ -44,7 +44,15 @@ _STOP_WORDS = frozenset({
     "importer", "exporters", "exporter", "distributors", "distributor", "wholesale",
     "wholesalers", "wholesaler", "store", "owners", "companies", "businesses",
     "preferably", "experience", "senior", "junior", "lead", "staff", "principal",
+    "new", "york", "san", "francisco", "los", "angeles", "north", "south", "east", "west",
 })
+
+_LOCATION_WORDS: frozenset[str] = frozenset(
+    word
+    for aliases in _LOCATION_ALIASES.values()
+    for alias in aliases
+    for word in re.findall(r"[a-z0-9]+", alias.lower())
+)
 
 _DOMAIN_SYNONYMS: list[set[str]] = [
     {"decor", "décor", "home decor", "home décor", "furnishing", "furnishings", "furniture", "interior", "interiors", "upholstery", "rug", "rugs", "lighting", "tableware", "handicraft", "handicrafts", "living room", "accent", "textile", "textiles"},
@@ -128,9 +136,9 @@ def _extract_query_terms(original_query: str, search_context: dict[str, Any] | N
                     core_terms.add(tok)
 
     for tok in re.findall(r"[a-z0-9+#]{2,}", q_norm):
-        if tok not in _STOP_WORDS and len(tok) >= 3:
-            core_terms.add(tok)
-        elif tok in {"ml", "ai", "qa", "go", "c#", "c++"}:
+        if tok in _STOP_WORDS or tok in _LOCATION_WORDS:
+            continue
+        if len(tok) >= 3 or tok in {"ml", "ai", "qa", "go", "c#", "c++"}:
             core_terms.add(tok)
 
     contract_terms: set[str] = set()

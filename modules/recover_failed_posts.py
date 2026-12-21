@@ -34,8 +34,8 @@ def parse_response(response):
             for x in content
         )
     content = str(content).strip()
-    content = re.sub(r"^```(?:json)?\\s*", "", content, flags=re.I)
-    content = re.sub(r"\\s*```$", "", content)
+    content = re.sub(r"^```(?:json)?\s*", "", content, flags=re.I)
+    content = re.sub(r"\s*```$", "", content)
     start = content.find("{")
     if start < 0:
         raise ValueError("No JSON object in Gemini response")
@@ -139,7 +139,7 @@ def identity(post):
     url = post.get("post_url")
     if url:
         return url.rstrip("/").lower()
-    return re.sub(r"\\s+", " ", post.get("content", "")).strip().lower()
+    return re.sub(r"\s+", " ", post.get("content", "")).strip().lower()
 
 def main():
     if not API_KEY:
@@ -156,7 +156,7 @@ def main():
     recovered, unresolved = [], []
     print(f"Recovering {len(failed)} posts using {MODEL}...")
     for i, original in enumerate(failed, 1):
-        print(f"\\nRecovering post {i}/{len(failed)}...")
+        print(f"\nRecovering post {i}/{len(failed)}...")
         key = identity(original)
         if key and key in known:
             print("Already analyzed; skipping.")
@@ -192,7 +192,7 @@ def main():
                         "unresolved_posts": unresolved})
         print(f"Recovered: {result['post_category']} | {result.get('job_title')}")
     save_json(FAILED, unresolved)
-    print("\\n========== RECOVERY SUMMARY ==========")
+    print("\n========== RECOVERY SUMMARY ==========")
     print("Recovered:", len(recovered))
     print("Still unresolved:", len(unresolved))
     print("Total analyzed records:", len(analyzed))

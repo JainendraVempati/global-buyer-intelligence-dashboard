@@ -13,6 +13,8 @@ httpx
 sqlalchemy
 pypdf
 python-docx
+pdf2docx
+docx2pdf
 openpyxl
 pytest
 ollama
